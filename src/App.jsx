@@ -1,0 +1,55 @@
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { CompareTray, DemoBar, Footer, FloatingWhatsApp, Header, Toasts } from './components/Layout'
+import Home from './pages/Home'
+import Properties from './pages/Properties'
+import PropertyDetail from './pages/PropertyDetail'
+import Compare, { Saved } from './pages/Compare'
+import { About, Article, Contact, FAQ, Insights, Legal, NotFound, Services } from './pages/Pages'
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1))
+      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
+      return () => clearTimeout(t)
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
+  return null
+}
+
+export default function App() {
+  return (
+    <>
+      <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
+      <ScrollManager />
+      <DemoBar />
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/properties" element={<Properties />} />
+          <Route path="/property/:slug" element={<PropertyDetail />} />
+          <Route path="/compare" element={<Compare />} />
+          <Route path="/saved" element={<Saved />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/insights/:slug" element={<Article />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Legal page="privacy" />} />
+          <Route path="/terms" element={<Legal page="terms" />} />
+          <Route path="/cookies" element={<Legal page="cookies" />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+      <CompareTray />
+      <FloatingWhatsApp />
+      <Toasts />
+    </>
+  )
+}
