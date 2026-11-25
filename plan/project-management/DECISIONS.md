@@ -76,6 +76,8 @@ Rules (from the original register):
 | DEC-060 | Logo set approved | Approved | 2026-11-25 | Closes the review in DEC-037. Files in plan/assets/brand/logo/ |
 | DEC-061 | Target audience includes international buyers and tenants (USA, Europe, Australia, Canada, China and others), as well as Tanzanian clients | Approved | 2026-11-25 | Affects languages, USD prominence, FAQ for foreigners, date and phone formats, SEO in English |
 | DEC-062 | The project plan lives in the frontend repo under plan/, with AGENTS.md at the root so any AI agent can work from it | Approved | 2026-11-25 | Alex: "all the files be submitted to repo". Secrets never go in the repo |
+| DEC-063 | The website launches in English only. It is still built multilingual (DEC-040) so other languages can be added later with Google Translate (DEC-042) | Approved | 2026-11-25 | Closes PND-013. Swahili and other languages are not at launch |
+| DEC-064 | Search locations start with Dar es Salaam areas; admin adds more regions and areas later | Approved | 2026-11-25 | Closes PND-014. Area list seeded in backend section 2 |
 
 ## Pending decisions
 
@@ -93,5 +95,5 @@ Rules (from the original register):
 | PND-010 | Currency display (header switcher or both prices shown) | Pending | Added 2026-11-25 |
 | PND-012 | Admin and agent dashboard UI: built in Laravel (server pages) or in the React app | Pending | Recommended: Laravel pages (docs/FRONTEND_REVIEW.md §6). Affects backend section 15 |
 | PND-011 | How to watermark videos without FFmpeg | Closed | Not included (DEC-029, then DEC-030) |
-| PND-013 | Launch languages: Alex answered "Yes English". English only at launch, or English + Swahili (+ others for the international audience, DEC-061)? | Pending | Added 2026-11-25 |
-| PND-014 | Region / city / neighbourhood list for search filters | Pending | Start with Dar es Salaam areas if no list is given |
+| PND-013 | Launch languages | Decided | English at launch (DEC-063) |
+| PND-014 | Region / city / neighbourhood list for search filters | Decided | Dar es Salaam areas first (DEC-064) |

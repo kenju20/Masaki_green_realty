@@ -20,7 +20,8 @@ Nothing listed under "Undecided" or "Suggested, not approved" is in scope until 
 | Enquiries / leads | Property and general enquiry forms, enquiry dashboard, statuses, internal notes, email notifications; admin sees all leads | DEC-011, DEC-017, Req §8 |
 | Contact channels | Phone, six company email addresses with routing, WhatsApp click-to-chat on the company number | Req §11, DEC-036, DEC-038 |
 | Price display | Per-listing option set by agent or admin (Fixed, Negotiable, Slightly negotiable, more can be added) | DEC-039 |
-| Languages | Multilingual site, more languages can be added | DEC-040 |
+| Languages | English at launch; built multilingual so languages can be added later | DEC-040, DEC-063 |
+| Search locations | Dar es Salaam areas first; admin adds more | DEC-064 |
 | Agent applications | Basic details only, no document uploads | DEC-041 |
 | Audience | Tanzanian and international buyers and tenants (USA, Europe, Australia, Canada, China and others) | DEC-061 |
 | Newsletter | Sign-up on home and footer, stored subscribers with consent and unsubscribe | DEC-052 |
@@ -62,8 +63,6 @@ Nothing listed under "Undecided" or "Suggested, not approved" is in scope until 
 
 | Item | Ref |
 | --- | --- |
-| Region / city / neighbourhood list for search filters (no maps, DEC-032) | Location list |
-| Exact launch languages (Alex: "Yes English"; Swahili or more?) | PND-013 |
 | Where the admin and agent dashboards are built (Laravel pages or React) | PND-012 |
 | Currency display: header switcher, or both prices side by side | PND-010 |
 | Agent details: set per agent or site-wide; show company number when hidden | DEC-019 follow-up |

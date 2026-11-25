@@ -2,6 +2,9 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-25 (late night, languages and locations)
+- Approved DEC-063 (English at launch) and DEC-064 (Dar es Salaam areas first for search). PND-013 and PND-014 closed. Updated BUILD_PLAN, BACKEND_CHECKLIST, PROJECT_SCOPE and MASTER_CHECKLIST.
+
 ## 2026-11-25 (late night, plan in repo)
 - Approved DEC-060 (logo set), DEC-061 (international audience), DEC-062 (plan stored in the repo for any AI agent). Added PND-013 (launch languages) and PND-014 (location list).
 - Moved the plan into the repo under plan/. Added AGENTS.md (agent-neutral working rules, replaces the old CLAUDE.md rules), a short CLAUDE.md pointer, plan/README.md (index) and plan/docs/BUILD_PLAN.md. No code changed.

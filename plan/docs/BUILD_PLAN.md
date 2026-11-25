@@ -10,8 +10,6 @@ IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (det
 ---
 
 ## Before building (open questions, see DECISIONS.md "Pending")
-- PND-013 Launch languages: English only, or English + Swahili (+ more for international visitors, DEC-061)? Affects F-phase D.
-- PND-014 Region / city / neighbourhood list for search.
 - PND-012 Dashboards: Laravel pages (recommended) or React. Affects B15.
 - PND-003 cPanel: cron, disk/inode limits, PHP extensions. Affects B11, B12.
 - "Fix insights and blog" (DEC-058): Alex to say what is wrong today, or the agent proposes fixes at the start of F11.
@@ -60,7 +58,7 @@ Safe to do first; the site stays a static build until Phase B.
 - [ ] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049).
 - [ ] B11 Emails (SMTP via info@; templates).
 - [ ] B12 Scheduled jobs (rate update, email queue, clean-up) + fallbacks.
-- [ ] B9 Multilingual (DEC-040, DEC-042), per PND-013. Language switcher in the header.
+- [ ] B9 Multilingual groundwork (DEC-040, DEC-063): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
 - [ ] F23 Enquiry and contact forms send to the backend (DEC-011); WhatsApp stays as click-to-chat (DEC-038).
 - [ ] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052).
 

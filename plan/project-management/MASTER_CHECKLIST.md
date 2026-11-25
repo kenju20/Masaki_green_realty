@@ -2,24 +2,22 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-062).
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-064).
 
 ---
 
 ## Waiting on Alex (short list)
 
-1. **Launch languages** (PND-013): English only, or English + Swahili (+ more for international visitors)?
-2. **Region / city / neighbourhood list** for search (PND-014), or start with Dar es Salaam areas.
-3. **Dashboards** (PND-012): Laravel pages (recommended) or React.
-4. **cPanel checks** (PND-003): Cron Jobs available? disk and inode limits, PHP extensions.
-5. **Currency display** (PND-010): header switcher, or both prices side by side.
-6. **Agent details** (DEC-019): per agent or site-wide; show the company number when an agent's is hidden?
-7. **Legal name:** "Masaki Green Realty Limited" on legal pages?
-8. **Rule for sold, rented or archived property pages:** keep, redirect or remove.
-9. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
-10. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
-11. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-12. **Go-ahead to start building** (plan/docs/BUILD_PLAN.md, phase 1).
+1. **Dashboards** (PND-012): Laravel pages (recommended) or React.
+2. **cPanel checks** (PND-003): Cron Jobs available? disk and inode limits, PHP extensions.
+3. **Currency display** (PND-010): header switcher, or both prices side by side.
+4. **Agent details** (DEC-019): per agent or site-wide; show the company number when an agent's is hidden?
+5. **Legal name:** "Masaki Green Realty Limited" on legal pages?
+6. **Rule for sold, rented or archived property pages:** keep, redirect or remove.
+7. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
+8. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
+9. **Email password:** change it and use a different one per mailbox (it was shared in chat).
+10. **Go-ahead to start building** (plan/docs/BUILD_PLAN.md, phase A).
 
 ---
 
@@ -33,7 +31,7 @@ Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC
 - ✅ AI working rules for any agent: AGENTS.md at the repo root (Alex is the only decider; build section by section, DEC-035)
 - ✅ Frontend review answered by Alex (DEC-047 to DEC-059); build plan written (docs/BUILD_PLAN.md)
 - ✅ Logo set approved (DEC-060); international audience recorded (DEC-061)
-- ⏳ Pending decisions: PND-003, PND-010, PND-012, PND-013, PND-014
+- ⏳ Pending decisions: PND-003, PND-010, PND-012
 
 ### Decisions at a glance
 | Area | Decided |

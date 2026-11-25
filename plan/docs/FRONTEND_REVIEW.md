@@ -31,7 +31,7 @@ The other repo, kenju20/masakigreen (17 Nov), only holds two zip files from an e
 | 6 | Price labels: exact / "From" / "Price on request" + a Negotiable tick | Use the per-listing options: Fixed, Negotiable, Slightly negotiable | DEC-039 |
 | 7 | About page has no team section | Add Mr. Shabani Mseba Hassani and Ms. Joy Samuel Massawe (docs/TEAM.md) | DEC-024, DEC-043 to 046 |
 | 8 | Old JPG logo, single favicon | New logo set: transparent/SVG logo, white footer logo, favicons, social share image | DEC-037 (after Alex's review) |
-| 9 | English only | Language switcher and Swahili text | DEC-040, DEC-042 |
+| 9 | English only | Answer: English at launch, built ready for more languages | DEC-040, DEC-063 |
 | 10 | No client login or register | Add basic register, log in, reset password, profile | DEC-016, DEC-033 |
 | 11 | No "Become an agent" page; property pages show only the company | Agent application form; show the agent's details that admin allows | DEC-014, DEC-019, DEC-041 |
 | 12 | FAQ says only Masaki Green Realty lists properties | Update for approved agents | DEC-014 |

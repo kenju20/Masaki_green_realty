@@ -12,8 +12,8 @@ Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · *
 
 - [ ] **Access to the React frontend repository** (Alex is arranging GitHub access). Needed to match the API to what the frontend already expects.
 - [ ] **Where the admin and agent dashboards are built** (PND-012). Options: Laravel server pages (simplest to deploy on cPanel, no frontend changes) or inside the React app (one look and feel, more frontend work). Recommendation after the frontend review.
-- [ ] **Languages at launch** (DEC-040): confirm English + Swahili. Translation: Google Translate (DEC-042); a Google Cloud account with billing and an API key is needed.
-- [ ] **Region / city / neighbourhood list** for search and listing forms (can start with Dar es Salaam areas and grow).
+- [x] **Languages at launch**: English only (DEC-063). Later languages via Google Translate (DEC-042), which needs a Google Cloud account with billing and an API key.
+- [x] **Locations**: start with Dar es Salaam areas; admin adds more (DEC-064).
 - [ ] **Cron Jobs available on the plan?** (affects section 9 and 12; fallback exists).
 - [ ] **PHP extensions** ticked in cPanel (list in docs/DEPLOYMENT.md §2.1).
 
@@ -79,7 +79,7 @@ Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · *
 - [ ] Fallbacks: "Update exchange rate now" button and manual rate entry for Super admin
 
 ## 9. Multilingual (DEC-040)
-- [ ] Interface text in language files (English, Swahili)
+- [ ] Interface text in language files (English at launch; ready for more, DEC-063)
 - [ ] Translatable content: properties, pages, services, FAQ, blog
 - [ ] Language in URLs (e.g. `/en/...`, `/sw/...`), hreflang tags, language switcher data for the frontend
 - [ ] Google Cloud Translation on save (DEC-042): stored, editable by admin, marked machine translated; retry if the API fails
