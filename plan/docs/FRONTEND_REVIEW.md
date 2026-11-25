@@ -58,4 +58,4 @@ The other repo, kenju20/masakigreen (17 Nov), only holds two zip files from an e
 
 ## 6. Effect on the backend plan
 
-- PND-012 (where the dashboards are built): this frontend has no login or dashboard parts yet, so either option is open. **Recommendation:** build the admin and agent dashboards as Laravel pages. They're simpler to deploy on cPanel and keep the public React site lighter. The public site, client login and agent application form stay in React. Alex to decide.
+- PND-012 (where the dashboards are built): this frontend has no login or dashboard parts yet, so either option is open. **Recommendation:** build the admin and agent dashboards as Laravel pages. They're simpler to deploy on cPanel and keep the public React site lighter. The public site, client login and agent application form stay in React. Alex approved this on 2026-11-25 (DEC-065).

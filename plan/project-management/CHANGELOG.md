@@ -2,6 +2,9 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-25 (late night, dashboards)
+- Approved DEC-065: admin and agent dashboards built as Laravel pages. PND-012 closed; backend section 15 unblocked.
+
 ## 2026-11-25 (late night, languages and locations)
 - Approved DEC-063 (English at launch) and DEC-064 (Dar es Salaam areas first for search). PND-013 and PND-014 closed. Updated BUILD_PLAN, BACKEND_CHECKLIST, PROJECT_SCOPE and MASTER_CHECKLIST.
 

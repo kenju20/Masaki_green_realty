@@ -11,7 +11,7 @@ Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · *
 ## Before section 1 starts (blockers)
 
 - [ ] **Access to the React frontend repository** (Alex is arranging GitHub access). Needed to match the API to what the frontend already expects.
-- [ ] **Where the admin and agent dashboards are built** (PND-012). Options: Laravel server pages (simplest to deploy on cPanel, no frontend changes) or inside the React app (one look and feel, more frontend work). Recommendation after the frontend review.
+- [x] **Dashboards**: Laravel server pages (DEC-065).
 - [x] **Languages at launch**: English only (DEC-063). Later languages via Google Translate (DEC-042), which needs a Google Cloud account with billing and an API key.
 - [x] **Locations**: start with Dar es Salaam areas; admin adds more (DEC-064).
 - [ ] **Cron Jobs available on the plan?** (affects section 9 and 12; fallback exists).
@@ -116,7 +116,7 @@ Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · *
 - [ ] Rule for sold / rented / archived property pages (keep, redirect or remove): **to decide**
 
 ## 15. Admin and agent dashboards
-- [ ] **Blocked** until PND-012 is decided
+- [ ] Built as Laravel server pages (DEC-065), same brand look as the public site
 - [ ] Admin: overview, approvals (agents, listings), properties, enquiries, content, blog, users (Super admin), settings, activity log, cache clear button
 - [ ] Agent: overview, my listings, media, listing status and comments, my leads, my profile
 

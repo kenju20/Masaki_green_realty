@@ -10,7 +10,6 @@ IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (det
 ---
 
 ## Before building (open questions, see DECISIONS.md "Pending")
-- PND-012 Dashboards: Laravel pages (recommended) or React. Affects B15.
 - PND-003 cPanel: cron, disk/inode limits, PHP extensions. Affects B11, B12.
 - "Fix insights and blog" (DEC-058): Alex to say what is wrong today, or the agent proposes fixes at the start of F11.
 
@@ -65,7 +64,7 @@ Safe to do first; the site stays a static build until Phase B.
 ## Phase E — Content, SEO, dashboards, release
 - [ ] B13 Content management (pages, team, blog, settings).
 - [ ] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054).
-- [ ] B15 Admin and agent dashboards (**Blocked** by PND-012).
+- [ ] B15 Admin and agent dashboards as Laravel pages (DEC-065).
 - [ ] B16 PDF brochures.
 - [ ] B17 API notes for the frontend.
 - [ ] B18 Security and privacy (PDPA 2022, consent, rate limits).

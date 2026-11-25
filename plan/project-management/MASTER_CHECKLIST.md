@@ -2,22 +2,21 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-064).
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-065).
 
 ---
 
 ## Waiting on Alex (short list)
 
-1. **Dashboards** (PND-012): Laravel pages (recommended) or React.
-2. **cPanel checks** (PND-003): Cron Jobs available? disk and inode limits, PHP extensions.
-3. **Currency display** (PND-010): header switcher, or both prices side by side.
-4. **Agent details** (DEC-019): per agent or site-wide; show the company number when an agent's is hidden?
-5. **Legal name:** "Masaki Green Realty Limited" on legal pages?
-6. **Rule for sold, rented or archived property pages:** keep, redirect or remove.
-7. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
-8. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
-9. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-10. **Go-ahead to start building** (plan/docs/BUILD_PLAN.md, phase A).
+1. **cPanel checks** (PND-003): Cron Jobs available? disk and inode limits, PHP extensions.
+2. **Currency display** (PND-010): header switcher, or both prices side by side.
+3. **Agent details** (DEC-019): per agent or site-wide; show the company number when an agent's is hidden?
+4. **Legal name:** "Masaki Green Realty Limited" on legal pages?
+5. **Rule for sold, rented or archived property pages:** keep, redirect or remove.
+6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
+7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
+8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
+9. **Go-ahead to start building** (plan/docs/BUILD_PLAN.md, phase A).
 
 ---
 
@@ -31,7 +30,7 @@ Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC
 - ✅ AI working rules for any agent: AGENTS.md at the repo root (Alex is the only decider; build section by section, DEC-035)
 - ✅ Frontend review answered by Alex (DEC-047 to DEC-059); build plan written (docs/BUILD_PLAN.md)
 - ✅ Logo set approved (DEC-060); international audience recorded (DEC-061)
-- ⏳ Pending decisions: PND-003, PND-010, PND-012
+- ⏳ Pending decisions: PND-003, PND-010
 
 ### Decisions at a glance
 | Area | Decided |
@@ -88,12 +87,12 @@ Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC
 - ✅ Alex's answers recorded (DEC-047 to DEC-059); changes planned in docs/BUILD_PLAN.md
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
-- ⬜ Recommend where the dashboards go (PND-012)
+- ✅ Dashboards: Laravel pages (DEC-065)
 
 ## 6. Backend (Laravel): see docs/BACKEND_CHECKLIST.md
 
 All 20 sections ⬜ Not started. Build one section at a time, reporting to Alex after each.
-1 Setup · 2 Database and SQL files · 3 Login and roles · 4 Agents · 5 Properties and approval · 6 Photos and videos · 7 Search API · 8 Currency · 9 Multilingual (Google Translate) · 10 Enquiries · 11 Emails · 12 Scheduled jobs · 13 Content · 14 SEO · 15 Dashboards (⛔ PND-012) · 16 PDF brochures · 17 API for React · 18 Security and privacy · 19 Testing · 20 Release
+1 Setup · 2 Database and SQL files · 3 Login and roles · 4 Agents · 5 Properties and approval · 6 Photos and videos · 7 Search API · 8 Currency · 9 Multilingual (Google Translate) · 10 Enquiries · 11 Emails · 12 Scheduled jobs · 13 Content · 14 SEO · 15 Dashboards (Laravel pages, DEC-065) · 16 PDF brochures · 17 API for React · 18 Security and privacy · 19 Testing · 20 Release
 
 ## 7. Project documents
 

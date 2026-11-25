@@ -63,7 +63,6 @@ Nothing listed under "Undecided" or "Suggested, not approved" is in scope until 
 
 | Item | Ref |
 | --- | --- |
-| Where the admin and agent dashboards are built (Laravel pages or React) | PND-012 |
 | Currency display: header switcher, or both prices side by side | PND-010 |
 | Agent details: set per agent or site-wide; show company number when hidden | DEC-019 follow-up |
 | Legal name with "Limited" on legal pages | Conflict 3 |
