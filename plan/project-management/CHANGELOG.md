@@ -1,0 +1,79 @@
+# Changelog — Masaki Green Realty
+
+Newest first. Records approved changes to requirements and documentation (and later, code).
+
+## 2026-11-25 (late night, plan in repo)
+- Approved DEC-060 (logo set), DEC-061 (international audience), DEC-062 (plan stored in the repo for any AI agent). Added PND-013 (launch languages) and PND-014 (location list).
+- Moved the plan into the repo under plan/. Added AGENTS.md (agent-neutral working rules, replaces the old CLAUDE.md rules), a short CLAUDE.md pointer, plan/README.md (index) and plan/docs/BUILD_PLAN.md. No code changed.
+
+## 2026-11-25 (night, review answers)
+- Approved DEC-047 to DEC-059 from Alex's answers to docs/FRONTEND_REVIEW.md: indexable URLs from property details, Tanzania FAQ, only info@ shown with routing by type, approx. conversion, per-listing price options incl. From/Price on request, newsletter kept, Google Maps links removed, photo/SEO/code fixes, Tanzanian-law legal drafts, extended services, simplified footer with unlinked social icons, modern hero/services/blog, frontend and backend built together.
+
+## 2026-11-25 (night, frontend review)
+- GitHub access given. Reviewed kenju20/Masaki_green_realty and wrote docs/FRONTEND_REVIEW.md (suggestions only, no code changed). Recommended Laravel pages for the dashboards (PND-012, awaiting Alex).
+
+## 2026-11-25 (evening, master checklist)
+- Created project-management/MASTER_CHECKLIST.md: everything so far by area, with a Waiting on Alex list. No new decisions.
+
+## 2026-11-25 (evening, team wording)
+- Approved DEC-046: team bios kept in original wording, no job titles beyond the profile. Updated docs/TEAM.md.
+
+## 2026-11-25 (evening, team bios)
+- Approved DEC-045: team photo 1 is Ms. Joy Samuel Massawe. Renamed team photo files by name, rewrote assets/team/README.md, created docs/TEAM.md (original bios plus suggested clean-up awaiting Alex).
+
+## 2026-11-25 (evening, translation and team)
+- Approved DEC-042 (Google Translate for other languages), DEC-043 (team photo 2 is Mr. Shabani Mseba Hassani) and DEC-044 (team section shows only Mr. Mseba and the lady; other bios removed). Updated assets/team/README.md and BACKEND_CHECKLIST.md blockers. Photo 1's details awaited from Alex.
+
+## 2026-11-25 (evening, team photos)
+- Saved two team photos from Alex for the About page in assets/team/ (originals plus 800 and 400 px square crops, WebP and JPG) with a README. Not yet matched to the profile bios: awaiting Alex.
+
+## 2026-11-25 (after final check)
+- Approved DEC-038 (company WhatsApp number, click-to-chat), DEC-039 (per-listing price display option), DEC-040 (multilingual site), DEC-041 (agent applications need basic details only). PND-001, PND-005, PND-009 decided; added PND-012 (where the dashboards are built).
+- Created docs/BACKEND_CHECKLIST.md. Updated PROJECT_SCOPE.md.
+
+## 2026-11-25 (final consistency check)
+- Clerical fixes only, all following existing decisions (no new decisions):
+  - Plan doc: status note, DEC-036/DEC-037 rows, superseded markers on DEC-018 and DEC-029, removed stale map, watermark, saved-search, Google sign-in and "emails not active" text, updated enquiry statuses, video upload, Super admin rule, MariaDB, hosting and deployment notes, open-questions list, doc status in the phasing section.
+  - DECISIONS.md: DEC-026 note (no Composer, not "unconfirmed"), PND-011 points to DEC-030.
+  - HOSTING.md: document root and uploads steps aligned with DEPLOYMENT.md.
+  - PROJECT_SCOPE.md: covers DEC-036/037, brand assets row, clearer no-terminal row.
+  - Logo README: removed stale "watermark-free" wording.
+
+## 2026-11-25 (night, latest)
+- DEC-037: created the website logo set in assets/brand/logo/ (64 files: master PNGs, PNG/WebP web sizes, SVGs, favicons and app icons, site.webmanifest, social share images, PREVIEW.png, README.md with HTML head tags) plus assets/brand/masaki-logo-set.zip. Updated docs/BRAND_AND_CONTACTS.md §1. Awaiting Alex's review.
+
+## 2026-11-25 (night, later)
+- Approved DEC-036: six company email addresses are live (adds admin@). Saved the logo to assets/brand/masaki-logo.png. Created docs/BRAND_AND_CONTACTS.md (logo rules, colours, contacts, email routing). Updated DEPLOYMENT.md mail settings and PROJECT_SCOPE.md.
+
+## 2026-11-25 (night)
+- Approved DEC-031 (server-side SEO HTML for property pages), DEC-032 (no maps), DEC-033 (basic client login/register only), DEC-034 (videos stored on cPanel hosting), DEC-035 (build section by section and report each step).
+- PND-006 closed. DEC-016 narrowed by DEC-033.
+- Created docs/DEPLOYMENT.md (full manual deployment, cron setup and fallback) and CLAUDE.md (AI working rules). Updated docs/PROJECT_SCOPE.md.
+
+## 2026-11-25 (evening, later)
+- Approved DEC-030: no watermarking on photos or videos. DEC-018 and DEC-029 marked Superseded. HOSTING.md updated.
+- Created docs/PROJECT_SCOPE.md: in scope, out of scope, hosting limits, undecided items and unapproved suggestions.
+
+## 2026-11-25 (evening)
+- Approved DEC-029: videos are not watermarked, only photos. DEC-018 marked Partly superseded; PND-011 closed. HOSTING.md updated.
+
+## 2026-11-25 (late afternoon)
+- Confirmed hosting has no SSH, Composer or FFmpeg. Added a no-SSH deployment procedure to docs/HOSTING.md, noted automated deployment is not possible for now (DEC-013), and added PND-011 for video watermarking.
+- Recorded server details from cPanel: Basic shared package, cPanel 138, Apache 2.4.71, MariaDB 10.11.19. Created docs/HOSTING.md (hosting compatibility report) and updated PND-003.
+
+## 2026-11-25 (afternoon)
+- Approved DEC-026 (Laravel, manual cPanel deployment), DEC-027 (pre-render React pages for search engines) and DEC-028 (only Super admin manages admin users, settings and deletions).
+- Recorded hosting fact: PHP 8.5 is installed. PND-002, PND-004 and PND-008 marked Decided; PND-003 marked Partly known.
+
+## 2026-11-25
+- Approved DEC-021 to DEC-025: Bank of Tanzania exchange rate (agent price stays official), PHP backend with manual cPanel deployment and full SQL files, admin approval for every listing, company profile with team bios as the content source, and the existing React frontend kept as the real site.
+- PND-007 marked Decided. PND-002 and PND-004 marked Partly decided. Added PND-008 (indexing for React pages), PND-009 (languages) and PND-010 (currency display).
+- Created this DECISIONS.md and CHANGELOG.md, based on the draft PROJECT_DECISION_REGISTER.
+
+## 2026-11-24
+- Approved DEC-014 to DEC-020: agents apply and are approved by admin, Super admin and Admin roles, client accounts, admin sees all leads, watermarking of photos and videos, admin control of agent details, and automatic currency conversion.
+- DEC-007 marked Partly superseded by DEC-020.
+- Still to do: update PROJECT_REQUIREMENTS.md (§6.4, §6.10, §14, §18), README.md (§8, §15) and CLAUDE.md (§4.4) to match these decisions.
+
+## 2026-11-17
+- DEC-001 to DEC-013 approved (from the original draft decision register).

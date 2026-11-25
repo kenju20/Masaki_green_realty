@@ -1,0 +1,146 @@
+# Backend Checklist — Masaki Green Realty
+
+Status: draft for Alex's review, 2026-11-25. Nothing is built yet: every item is **Not started**.
+Stack: Laravel on PHP 8.5, MariaDB 10.11, Basic shared cPanel with no SSH, Composer or FFmpeg (docs/HOSTING.md). The existing React frontend talks to this backend.
+Rule (DEC-035): sections are built **one at a time, in this order**. Before each section the AI agent says what it will build; after it, the agent reports and waits for Alex's go-ahead.
+
+Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · **Blocked** = waiting on a decision or access.
+
+---
+
+## Before section 1 starts (blockers)
+
+- [ ] **Access to the React frontend repository** (Alex is arranging GitHub access). Needed to match the API to what the frontend already expects.
+- [ ] **Where the admin and agent dashboards are built** (PND-012). Options: Laravel server pages (simplest to deploy on cPanel, no frontend changes) or inside the React app (one look and feel, more frontend work). Recommendation after the frontend review.
+- [ ] **Languages at launch** (DEC-040): confirm English + Swahili. Translation: Google Translate (DEC-042); a Google Cloud account with billing and an API key is needed.
+- [ ] **Region / city / neighbourhood list** for search and listing forms (can start with Dar es Salaam areas and grow).
+- [ ] **Cron Jobs available on the plan?** (affects section 9 and 12; fallback exists).
+- [ ] **PHP extensions** ticked in cPanel (list in docs/DEPLOYMENT.md §2.1).
+
+---
+
+## 1. Project setup
+- [ ] Laravel version that supports PHP 8.5; project structure agreed with the frontend repo
+- [ ] `.env.example` with every setting (no secrets), production defaults (`APP_DEBUG=false`)
+- [ ] App runs from `public_html` with code outside it (DEPLOYMENT.md §2.2)
+- [ ] Uploads saved to `public_html/uploads` (no `storage:link`)
+- [ ] Error logging to file, no error details shown to visitors
+- [ ] Docs created: README.md, DATABASE_SCHEMA.md, TASK_TRACKER.md, KNOWN_ISSUES.md
+
+## 2. Database and SQL files
+- [ ] Migrations for every table (users, roles, agent_applications, agent_profiles, agent_display_settings, properties, property_translations, property_images, property_videos, categories, amenities, locations, price_display_options, enquiries, enquiry_notes, exchange_rates, pages, page_translations, blog_posts, blog_categories, tags, testimonials, team_members, settings, activity_log, jobs, password_resets)
+- [ ] Seed data: 9 categories, amenities, 5 availability statuses, enquiry statuses, price display options (Fixed, Negotiable, Slightly negotiable), locations, site settings, first Super admin
+- [ ] Export `schema.sql` + `seed.sql` for MariaDB 10.11 (DEC-022)
+- [ ] Process for `upgrade-<version>.sql` on every later release
+- [ ] DATABASE_SCHEMA.md written
+
+## 3. Login, roles and permissions
+- [ ] Roles: Super admin, Admin, Agent, Client (DEC-015, DEC-016)
+- [ ] Super admin only: admin users, site settings, permanent deletions (DEC-028)
+- [ ] Register / log in / log out / reset password / edit profile for clients (DEC-033)
+- [ ] Email verification; login attempt limits; secure sessions
+- [ ] Permission checks on every protected action (policies), tested per role
+
+## 4. Agents
+- [ ] Application form, basic details only (DEC-041): name, email, phone, photo, short bio, areas, specialty, agree to terms
+- [ ] Application statuses: Submitted, Under review, More info needed, Approved, Rejected; email at each change
+- [ ] Admin review queue: approve, reject with reason, request more info
+- [ ] Approval creates the agent account and sends a set-password email
+- [ ] Suspend / reactivate agent (listings hidden, not deleted)
+- [ ] Agent public profile; admin chooses which agent details show (DEC-019)
+
+## 5. Properties and approval
+- [ ] Property fields per Requirements §6.3 (8 groups), category-aware validation (no bedrooms on Land)
+- [ ] Unique reference number and slug generation
+- [ ] Categories, amenities and locations managed by admin
+- [ ] Availability: Available, Reserved, Sold, Rented, Unavailable
+- [ ] Publication: Draft, Pending review, Published, Archived; **every listing approved by admin** (DEC-023), send back with comments
+- [ ] Price, currency (TZS or USD) and per-listing price display option (DEC-039)
+- [ ] Featured flag (admin only); SEO fields per listing
+- [ ] Translatable title and description (DEC-040)
+- [ ] Activity log of who created, edited, approved, archived
+
+## 6. Photos and videos
+- [ ] Photo upload: type and size checks, resize and compress (GD), cover photo, order, captions, ALT text
+- [ ] Video upload stored on hosting (DEC-034) with a size cap matching the PHP limits; no processing (no FFmpeg)
+- [ ] No watermarking (DEC-030)
+- [ ] Files removed when a property or image is deleted; disk usage visible to Super admin
+
+## 7. Search and discovery API
+- [ ] Filters: sale/rent, category, region, city, neighbourhood, min/max price, currency, bedrooms, bathrooms, size, amenities, availability (Req §7)
+- [ ] Sorting, pagination, accurate counts, empty results
+- [ ] Similar properties; comparison data (TZS and USD never treated as equal, DEC-009)
+- [ ] Only published, approved listings visible to the public
+
+## 8. Currency
+- [ ] `exchange_rates` table (rate, source, fetched time)
+- [ ] Fetch TZS/USD from the Bank of Tanzania (DEC-021); verify their feed format first
+- [ ] Converted price shown as "approx." with the rate date; agent's price stays official
+- [ ] Fallbacks: "Update exchange rate now" button and manual rate entry for Super admin
+
+## 9. Multilingual (DEC-040)
+- [ ] Interface text in language files (English, Swahili)
+- [ ] Translatable content: properties, pages, services, FAQ, blog
+- [ ] Language in URLs (e.g. `/en/...`, `/sw/...`), hreflang tags, language switcher data for the frontend
+- [ ] Google Cloud Translation on save (DEC-042): stored, editable by admin, marked machine translated; retry if the API fails
+- [ ] Missing translation falls back to English
+
+## 10. Enquiries and leads
+- [ ] Property enquiry and general contact forms; spam protection and validation
+- [ ] Routing by type: sale to sales@, rent to rentals@, general to info@, management to management@, support to support@, agent and approval items to admin@ (docs/BRAND_AND_CONTACTS.md)
+- [ ] Copy to the listing's agent; admin sees all leads (DEC-017); reassign lead
+- [ ] Statuses: New, Pending Follow-up, Contacted, Qualified, Converted, Closed; internal notes
+- [ ] CSV export for admin
+- [ ] WhatsApp click-to-chat links use the company number with the property reference (DEC-038)
+
+## 11. Emails
+- [ ] SMTP through info@ (password only in `.env` on the server)
+- [ ] Templates (both languages): enquiry received (visitor), new lead (staff and agent), application received / approved / rejected / more info, listing approved / sent back, password reset, email verification
+- [ ] Database queue sent by cron; send immediately if cron is unavailable
+
+## 12. Scheduled jobs
+- [ ] Laravel schedule: daily exchange rate (09:00 EAT, retry 12:00), queued emails every run, weekly clean-up
+- [ ] One cPanel cron line (DEPLOYMENT.md §2.8); fallbacks tested with cron switched off
+
+## 13. Content management
+- [ ] Pages: Home sections, About, Services, FAQ, Privacy, Terms, Cookies
+- [ ] Team members with bios (DEC-024); testimonials (genuine only)
+- [ ] Insights/Blog: drafts, publish, schedule, archive, categories, tags, images, SEO fields, preview
+- [ ] Site settings: contacts, social links, analytics IDs (Super admin)
+
+## 14. SEO
+- [ ] Server-rendered HTML for property pages: title, meta, main details, price, structured data (DEC-031)
+- [ ] Meta and canonical for all other pages; pre-rendered React pages served correctly (DEC-027)
+- [ ] `sitemap.xml` (all languages) and `robots.txt`
+- [ ] SEO checklist and completeness indicator before publishing (Req §10.2)
+- [ ] Rule for sold / rented / archived property pages (keep, redirect or remove): **to decide**
+
+## 15. Admin and agent dashboards
+- [ ] **Blocked** until PND-012 is decided
+- [ ] Admin: overview, approvals (agents, listings), properties, enquiries, content, blog, users (Super admin), settings, activity log, cache clear button
+- [ ] Agent: overview, my listings, media, listing status and comments, my leads, my profile
+
+## 16. PDF brochures
+- [ ] Branded, print-friendly PDF generated from the property record (DEC-010), using the logo set (DEC-037)
+- [ ] Price, currency and price display option shown correctly
+
+## 17. API for the React frontend
+- [ ] Endpoint list matched to the existing frontend (after repo access)
+- [ ] Consistent JSON errors and validation messages (both languages)
+- [ ] Login sessions for the frontend (Laravel Sanctum, same domain)
+- [ ] API notes in docs for the frontend
+
+## 18. Security and privacy
+- [ ] Input validation, CSRF, rate limits on forms and login, upload checks
+- [ ] Personal data: consent checkbox on forms, privacy policy, access limited by role; check Tanzania's Personal Data Protection Act 2022 requirements
+- [ ] Backups: schedule agreed and restore tested (DEPLOYMENT.md §5)
+
+## 19. Testing
+- [ ] Automated tests per section (roles, approvals, search filters, currency, enquiries routing)
+- [ ] Manual test steps for each section in the section report
+- [ ] Full checklist from DEPLOYMENT.md §2.9 on a test install
+
+## 20. Release
+- [ ] Build script: `composer install --no-dev`, frontend build and pre-render, zip with `vendor`, `schema.sql`, `seed.sql`, `.env.example`, release notes
+- [ ] Test install on the cPanel account (or a subdomain) before going live
+- [ ] Go-live only with Alex's approval, after a backup

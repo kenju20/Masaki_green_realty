@@ -1,0 +1,97 @@
+# Decision Register — Masaki Green Realty
+
+Records approved project decisions so agreed requirements are not changed by accident.
+Alex is the only person who can approve a decision. Recommendations are not decisions.
+
+Rules (from the original register):
+1. Only explicitly approved decisions are marked Approved.
+2. New decisions get a new unique ID.
+3. Changed decisions keep their history: mark the old one Superseded (or Partly superseded) and name the replacement.
+4. Record the reason for significant decisions.
+5. Update affected documentation after approval (PROJECT_REQUIREMENTS.md, README.md, AGENTS.md, CHANGELOG.md).
+
+## Approved decisions
+
+| ID | Decision | Status | Date | Notes |
+| --- | --- | --- | --- | --- |
+| DEC-001 | Company name: Masaki Green Realty | Approved | 2026-11-17 | Official business name. Whether "Limited" is added on legal pages is still open |
+| DEC-002 | Domain: masakigreenrealty.co.tz | Approved | 2026-11-17 | |
+| DEC-003 | Primary colour: navy #07274e | Approved | 2026-11-17 | Header, footer, headings |
+| DEC-004 | Secondary colour: green #238411 | Approved | 2026-11-17 | Buttons, highlights |
+| DEC-005 | Supporting colour: white #FFFFFF | Approved | 2026-11-17 | Backgrounds |
+| DEC-006 | Website serves company-managed or authorized properties; not an open marketplace | Approved | 2026-11-17 | Agents now allowed under admin control, see DEC-014 |
+| DEC-007 | Property currencies TZS and USD; preserve original currency | Partly superseded by DEC-020 / DEC-021 | 2026-11-17 | TZS + USD support and the original price stay. The "no automatic conversion" rule is replaced |
+| DEC-008 | Advanced property search | Approved | 2026-11-17 | Multiple filters |
+| DEC-009 | Property comparison | Approved | 2026-11-17 | Must distinguish currencies |
+| DEC-010 | Property PDF brochures | Approved | 2026-11-17 | Generated from property records |
+| DEC-011 | Enquiry management through dashboard and notifications | Approved | 2026-11-17 | Email and WhatsApp |
+| DEC-012 | Insights/Blog section | Approved | 2026-11-17 | Article management and SEO |
+| DEC-013 | Manual and automated deployment approaches | Approved | 2026-11-17 | Automated deployment not possible on current hosting (no SSH); manual only for now |
+| DEC-014 | Agents apply to join; only agents approved by admin can list properties | Approved | 2026-11-24 | Supersedes Requirements §18 and README §15 exclusion of third-party agent registration and agent dashboards |
+| DEC-015 | Admin roles: Super admin and Admin | Approved | 2026-11-24 | Permission split set by DEC-028 |
+| DEC-016 | Clients/visitors can create accounts | Approved (narrowed by DEC-033) | 2026-11-24 | Supersedes Requirements §6.10 and §18 "no customer accounts" |
+| DEC-017 | Admin can see all leads (enquiries) | Approved | 2026-11-24 | Agents see leads on their own listings |
+| DEC-018 | All property photos and videos are watermarked | Superseded by DEC-030 | 2026-11-24 | Video part replaced by DEC-029, then all watermarking dropped by DEC-030 |
+| DEC-019 | Admin controls which agent details (e.g. phone number) show on the website | Approved | 2026-11-24 | Per-agent vs site-wide still open; agent detail settings table in DB |
+| DEC-020 | Automatic currency conversion: prices update by the TZS vs USD rate | Approved | 2026-11-24 | Supersedes the no-conversion part of DEC-007 and Requirements §6.4 |
+| DEC-021 | Exchange rate source: Bank of Tanzania (best available). The agent's entered price and currency stay official; converted price shown as "approx." with the rate date | Approved | 2026-11-25 | Completes DEC-020 |
+| DEC-022 | Backend in PHP; must deploy manually to cPanel with complete SQL files (schema + seed data) | Approved | 2026-11-25 | Framework set by DEC-026 |
+| DEC-023 | Every property listing needs admin approval before it goes live | Approved | 2026-11-25 | Draft → Pending review → Published |
+| DEC-024 | Company profile: the version with team bios (Masaki_Green_Realty_profile_Final) is the source for About and Team | Approved | 2026-11-25 | Supersedes COMPANY_PROFILE.pdf as the content source and the Requirements §5.2 limit on team content |
+| DEC-025 | The existing React frontend is the real website, to be improved, not replaced | Approved | 2026-11-25 | Supersedes the Requirements §14 Blade frontend proposal and the "demo only" prototype brief |
+| DEC-026 | Backend framework: Laravel, deployed manually to cPanel | Approved | 2026-11-25 | Server has PHP 8.5. Manual release must include the vendor folder (built locally), since the server has no Composer |
+| DEC-027 | Pre-render React pages (at least property, listing, blog and service pages) so search engines can index them | Approved | 2026-11-25 | Resolves PND-008 |
+| DEC-028 | Only Super admin manages admin users, site settings and deletions; Admin handles everything else (agents, listings, leads, content) | Approved | 2026-11-25 | Resolves the permission split in PND-004 |
+| DEC-029 | Videos are not watermarked; only photos are | Superseded by DEC-030 | 2026-11-25 | Replaced the video part of DEC-018 (hosting has no FFmpeg). Closed PND-011 |
+| DEC-030 | No watermarking on photos or videos | Approved | 2026-11-25 | Replaces DEC-018 and DEC-029 |
+| DEC-031 | Laravel outputs each property page's SEO HTML (title, meta, main details, price, structured data); React takes over in the browser | Approved | 2026-11-25 | Makes listings approved after a release indexable. Extends DEC-027 |
+| DEC-032 | No maps on the website | Approved | 2026-11-25 | Supersedes map items in Req §5.5, §6.3, §11. Address shown as text. Closes PND-006 |
+| DEC-033 | Client accounts are basic: register, log in, log out, reset password, edit profile | Approved | 2026-11-25 | Narrows DEC-016. No saved searches, alerts or enquiry history. Favourites stay in the browser |
+| DEC-034 | Property videos are uploaded and stored on the cPanel hosting | Approved | 2026-11-25 | Watch Basic plan disk limits; set an upload size limit |
+| DEC-035 | Working rule: build section by section and tell Alex what is being done at each step | Approved | 2026-11-25 | Recorded in AGENTS.md (repo root) |
+| DEC-036 | Company email addresses created: info@, sales@, rentals@, management@, support@, admin@ (masakigreenrealty.co.tz), each with the purpose in docs/BRAND_AND_CONTACTS.md | Approved | 2026-11-25 | Replaces the "proposed, not active" list in Req §3.1 and adds admin@. Website routing proposed in the same doc. Passwords never stored in docs |
+| DEC-037 | Website logo set made from the supplied logo (Alex's request): transparent colour, reversed (navy header), all-white (footer), icon mark, favicons/app icons + web manifest, social images, traced SVGs. Files in assets/brand/logo/ (README.md lists each file and the HTML tags) | Made, awaiting Alex's review | 2026-11-25 | Replaces the "ask Alex for transparent/white versions, don't make our own" note in BRAND_AND_CONTACTS.md. SVG is a trace (tree shading flattened) |
+| DEC-038 | WhatsApp: one company WhatsApp number (+255 657 633 698, from the company profile) used for click-to-chat across the site; no automated WhatsApp notifications | Approved | 2026-11-25 | Closes PND-005. Agents do not get their own WhatsApp links unless Alex decides otherwise |
+| DEC-039 | Price display is set per listing by the agent or admin, from options such as Fixed, Negotiable, Slightly negotiable | Approved | 2026-11-25 | Closes PND-001. Options kept in an admin-managed list so more can be added. Whether "Price on request" is one of them is open |
+| DEC-040 | The site is multilingual, built so languages can be added | Approved | 2026-11-25 | Closes PND-009. Read as English + Swahili at launch (to confirm). Who translates listing text is open |
+| DEC-041 | Agent applications need basic details only; agents then enter property details per listing. No ID or licence document uploads required | Approved | 2026-11-25 | Settles the DEC-014 follow-up on documents |
+| DEC-042 | Other languages are translated with Google Translate | Approved | 2026-11-25 | Answers who translates (DEC-040). Proposed method, to confirm: Google Cloud Translation API translates text when saved, the result is stored and editable by admin, marked as machine translated. Needs a Google Cloud account with billing and an API key in `.env`; free tier covers 500,000 characters a month, then a small per-character fee. Launch languages still read as English + Swahili |
+| DEC-043 | About page team photos: photo 2 is Mr. Shabani Mseba Hassani, with his bio from Profile_Final; photo 1 is the lady Alex named for the team section | Approved | 2026-11-25 | Photo 1's name, role and bio are not in Profile_Final (it has three bios, all men): awaiting Alex. Files in assets/team/ |
+| DEC-044 | The website team section shows only two people: Mr. Shabani Mseba Hassani and the lady in photo 1. Mr. Soba Sang'anya and Mr. Rashid A. Kakungu are not shown | Approved | 2026-11-25 | Alex: "Remove other people". Narrows DEC-024 (profile with team bios) for the team section only; the organisation chart is not affected unless Alex says so |
+| DEC-045 | The lady in team photo 1 is Ms. Joy Samuel Massawe, Real Estate Practitioner, with her bio from Alex's copy of the final profile. Name spelled Hassani for Mr. Shabani Mseba Hassani | Approved | 2026-11-25 | Completes DEC-043. Our PDF copy of the profile lacks her page; Alex's screenshot is the source. Text in docs/TEAM.md; grammar clean-up proposed, not approved |
+| DEC-046 | Team content uses only what the company profile states: original bio wording, no added job titles (none for Mr. Mseba; Ms. Massawe's "Real Estate Practitioner" is in her bio) | Approved | 2026-11-25 | Alex: "No if not mentioned". Proposed grammar clean-up dropped |
+| DEC-047 | Property page addresses (URLs) are created from the property details when the listing is uploaded (e.g. /property/5-bedroom-house-mbezi-beach-mgr-0002), and every page must be indexable by search engines | Approved | 2026-11-25 | Replaces the `#` addresses in the prototype. Supports DEC-027, DEC-031 |
+| DEC-048 | FAQ content rewritten around the questions most asked in Tanzania, including guidance for foreign buyers and tenants | Approved | 2026-11-25 | FAQ page exists in the prototype but its content is replaced. Content is a draft for Alex's review |
+| DEC-049 | Only info@ is shown on the website. Contact forms route to the right mailbox by the type the visitor picks (sales, rentals, management, support, general) | Approved | 2026-11-25 | Narrows how DEC-036 addresses are displayed; routing per docs/BRAND_AND_CONTACTS.md |
+| DEC-050 | Approx. converted price shown next to the official price (DEC-020, 021); prototype 'never converted' wording replaced | Approved | 2026-11-25 | Applies review item 5 |
+| DEC-051 | Price display options per listing, chosen by agent, admin or super admin: Fixed, Negotiable, Slightly negotiable, plus optional 'From' and 'Price on request' | Approved | 2026-11-25 | Settles the open part of DEC-039 |
+| DEC-052 | Newsletter sign-up stays on the website (home and footer), with stored subscribers | Approved | 2026-11-25 | Moves newsletter from 'suggested, not approved' into scope. Backend needs a subscribers table, consent and unsubscribe |
+| DEC-053 | Remove all Google Maps links from the website | Approved | 2026-11-25 | Extends DEC-032 |
+| DEC-054 | Optimise photos (WebP, several sizes); add SEO extras (structured data, share image, sitemap); fix code warnings | Approved | 2026-11-25 | Review S3, S4, S7 |
+| DEC-055 | Draft Privacy Policy and Terms and Conditions based on Tanzanian law (incl. Personal Data Protection Act 2022) | Approved | 2026-11-25 | Drafts for Alex's review; a lawyer check is still advised |
+| DEC-056 | Services page modernised and extended with the extra services from the final profile (property consultation, legal inputs, joint ventures, mortgage and financing, sales and marketing opportunities) | Approved | 2026-11-25 | Settles Conflict 6 / review S8 |
+| DEC-057 | Footer simplified: remove the Properties column; company links and all services (incl. property consultation and joint venture) under Company. Social media icons shown with no links for now | Approved | 2026-11-25 | Alex, 2026-11-25 |
+| DEC-058 | Modernise the home hero image, the Services page and the Insights/Blog section | Approved | 2026-11-25 | Alex, 2026-11-25 |
+| DEC-059 | Frontend and backend are planned and built together, section by section (DEC-035), following plan/docs/BUILD_PLAN.md | Approved | 2026-11-25 | Building starts only when Alex says so; this repo branch holds the plan only |
+| DEC-060 | Logo set approved | Approved | 2026-11-25 | Closes the review in DEC-037. Files in plan/assets/brand/logo/ |
+| DEC-061 | Target audience includes international buyers and tenants (USA, Europe, Australia, Canada, China and others), as well as Tanzanian clients | Approved | 2026-11-25 | Affects languages, USD prominence, FAQ for foreigners, date and phone formats, SEO in English |
+| DEC-062 | The project plan lives in the frontend repo under plan/, with AGENTS.md at the root so any AI agent can work from it | Approved | 2026-11-25 | Alex: "all the files be submitted to repo". Secrets never go in the repo |
+
+## Pending decisions
+
+| ID | Decision required | Status | Notes |
+| --- | --- | --- | --- |
+| PND-001 | Price display options | Decided | Per-listing setting (DEC-039) |
+| PND-002 | Final backend and frontend technology | Decided | Laravel (DEC-026) + React (DEC-025) |
+| PND-003 | Hosting compatibility and capabilities | Partly known | Basic shared cPanel 138, Apache 2.4.71, MariaDB 10.11.19, PHP 8.5 (see docs/HOSTING.md). No SSH, Composer or FFmpeg (2026-11-25). Still unknown: cron, disk limits, PHP extensions |
+| PND-004 | Administration and staff roles | Decided | DEC-015 + DEC-028 |
+| PND-005 | WhatsApp integration method | Decided | Company number, click-to-chat (DEC-038) |
+| PND-006 | Map and location implementation | Closed | No maps (DEC-032). Region / city / neighbourhood list still needed for search |
+| PND-007 | Final frontend design framework | Decided | React (DEC-025) |
+| PND-008 | Search engine indexing for React pages | Decided | Pre-rendering (DEC-027) |
+| PND-009 | Languages | Decided | Multilingual (DEC-040); translation by Google Translate (DEC-042); exact launch languages to confirm |
+| PND-010 | Currency display (header switcher or both prices shown) | Pending | Added 2026-11-25 |
+| PND-012 | Admin and agent dashboard UI: built in Laravel (server pages) or in the React app | Pending | Recommended: Laravel pages (docs/FRONTEND_REVIEW.md §6). Affects backend section 15 |
+| PND-011 | How to watermark videos without FFmpeg | Closed | Not included (DEC-029, then DEC-030) |
+| PND-013 | Launch languages: Alex answered "Yes English". English only at launch, or English + Swahili (+ others for the international audience, DEC-061)? | Pending | Added 2026-11-25 |
+| PND-014 | Region / city / neighbourhood list for search filters | Pending | Start with Dar es Salaam areas if no list is given |

@@ -1,0 +1,148 @@
+# Deployment Guide — Masaki Green Realty
+
+Status: draft, 2026-11-25. Written before the code exists; folder names, file names and the PHP path must be checked and updated when the first release is built.
+Applies to: Basic shared cPanel hosting, PHP 8.5, MariaDB 10.11, Apache 2.4. No SSH, no Composer, no FFmpeg (docs/HOSTING.md).
+Decisions: DEC-013, DEC-022, DEC-025, DEC-026, DEC-027, DEC-031, DEC-034.
+
+Placeholders used below: `CPUSER` = your cPanel username, `example DB names` = whatever cPanel creates (it adds `CPUSER_` in front).
+
+---
+
+## 1. What a release contains
+
+Each release is one zip file, built on a development computer, plus SQL files:
+
+| Item | Contents |
+| --- | --- |
+| `masaki-app.zip` | The full Laravel app **including the `vendor` folder** (no Composer on the server) and the built React frontend inside Laravel's `public` folder |
+| `database/schema.sql` | Full database structure (first install only) |
+| `database/seed.sql` | Starting data: 9 property categories, amenities, availability statuses, enquiry statuses, site settings, first Super admin account |
+| `database/upgrade-<version>.sql` | Changes since the previous release (updates only) |
+| `.env.example` | Settings template, with no real passwords |
+| `RELEASE_NOTES.md` | What changed and any special steps |
+
+Build steps on the development computer (done by the developer, not on the server):
+1. `composer install --no-dev --optimize-autoloader`
+2. Build the React frontend into `public/` and generate the pre-rendered static pages (DEC-027).
+3. Export `schema.sql`, `seed.sql` and the upgrade file for MariaDB 10.11.
+4. Do **not** include `.env`, `storage/logs/*`, cached config, `node_modules` or source maps.
+
+---
+
+## 2. First installation
+
+### 2.1 Choose PHP and extensions
+1. cPanel > Software > **MultiPHP Manager**: set the domain to **PHP 8.5**.
+2. cPanel > Software > **Select PHP Version** > Extensions: make sure these are ticked: `pdo_mysql`, `mysqlnd`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `xml`, `ctype`, `curl`, `zip`, `gd`, `intl`, `bcmath`.
+3. cPanel > Software > **MultiPHP INI Editor** (domain): set
+   - `upload_max_filesize = 256M` and `post_max_size = 260M` (videos are stored on the server, DEC-034; lower these if disk space is tight)
+   - `memory_limit = 256M`
+   - `max_execution_time = 120`
+
+### 2.2 Upload the app (outside the public folder)
+1. cPanel > **File Manager**: create the folder `/home/CPUSER/masaki-app`.
+2. Upload `masaki-app.zip` into it and **Extract**.
+3. Copy everything inside `/home/CPUSER/masaki-app/public` into `/home/CPUSER/public_html`.
+4. Edit `/home/CPUSER/public_html/index.php` so its two paths point at the app:
+   - `require __DIR__.'/../masaki-app/vendor/autoload.php';`
+   - `$app = require_once __DIR__.'/../masaki-app/bootstrap/app.php';`
+5. In the app, tell Laravel that `public_html` is the public folder (done in code by the developer; listed here so nobody undoes it).
+
+Why: the app's code, `.env` and database settings stay outside `public_html`, so they can't be opened from a browser.
+
+### 2.3 Folder permissions
+In File Manager, set **755** on `masaki-app/storage` and `masaki-app/bootstrap/cache` (and their subfolders). If uploads fail, try **775**.
+
+### 2.4 Uploaded photos and videos
+There is no SSH, so `php artisan storage:link` can't be run. Instead, the app saves public uploads straight into `public_html/uploads` (photos, videos, brochures). Create that folder with permission 755. Back this folder up: it holds all property media.
+
+### 2.5 Database
+1. cPanel > Databases > **MySQL Databases**: create a database (e.g. `CPUSER_masaki`) and a user with a strong password; add the user to the database with **All Privileges**.
+2. cPanel > **phpMyAdmin**: select the database > Import > `schema.sql`, then Import > `seed.sql`.
+3. Never import `schema.sql` again on a live site: it would wipe data.
+
+### 2.6 Settings file (.env)
+1. In `masaki-app`, copy `.env.example` to `.env` and edit it in File Manager:
+   - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://masakigreenrealty.co.tz`
+   - `APP_KEY=` the key supplied with the release (generated on the build computer, unique per site, never shared)
+   - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.5
+   - Mail: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.masakigreenrealty.co.tz`, `MAIL_PORT=465`, `MAIL_ENCRYPTION=ssl`, `MAIL_USERNAME=info@masakigreenrealty.co.tz`, `MAIL_PASSWORD=` (type the mailbox password here on the server only), `MAIL_FROM_ADDRESS=info@masakigreenrealty.co.tz`, `MAIL_FROM_NAME="Masaki Green Realty"`. Check host and port in cPanel > Email Accounts > Connect Devices. Routing addresses are in docs/BRAND_AND_CONTACTS.md §5
+   - `QUEUE_CONNECTION=database`
+2. Set `.env` permission to **640**.
+
+### 2.7 SSL
+cPanel > Security > **SSL/TLS Status**: run AutoSSL for the domain and `www`. Then confirm the site forces `https://` (handled in `.htaccess` shipped with the release).
+
+### 2.8 Cron jobs (scheduled tasks)
+Cron is how the site runs jobs on its own: the daily Bank of Tanzania rate update (DEC-021) and sending queued emails.
+
+**What Alex needs to do:** nothing to send us. Just open cPanel > Advanced > **Cron Jobs** and add one job:
+
+- Common Settings: **Once Per Five Minutes** (`*/5 * * * *`)
+- Command:
+  ```
+  /opt/cpanel/ea-php85/root/usr/bin/php /home/CPUSER/masaki-app/artisan schedule:run >> /dev/null 2>&1
+  ```
+  Replace `CPUSER` with your cPanel username. If the PHP path doesn't exist on your server, use `/usr/local/bin/php` instead, or ask the host for "the PHP 8.5 command-line path".
+- Leave "Cron Email" empty, or put your email in it for one day to see any errors, then remove it.
+
+What the schedule runs (set in the code):
+| Job | When |
+| --- | --- |
+| Fetch the TZS/USD rate from the Bank of Tanzania and recalculate converted prices | Daily, 09:00 East Africa Time, with one retry at 12:00 |
+| Send queued emails (enquiry alerts, application and listing status emails) | Every run (every 5 minutes) |
+| Clean old temporary files and logs | Weekly |
+
+**If Cron Jobs is not available on the plan (fallback, built into the admin panel):**
+- Super admin > Settings > Currency: **"Update exchange rate now"** button, which fetches the Bank of Tanzania rate on demand.
+- A field to type the rate by hand if the Bank of Tanzania source is unreachable; the site shows the date of the rate in use.
+- Emails are sent immediately when the enquiry or status change happens instead of being queued (slightly slower page response).
+
+### 2.9 First login and checks
+1. Open `https://masakigreenrealty.co.tz/admin` and log in with the Super admin account from the release notes. **Change the password immediately.**
+2. Run this checklist:
+   - [ ] Home, listings, a property page, blog, contact, FAQ and legal pages load over https
+   - [ ] View page source of a property page: title, description and price are in the HTML (DEC-031)
+   - [ ] Search, filters, comparison and PDF brochure work
+   - [ ] Enquiry form sends an email and appears in the admin dashboard
+   - [ ] Agent application, admin approval, agent listing, admin listing approval all work
+   - [ ] Client register / login / logout / password reset work (DEC-033)
+   - [ ] Photo and video upload work; files appear under `public_html/uploads`
+   - [ ] Exchange rate shows a date; converted prices show "approx."
+   - [ ] `https://masakigreenrealty.co.tz/sitemap.xml` and `/robots.txt` load
+   - [ ] `APP_DEBUG` is false (an error page shows no code details)
+
+---
+
+## 3. Updating to a new release
+
+1. **Back up first:** cPanel > Files > **Backup** (home folder + database), or at least phpMyAdmin > Export of the database and a zip of `public_html/uploads`.
+2. Upload the new `masaki-app.zip` to a new folder, e.g. `/home/CPUSER/masaki-app-new`, and extract it.
+3. Copy the existing `.env` from `masaki-app` into `masaki-app-new`.
+4. In phpMyAdmin, import **only** `upgrade-<version>.sql`.
+5. Rename `masaki-app` to `masaki-app-old`, then `masaki-app-new` to `masaki-app`.
+6. Copy the new `public` contents into `public_html`, **without** touching `public_html/uploads`, and redo the two `index.php` path edits if `index.php` was replaced.
+7. Clear caches: Super admin > Settings > **"Clear cache"** button (replaces `php artisan optimize:clear`, which needs SSH).
+8. Run the checklist in 2.9.
+
+## 4. Rolling back
+
+1. Rename `masaki-app` to `masaki-app-broken` and `masaki-app-old` back to `masaki-app`.
+2. Restore the database from the backup taken in step 3.1 (phpMyAdmin > Import).
+3. Restore the previous `public_html` files (keep `uploads`).
+
+## 5. Backups
+
+| What | How often | How |
+| --- | --- | --- |
+| Database | Daily if possible, and before every update | Host backups if the plan includes them; otherwise phpMyAdmin Export |
+| `public_html/uploads` (photos, videos, brochures) | Weekly and before every update | cPanel Backup or zip download |
+| `.env` | After any change | Download and store safely; never in Git |
+
+Watch disk space on the cPanel home page: videos are stored on the server (DEC-034) and the Basic plan has a limit.
+
+## 6. Not available on this hosting
+
+- Automated deployment (needs SSH): manual only (DEC-013).
+- `php artisan` commands from a terminal: replaced by SQL files, cron and admin buttons.
+- Server-side video processing (no FFmpeg): not needed, watermarking dropped (DEC-030).
