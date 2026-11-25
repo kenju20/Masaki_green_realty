@@ -1,5 +1,7 @@
 # Masaki Green Realty: frontend presentation prototype
 
+> **Project plan and AI working rules:** start with [AGENTS.md](AGENTS.md), then [plan/README.md](plan/README.md). Nothing in the plan is built until Alex approves it.
+
 A frontend-only client presentation of the Masaki Green Realty website, built with React + Vite. It has no backend, no database and no API. Everything that looks interactive runs in the browser on sample data.
 
 ## Commands

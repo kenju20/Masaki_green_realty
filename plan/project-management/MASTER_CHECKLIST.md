@@ -1,0 +1,123 @@
+# Master Checklist — Masaki Green Realty
+
+Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
+Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-065).
+
+---
+
+## Waiting on Alex (short list)
+
+1. **cPanel checks** (PND-003): Cron Jobs available? disk and inode limits, PHP extensions.
+2. **Currency display** (PND-010): header switcher, or both prices side by side.
+3. **Agent details** (DEC-019): per agent or site-wide; show the company number when an agent's is hidden?
+4. **Legal name:** "Masaki Green Realty Limited" on legal pages?
+5. **Rule for sold, rented or archived property pages:** keep, redirect or remove.
+6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
+7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
+8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
+9. **Go-ahead to start building** (plan/docs/BUILD_PLAN.md, phase A).
+
+---
+
+## 1. Planning and decisions
+
+- ✅ Website plan written (online proposal doc, superseded by this plan/ folder); decisions table updated to DEC-041
+- ✅ 12 draft PDFs reviewed; conflicts raised with Alex and resolved by decisions
+- ✅ Decision register: DEC-001 to DEC-046 recorded, superseded items marked (DEC-007 partly, DEC-018, DEC-029)
+- ✅ Changelog kept up to date
+- ✅ Scope document: in scope, out of scope, hosting risks, undecided items (docs/PROJECT_SCOPE.md)
+- ✅ AI working rules for any agent: AGENTS.md at the repo root (Alex is the only decider; build section by section, DEC-035)
+- ✅ Frontend review answered by Alex (DEC-047 to DEC-059); build plan written (docs/BUILD_PLAN.md)
+- ✅ Logo set approved (DEC-060); international audience recorded (DEC-061)
+- ⏳ Pending decisions: PND-003, PND-010
+
+### Decisions at a glance
+| Area | Decided |
+| --- | --- |
+| Business | Not a marketplace (DEC-006); agents apply and are approved by admin (DEC-014); every listing approved by admin (DEC-023) |
+| Roles | Super admin, Admin, Agent, Client (basic account), visitor (DEC-015, 016, 028, 033) |
+| Brand | Navy #07274e, green #238411, white (DEC-003 to 005); logo set (DEC-037, under review) |
+| Property features | Advanced search, comparison, PDF brochures, blog (DEC-008 to 012) |
+| Currency | TZS + USD; agent's price official; approx. conversion at the Bank of Tanzania rate (DEC-020, 021) |
+| Price display | Per listing: Fixed, Negotiable, Slightly negotiable (DEC-039) |
+| Languages | Multilingual (DEC-040); Google Translate (DEC-042) |
+| Contact | Six company emails (DEC-036); company WhatsApp, click-to-chat (DEC-038) |
+| Tech | React frontend kept (DEC-025); Laravel backend (DEC-026); MariaDB; manual cPanel deploy with SQL files (DEC-022) |
+| SEO | Pre-rendered React pages (DEC-027); server-side SEO HTML for property pages (DEC-031) |
+| Media | Photos and videos stored on cPanel (DEC-034); no watermarking (DEC-030) |
+| Not included | Maps (DEC-032), watermarks, payments, owner submissions, commissions, mobile apps, saved searches and alerts |
+| Team | Only Mr. Shabani Mseba Hassani and Ms. Joy Samuel Massawe, original wording, no added titles (DEC-043 to 046) |
+
+## 2. Company profile and content
+
+- ✅ Content source chosen: the final profile with team bios (DEC-024)
+- ✅ Team section text: docs/TEAM.md (2 people, original bios)
+- ✅ Team photos: assets/team/ (square crops, 800 and 400 px, WebP + JPG)
+- ⏳ Optional better photos (see Waiting list #10)
+- ✅ Extra services: added to Services (DEC-056)
+- ⏳ Legal name (Waiting list #7)
+- ⬜ Draft text: Services (DEC-056), Tanzania FAQ incl. foreigners (DEC-048), Privacy and Terms under Tanzanian law (DEC-055), Cookies: drafted during the build, then Alex reviews
+- ⬜ Property photos and the first listings to load
+- ⬜ Blog articles
+
+## 3. Brand and contacts
+
+- ✅ Original logo saved: assets/brand/masaki-logo.png
+- ✅ Logo set: assets/brand/logo/ (master PNGs, PNG/WebP sizes, SVGs, favicons and app icons, web manifest, social images, PREVIEW.png, README with HTML head tags) and assets/brand/masaki-logo-set.zip
+- ✅ Logo set approved (DEC-060)
+- ✅ Brand and contacts guide: docs/BRAND_AND_CONTACTS.md (logo rules, colours, phone, address, email routing)
+- ✅ Six email addresses recorded with their purposes (DEC-036)
+- ✅ Email password kept out of all files; SMTP uses a placeholder in `.env`
+- ⏳ Change the email password and use unique passwords (Waiting list #11)
+
+## 4. Hosting and deployment
+
+- ✅ Server details recorded: Basic shared cPanel 138, Apache 2.4.71, MariaDB 10.11.19, PHP 8.5 (docs/HOSTING.md)
+- ✅ Confirmed: no SSH, Composer or FFmpeg; deployment designed around that
+- ✅ Full manual deployment guide: docs/DEPLOYMENT.md (PHP settings, folders, database import, `.env`, SSL, cron line, fallbacks, first-login checks, updates, rollback, backups)
+- ⏳ cPanel checks: cron, disk and inode limits, PHP extensions (Waiting list #4)
+- ⬜ Backup schedule agreed and a restore tested
+- ⬜ Test install on a subdomain before going live
+
+## 5. Frontend (existing React site)
+
+- ✅ GitHub access given; repo kenju20/Masaki_green_realty
+- ✅ Review written: docs/FRONTEND_REVIEW.md (13 must-change items, 8 suggestions)
+- ✅ Alex's answers recorded (DEC-047 to DEC-059); changes planned in docs/BUILD_PLAN.md
+- ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
+- ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
+- ✅ Dashboards: Laravel pages (DEC-065)
+
+## 6. Backend (Laravel): see docs/BACKEND_CHECKLIST.md
+
+All 20 sections ⬜ Not started. Build one section at a time, reporting to Alex after each.
+1 Setup · 2 Database and SQL files · 3 Login and roles · 4 Agents · 5 Properties and approval · 6 Photos and videos · 7 Search API · 8 Currency · 9 Multilingual (Google Translate) · 10 Enquiries · 11 Emails · 12 Scheduled jobs · 13 Content · 14 SEO · 15 Dashboards (Laravel pages, DEC-065) · 16 PDF brochures · 17 API for React · 18 Security and privacy · 19 Testing · 20 Release
+
+## 7. Project documents
+
+| Document | Status |
+| --- | --- |
+| AGENTS.md (AI rules, repo root) and CLAUDE.md (pointer) | ✅ |
+| plan/README.md (index) | ✅ |
+| docs/BUILD_PLAN.md | ✅ |
+| docs/FRONTEND_REVIEW.md | ✅ answered |
+| project-management/DECISIONS.md | ✅ kept current |
+| project-management/CHANGELOG.md | ✅ kept current |
+| project-management/MASTER_CHECKLIST.md (this file) | ✅ |
+| docs/PROJECT_SCOPE.md | ✅ |
+| docs/HOSTING.md | ✅ (cron, disk and extensions still unknown) |
+| docs/DEPLOYMENT.md | ✅ |
+| docs/BRAND_AND_CONTACTS.md | ✅ |
+| docs/BACKEND_CHECKLIST.md | ✅ |
+| docs/TEAM.md | ✅ |
+| README.md | ⬜ needed before building |
+| PROJECT_REQUIREMENTS.md v1.2 (updated with DEC-014 to 046) | ⬜ needed before building |
+| DATABASE_SCHEMA.md | ⬜ backend section 2 |
+| TASK_TRACKER.md | ⬜ before building |
+| KNOWN_ISSUES.md | ⬜ before building |
+
+## 8. Privacy and legal (DEC-055)
+
+- ⬜ Tanzania Personal Data Protection Act 2022: consent on forms, privacy policy, data access by role
+- ⬜ Cookie consent before analytics (GA4, Search Console, Bing)

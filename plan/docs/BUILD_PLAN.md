@@ -1,0 +1,73 @@
+# Build Plan — Masaki Green Realty (frontend + backend together)
+
+Status: plan only, 2026-11-25. **Nothing is built yet.** Building starts when Alex says so (DEC-059).
+Sources: Alex's answers to docs/FRONTEND_REVIEW.md (DEC-047 to DEC-059), docs/BACKEND_CHECKLIST.md, DECISIONS.md.
+Rule (DEC-035): one section at a time. Before each section the agent says what it will build. After it, the agent reports and waits for Alex's go-ahead.
+
+Key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · **Blocked** = waiting on a decision.
+IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (details per section there). This file sets the build order; it overrides the numbering order in BACKEND_CHECKLIST.md.
+
+---
+
+## Before building (open questions, see DECISIONS.md "Pending")
+- PND-003 cPanel: cron, disk/inode limits, PHP extensions. Affects B11, B12.
+- "Fix insights and blog" (DEC-058): Alex to say what is wrong today, or the agent proposes fixes at the start of F11.
+
+---
+
+## Phase A — Frontend design and content (no backend needed)
+Safe to do first; the site stays a static build until Phase B.
+
+- [ ] F1 **Logo set** (DEC-060): header logo (transparent/SVG), white footer logo, favicons and app icons, web manifest, social share image. Source: plan/assets/brand/logo/.
+- [ ] F2 **Footer** (DEC-057): remove the Properties column; one Company column with About, all services (incl. Property Consultation, Joint Ventures), Insights, FAQ, Contact. Social media icons shown with **no links** for now.
+- [ ] F3 **Remove Google Maps links** on property and contact pages (DEC-053). Address stays as text.
+- [ ] F4 **Modern hero** on the home page (DEC-058): new image and layout, brand colours, fast on mobile.
+- [ ] F5 **Services page** modernised (DEC-056, DEC-058). Services: Property Sales, Rentals, Management, Investment & Advisory, plus from the final profile: Property Consultation, Legal Inputs, Joint Ventures, Mortgage & Financing, Sales & Marketing opportunities. Text drafted from the profile only; Alex reviews.
+- [ ] F6 **Team section** on About (DEC-043 to 046): Mr. Shabani Mseba Hassani and Ms. Joy Samuel Massawe, original bios from plan/docs/TEAM.md, photos from plan/assets/team/web/.
+- [ ] F7 **FAQ rewrite** (DEC-048): questions most asked in Tanzania, plus a section for foreign buyers and tenants (e.g. who can own land, leases and derivative rights through TIC, title deeds, paying in USD/TZS, viewing from abroad, residence and work permits as general info only). Draft; Alex reviews; legal points flagged for a lawyer check.
+- [ ] F8 **Privacy Policy and Terms** drafted for Tanzanian law, incl. the Personal Data Protection Act 2022; Cookies page updated (DEC-055). Drafts; lawyer check advised.
+- [ ] F9 **Price wording**: remove "never converted" text from FAQ, filters, compare and terms (DEC-050). The converted price itself arrives in Phase C.
+- [ ] F10 **Photos** (DEC-054): WebP versions in several sizes, lazy loading kept; target well under 8.4 MB total.
+- [ ] F11 **Insights / blog** fixes and modern layout (DEC-058). Sample articles stay labelled until real ones exist.
+- [ ] F12 **Code warnings**: fix the 3 lint warnings (DEC-054).
+- [ ] F13 **Newsletter** stays on home and footer (DEC-052); form wired to the backend in Phase D.
+- [ ] F14 **Contact details**: show only info@ (DEC-049); the contact form gets a "What is this about?" choice (Sales, Rentals, Management, Support, General) used for routing in Phase D.
+
+## Phase B — Backend foundation + indexable addresses
+- [ ] B1 Project setup (Laravel, `.env.example`, public_html layout, logging, README).
+- [ ] B2 Database and SQL files (all tables incl. `newsletter_subscribers`; `price_display_options` incl. From and Price on request).
+- [ ] B3 Login, roles and permissions (Super admin, Admin, Agent, Client).
+- [ ] F15 **Real page addresses** (DEC-047): replace `#` routes with normal URLs; Apache rewrite to the app; Laravel serves the React app.
+- [ ] F16 **Pre-rendering** of public React pages (DEC-027) in the release build.
+
+## Phase C — Listings, agents and clients
+- [ ] B4 Agents (application, review, approval, suspend, public profile).
+- [ ] B5 Properties and approval. **Slug and URL created from the property details at upload** (category, bedrooms, area, reference), kept stable after publishing (DEC-047).
+- [ ] B6 Photos and videos (GD resize, WebP, size caps).
+- [ ] B7 Search and discovery API.
+- [ ] B8 Currency (Bank of Tanzania rate, approx. price, manual fallback).
+- [ ] F17 Frontend reads listings, articles, FAQ and pages from the API (DEC-025). Sample listings and the preview banner hidden.
+- [ ] F18 **Price display per listing** (DEC-051): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin.
+- [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061).
+- [ ] F20 **Client register and login** pages (DEC-033).
+- [ ] F21 **Become an agent** application page (DEC-014, DEC-041).
+- [ ] F22 Agent details on the property page, as admin allows (DEC-019).
+
+## Phase D — Enquiries, emails, languages, newsletter
+- [ ] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049).
+- [ ] B11 Emails (SMTP via info@; templates).
+- [ ] B12 Scheduled jobs (rate update, email queue, clean-up) + fallbacks.
+- [ ] B9 Multilingual groundwork (DEC-040, DEC-063): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
+- [ ] F23 Enquiry and contact forms send to the backend (DEC-011); WhatsApp stays as click-to-chat (DEC-038).
+- [ ] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052).
+
+## Phase E — Content, SEO, dashboards, release
+- [ ] B13 Content management (pages, team, blog, settings).
+- [ ] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054).
+- [ ] B15 Admin and agent dashboards as Laravel pages (DEC-065).
+- [ ] B16 PDF brochures.
+- [ ] B17 API notes for the frontend.
+- [ ] B18 Security and privacy (PDPA 2022, consent, rate limits).
+- [ ] B19 Testing.
+- [ ] B20 Release: build zip with `vendor` + `.sql`, test install on a subdomain, go live only with Alex's approval after a backup.
+- [ ] F25 Remove sample listings, sample articles and the preview banner before launch (review item 13).

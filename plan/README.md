@@ -1,0 +1,45 @@
+# Masaki Green Realty — Project Plan
+
+This folder is the full plan for the Masaki Green Realty website: a company-run real estate site for Tanzania (not a marketplace), with a React frontend (repo root), a Laravel backend (to be built) and MariaDB, hosted on shared cPanel.
+
+**AI agents and developers: read [`../AGENTS.md`](../AGENTS.md) first.** Alex is the only person who approves decisions.
+
+## Status (2026-11-25)
+- Planning: done. Decisions DEC-001 to DEC-062 approved.
+- Frontend: prototype exists in the repo root; changes planned, not started.
+- Backend: planned, not started.
+- Next: Alex answers the open questions and says when to start Phase A of the build plan.
+
+## Read in this order
+| # | File | What it holds |
+| --- | --- | --- |
+| 1 | [project-management/DECISIONS.md](project-management/DECISIONS.md) | Every approved decision and the pending ones. Overrides everything else |
+| 2 | [project-management/MASTER_CHECKLIST.md](project-management/MASTER_CHECKLIST.md) | Everything done and waiting, by area, with the "Waiting on Alex" list |
+| 3 | [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) | In scope, out of scope, hosting risks |
+| 4 | [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) | Build order: frontend and backend items in phases A to E |
+| 5 | [docs/BACKEND_CHECKLIST.md](docs/BACKEND_CHECKLIST.md) | The 20 backend sections in detail |
+| 6 | [docs/FRONTEND_REVIEW.md](docs/FRONTEND_REVIEW.md) | Review of the current React prototype and Alex's answers |
+| 7 | [docs/HOSTING.md](docs/HOSTING.md) | Server facts and limits (no SSH, Composer or FFmpeg) |
+| 8 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Manual cPanel install, cron, updates, backups |
+| 9 | [docs/BRAND_AND_CONTACTS.md](docs/BRAND_AND_CONTACTS.md) | Logo rules, colours, phone, address, email routing |
+| 10 | [docs/TEAM.md](docs/TEAM.md) | About page team text (original wording) |
+| 11 | [project-management/CHANGELOG.md](project-management/CHANGELOG.md) | History of changes, newest first |
+
+## Folder layout
+```
+AGENTS.md                 rules for any AI agent (repo root)
+CLAUDE.md                 points to AGENTS.md
+plan/
+  README.md               this index
+  docs/                   scope, build plan, backend checklist, hosting, deployment, brand, team, frontend review
+  project-management/     decisions, changelog, master checklist
+  assets/brand/           approved logo set (logo/README.md lists every file and the HTML head tags)
+  assets/team/            team photos (originals + web sizes)
+```
+
+## Still to write (during the build)
+PROJECT_REQUIREMENTS.md v1.2 (requirements updated with DEC-014 onwards), DATABASE_SCHEMA.md (backend section 2), TASK_TRACKER.md and KNOWN_ISSUES.md (when building starts). Until then, DECISIONS.md + BUILD_PLAN.md + BACKEND_CHECKLIST.md are the source.
+
+## Not in this repo
+- Passwords and API keys (they go only in `.env` on the server).
+- Alex's original draft PDFs (company profiles, requirements v1.1, developer quotation). Their confirmed content is already in the decisions and docs.
