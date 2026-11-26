@@ -68,19 +68,21 @@ Status: done, merged 2026-11-26 (PR #23, DEC-089 to DEC-092).
 - [x] Public rule `Property::public()`: published, not deleted, agent not suspended (used by B7 and B14)
 
 ## 6. Photos and videos
-Status: built, in review (branch `section/c-b6-media`, DEC-093, DEC-094).
-- [r] Photo upload: type and size checks (JPG/PNG/WebP, 15 MB, 30 per listing, 15 at a time), resize and compress with GD to WebP 800 + 1600 px (never enlarged, EXIF orientation), cover photo, order, captions, ALT text
-- [r] Video upload stored on hosting (DEC-034): 3 per listing, 100 MB each, MP4/WebM/MOV (DEC-093); no processing (no FFmpeg)
-- [r] No watermarking (DEC-030)
-- [r] Files removed when an image or video is deleted (a soft-deleted listing keeps its files so it can be restored); disk usage visible to Super admin on the dashboard
-- [r] Agent photos resized to WebP 400 + 800 px (K-009)
-- [r] The 8 real listings imported with their 61 photos (DEC-091): `php artisan listings:import-real --export=…` → `real-listings.sql` + `uploads/properties/`
+Status: done, merged 2026-11-26 (PR #24, DEC-093, DEC-094).
+- [x] Photo upload: type and size checks (JPG/PNG/WebP, 15 MB, 30 per listing, 15 at a time), resize and compress with GD to WebP 800 + 1600 px (never enlarged, EXIF orientation), cover photo, order, captions, ALT text
+- [x] Video upload stored on hosting (DEC-034): 3 per listing, 100 MB each, MP4/WebM/MOV (DEC-093); no processing (no FFmpeg)
+- [x] No watermarking (DEC-030)
+- [x] Files removed when an image or video is deleted (a soft-deleted listing keeps its files so it can be restored); disk usage visible to Super admin on the dashboard
+- [x] Agent photos resized to WebP 400 + 800 px (K-009)
+- [x] The 8 real listings imported with their 61 photos (DEC-091): `php artisan listings:import-real --export=…` → `real-listings.sql` + `uploads/properties/`
 
 ## 7. Search and discovery API
-- [ ] Filters: sale/rent, category, region, city, neighbourhood, min/max price, currency, bedrooms, bathrooms, size, amenities, availability (Req §7)
-- [ ] Sorting, pagination, accurate counts, empty results
-- [ ] Similar properties; comparison data (TZS and USD never treated as equal, DEC-009)
-- [ ] Only published, approved listings visible to the public
+Status: built, in review (branch `section/c-b7-search-api`).
+- [r] Filters: sale/rent, category, region, city, neighbourhood, min/max price (within one currency), currency, bedrooms, bathrooms, size, amenities, availability, text search (Req §7) — `GET /api/properties`, same parameter names as the React Properties page
+- [r] Sorting (featured, newest, price both ways with each currency kept together and "on request" last, size), pagination with exact counts, empty results
+- [r] Similar properties (category 3, sale/rent 2, region 1, as the current site); comparison data for up to 4 listings, each price in its own currency (DEC-009) — `GET /api/properties/{slug}`, `/api/properties/compare`
+- [r] Only published, approved listings visible to the public (`Property::public()`); search lists Available and Reserved; a Sold/Rented/Unavailable listing still opens by its address
+- [r] Filter options with counts — `GET /api/property-filters`; 120 requests per minute per visitor
 
 ## 8. Currency
 - [ ] `exchange_rates` table (rate, source, fetched time)

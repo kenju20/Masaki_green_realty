@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AgentApplicationController;
 use App\Http\Controllers\Api\AgentProfileController;
 use App\Http\Controllers\Api\ClientAuthController;
+use App\Http\Controllers\Api\PropertyController;
 use Illuminate\Support\Facades\Route;
 
 // Client accounts for the React site (DEC-033). Cookie sessions via Sanctum (same domain).
@@ -31,3 +32,11 @@ Route::post('agent-applications', [AgentApplicationController::class, 'store'])-
 Route::get('agent-applications/{application}', [AgentApplicationController::class, 'show'])->whereNumber('application')->middleware('throttle:20,1');
 Route::post('agent-applications/{application}', [AgentApplicationController::class, 'update'])->whereNumber('application')->middleware('throttle:5,60');
 Route::get('agents/{slug}', [AgentProfileController::class, 'show'])->where('slug', '[a-z0-9-]+');
+
+// Public listings (B7): read-only, public listings only (Property::public())
+Route::middleware('throttle:120,1')->group(function () {
+    Route::get('properties', [PropertyController::class, 'index']);
+    Route::get('properties/compare', [PropertyController::class, 'compare']);
+    Route::get('properties/{slug}', [PropertyController::class, 'show'])->where('slug', '[a-z0-9-]+');
+    Route::get('property-filters', [PropertyController::class, 'filters']);
+});

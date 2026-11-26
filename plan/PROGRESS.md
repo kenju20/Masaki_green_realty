@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
-| Section | B6 Photos and videos |
-| Status | in review (PR #24 on `section/c-b6-media`) |
-| Next | B7 Search and discovery API, after B6 is approved and merged |
+| Section | B7 Search and discovery API |
+| Status | in review (pull request on `section/c-b7-search-api`) |
+| Next | B8 Currency, after B7 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -37,11 +37,12 @@ Status values: planned · in progress · in review · done.
 | B | F16 Pre-rendering | done (merged 2026-11-26) | section/b-f16-prerendering, PR #21 | DEC-027, DEC-085. 29 finished pages; no new packages |
 | C | B4 Agents | done (merged 2026-11-26) | section/c-b4-agents, PR #22 | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
 | C | B5 Properties and approval | done (merged 2026-11-26) | section/c-b5-properties, PR #23 | DEC-089 to DEC-092. Agent and admin listing pages, approval, lists |
-| C | B6 Photos and videos | in review | section/c-b6-media, PR #24 | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
-| C–E | F17–F25, B7–B20 | planned | | See BUILD_PLAN.md |
+| C | B6 Photos and videos | done (merged 2026-11-26) | section/c-b6-media, PR #24 | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
+| C | B7 Search and discovery API | in review | section/c-b7-search-api | Read-only public API for F17; no decisions needed |
+| C–E | F17–F25, B8–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B6.
+- None for B7. B8 (currency) needs the lawyer's answer on USD prices (DEC-075) for its wording; the rate mechanics can be built meanwhile.
 - **Legal (DEC-075):** Tanzania's foreign currency regulations (GN 198 of 2025) require prices in TZS; the plan allows USD. Owner to get a lawyer's advice. Blocks final wording in F9 and backend B8, F18, F19.
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

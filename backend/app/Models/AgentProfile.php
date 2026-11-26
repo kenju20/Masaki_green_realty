@@ -33,4 +33,21 @@ class AgentProfile extends Model
 
         return $slug;
     }
+
+    /** The details the public may see, as the admin allows (DEC-019, DEC-086). Used by the API (B4, B7). */
+    public function publicData(): array
+    {
+        $show = $this->user?->agentDisplay ?? new AgentDisplaySetting;
+
+        return [
+            'slug' => $this->slug,
+            'name' => $show->show_name ? $this->display_name : 'Masaki Green Realty agent',
+            'photo_url' => $show->show_photo ? $this->photoUrl() : null,
+            'bio' => $show->show_bio ? $this->bio : null,
+            'phone' => $show->show_phone ? $this->phone : null,
+            'email' => $show->show_email ? $this->user?->email : null,
+            'areas' => $this->areas,
+            'specialty' => $this->specialty,
+        ];
+    }
 }

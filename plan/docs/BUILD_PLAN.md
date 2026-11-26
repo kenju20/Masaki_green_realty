@@ -44,8 +44,8 @@ Safe to do first; the site stays a static build until Phase B.
 ## Phase C — Listings, agents and clients
 - [x] B4 Agents (application, review, approval, suspend, public profile; DEC-086, DEC-087).
 - [x] B5 Properties and approval. **Slug and URL created from the property details at upload** (category, bedrooms, area, reference), kept stable after publishing (DEC-047).
-- [r] B6 Photos and videos (GD resize, WebP, size caps; DEC-093, DEC-094). Also imports the 8 real listings MGR-0001 to MGR-0008 with their photos (DEC-091), and resizes agent photos (K-009).
-- [ ] B7 Search and discovery API.
+- [x] B6 Photos and videos (GD resize, WebP, size caps; DEC-093, DEC-094). Also imports the 8 real listings MGR-0001 to MGR-0008 with their photos (DEC-091), and resizes agent photos (K-009).
+- [r] B7 Search and discovery API (`/api/properties`, compare, filters).
 - [ ] B8 Currency (Bank of Tanzania rate, approx. price, manual fallback).
 - [ ] F17 Frontend reads listings, articles, FAQ and pages from the API (DEC-025). Sample listings and the preview banner hidden.
 - [ ] F18 **Price display per listing** (DEC-051): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin.
