@@ -119,3 +119,4 @@ tr.unread td:first-child strong { color: var(--navy); } tr.unread td:first-child
 .lead-note { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin-top: 12px; }
 .gap-top { margin-top: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pad { padding: 12px 16px; margin: 0; } .panel.flush .head-row.pad { margin-bottom: 0; }

@@ -3,6 +3,8 @@
 namespace App\Notifications;
 
 use App\Models\AgentApplication;
+use App\Notifications\Concerns\RetriesEmail;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -13,8 +15,10 @@ use Illuminate\Notifications\Notification;
  * Events: submitted, under_review, more_info_needed (with update link),
  * rejected (with reason), approved (with set-password link).
  */
-class AgentApplicationUpdate extends Notification
+class AgentApplicationUpdate extends Notification implements ShouldQueue
 {
+    use RetriesEmail;
+
     public function __construct(
         public AgentApplication $application,
         public string $event,

@@ -92,6 +92,8 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
     Route::prefix('email')->name('admin.email.')->middleware('can:manage-settings')->group(function () {
         Route::get('/', [EmailTestController::class, 'index'])->name('index');
         Route::post('test', [EmailTestController::class, 'send'])->middleware('throttle:5,10,email-test')->name('test');
+        Route::post('failed/retry', [EmailTestController::class, 'retry'])->name('retry-all');
+        Route::post('failed/{uuid}/retry', [EmailTestController::class, 'retry'])->whereUuid('uuid')->name('retry');
     });
 
     Route::prefix('lists/{list}')->name('admin.lists.')->middleware('can:manage-content')

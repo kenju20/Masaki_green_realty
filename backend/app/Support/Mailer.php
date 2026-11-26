@@ -9,8 +9,9 @@ use Throwable;
 
 /**
  * Sends an email without breaking the visitor's or staff member's action (B11, DEC-105).
- * Emails go out straight away for now; B12 moves them to the queue when cron is available.
- * A failure (e.g. the mail server is down) is logged and the saved data stays saved.
+ * Emails are queued (B12, DEC-106): the schedule sends them when cron runs; without cron they are
+ * sent straight after the page (Maintenance::sendWaitingEmailsLater). A failure is logged and the
+ * saved data stays saved.
  */
 class Mailer
 {
@@ -21,6 +22,7 @@ class Mailer
             is_string($to)
                 ? Notifier::route('mail', $to)->notify($notification)
                 : $to->notify($notification);
+            Maintenance::sendWaitingEmailsLater();
 
             return true;
         } catch (Throwable $e) {

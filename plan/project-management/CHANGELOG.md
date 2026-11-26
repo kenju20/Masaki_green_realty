@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B11 emails — in review)
+## 2026-11-26 (B12 scheduled jobs — in review)
+- B11 merged into main (PR #34).
+- Approved DEC-106 (dashboard clean-up fallback; failed emails listed with "Try again").
+- Built B12 on branch `section/d-b12-scheduled-jobs`: schedule (heartbeat, rate 09:00 + retry 12:00 only after a failure, `applications:clean` daily, weekly tidy-up, queue worker last); cron detection (`CronStatus`); queued emails with 3 tries; fallbacks without cron (`Maintenance`: emails after the page, daily clean-up from the dashboard); password reset and verification through the safe sender; Super admin > Email shows cron status, waiting emails and failed emails with "Try again" (reasons without the password or file paths). Fixes K-005 and K-021; closes T-009.
+- Tests: 208 Laravel tests passing (12 new); local MariaDB check with cron off, cron on, a broken mail server (3 tries, then failed list, Try again after the fix) and the dashboard clean-up.
+- Docs: BUILD_PLAN, BACKEND_CHECKLIST §11–12, PROGRESS (next: B9), MASTER_CHECKLIST, KNOWN_ISSUES (K-005, K-021, new K-023), TASK_TRACKER (T-009), DEPLOYMENT §2.8, backend README.
+
+## 2026-11-26 (B11 emails — merged)
 - B10 merged into main (PR #33).
 - Approved DEC-105 (English only for now, send straight away, visitor confirmation, test-email button).
 - Built B11 on branch `section/d-b11-emails`: branded email layout (PNG logo for email programs, brand colours, company footer); new emails for leads (routed mailbox with Reply-To the visitor), agent copies (no visitor contact details; also on reassign), visitor confirmation, admin@ alerts (agent applications, listings submitted or changed after publishing), listing approved / sent back to the agent; `Mailer::send` logs failures without losing data; Super admin > Email page with test email. Fixes K-011.

@@ -5,15 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Notifications\TestEmail;
 use App\Support\ActivityLog;
+use App\Support\CronStatus;
+use App\Support\FailedEmails;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 use Throwable;
 
 /**
- * Super admin > Email (B11, DEC-105). Shows the mail settings from .env (never the password)
- * and sends a test email, so the installer can check SMTP without SSH.
+ * Super admin > Email (B11, DEC-105; B12, DEC-106). Shows the mail settings from .env (never the
+ * password), sends a test email (SMTP check without SSH), shows whether cron runs the schedule,
+ * and lists failed emails with "Try again".
  */
 class EmailTestController extends Controller
 {
@@ -31,6 +35,10 @@ class EmailTestController extends Controller
                 'Sent from' => config('mail.from.name').' <'.config('mail.from.address').'>',
             ],
             'to' => old('to', $request->user()->email),
+            'lastRun' => CronStatus::lastRun(),
+            'cronRunning' => CronStatus::running(),
+            'waiting' => DB::table('jobs')->count(),
+            'failed' => FailedEmails::all(),
         ]);
     }
 
@@ -49,6 +57,21 @@ class EmailTestController extends Controller
         return back()->with('status', config('mail.default') === 'log'
             ? 'Test email written to the log file (MAIL_MAILER=log). Nothing was sent.'
             : "Test email sent to {$data['to']}. If it doesn't arrive in a few minutes, check the spam folder.");
+    }
+
+    /** "Try again" on one failed email, or on all of them (B12, DEC-106). */
+    public function retry(Request $request, ?string $uuid = null): RedirectResponse
+    {
+        $ids = $uuid ? [$uuid] : FailedEmails::all()->pluck('uuid')->all();
+        if ($uuid && ! DB::table('failed_jobs')->where('uuid', $uuid)->exists()) {
+            abort(404);
+        }
+        if ($ids) {
+            FailedEmails::retry($ids);
+            ActivityLog::record($request->user(), 'email.retried', null, ['count' => count($ids)]);
+        }
+
+        return back()->with('status', count($ids) === 1 ? 'The email will be sent again.' : count($ids).' emails will be sent again.');
     }
 
     /** The server's message, without the password or long stack details. */
