@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | B7 Search and discovery API |
-| Status | in review (pull request on `section/c-b7-search-api`) |
+| Status | in review (PR #25 on `section/c-b7-search-api`) |
 | Next | B8 Currency, after B7 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -38,7 +38,7 @@ Status values: planned · in progress · in review · done.
 | C | B4 Agents | done (merged 2026-11-26) | section/c-b4-agents, PR #22 | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
 | C | B5 Properties and approval | done (merged 2026-11-26) | section/c-b5-properties, PR #23 | DEC-089 to DEC-092. Agent and admin listing pages, approval, lists |
 | C | B6 Photos and videos | done (merged 2026-11-26) | section/c-b6-media, PR #24 | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
-| C | B7 Search and discovery API | in review | section/c-b7-search-api | Read-only public API for F17; no decisions needed |
+| C | B7 Search and discovery API | in review | section/c-b7-search-api, PR #25 | Read-only public API for F17; no decisions needed |
 | C–E | F17–F25, B8–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
