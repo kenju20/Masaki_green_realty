@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
 | Section | F26a Insights, FAQ, legal pages and team from the database |
-| Status | in review (pull request on `section/e-f26a-content-from-backend`) |
+| Status | in review (PR #42 on `section/e-f26a-content-from-backend`) |
 | Next | F26b Company details and social icons from the backend, after F26a is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -55,7 +55,7 @@ Status values: planned · in progress · in review · done.
 | E | B13a Insights management | done (merged 2026-11-26) | section/e-b13a-insights, PR #39 | DEC-110, DEC-111 |
 | E | B13b FAQ, legal pages and team | done (merged 2026-11-26) | section/e-b13b-faq-legal-team, PR #40 | DEC-112 |
 | E | B13c Site settings | done (merged 2026-11-26) | section/e-b13c-site-settings, PR #41 | DEC-113 |
-| E | F26a Content pages from the database | in review | section/e-f26a-content-from-backend | DEC-114 |
+| E | F26a Content pages from the database | in review | section/e-f26a-content-from-backend, PR #42 | DEC-114 |
 | E | F26b, F25, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
