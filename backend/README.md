@@ -80,6 +80,20 @@ php artisan test                  # run the tests
 - Super admin dashboard shows disk space used by uploads (`App\Support\DiskUsage`).
 - `php artisan listings:import-real [--export=DIR]` imports the 8 real listings from `database/data/real-listings.json` and `../plan/assets/photos-original/`; with `--export` it writes `real-listings.sql` (lists looked up by slug) and the photo files for the first installation (DEPLOYMENT.md).
 
+## Public listings API (B7, DEC-008, DEC-009)
+
+Read-only, public listings only (`Property::public()`), 120 requests a minute per visitor. Used by the React site from F17.
+
+| Endpoint | What |
+| --- | --- |
+| `GET /api/properties` | Search. Parameters (same names as the React Properties page): `tx` (sale/rent), `cat` (slug or name), `region`, `city`, `area`, `cur` (TZS/USD), `min`/`max` (only with `cur`), `beds`/`baths` (at least), `smin`/`smax` (m², building size or else land size), `status` (available/reserved), `am` (amenities, `|`-separated, all required), `q` (words), `sort` (featured, newest, price-asc, price-desc, size-desc), `page`, `per_page` (1–48, default 12). Returns `data` (cards) and `meta` (total, page, last_page, from, to, `mixed_currency_price_sort`) |
+| `GET /api/properties/{slug}` | One listing: details, photos (800/1600), videos, amenities, the agent's allowed details (DEC-086), `similar` (3). Sold/rented listings open too (`available: false`) |
+| `GET /api/properties/compare?refs=MGR-0001,MGR-0002` | Up to 4 listings; each price in its own currency; `not_found` lists unknown or hidden references |
+| `GET /api/property-filters` | Categories, locations (region → city → area), amenities, currencies, availability, sorts, each with the number of listings in search |
+
+- Search lists Available and Reserved listings, as the current site does. Prices are returned exactly as entered; "Price on request" hides the amount. No conversion here (B8).
+- Code: `App\Support\PublicListings` (filters, sorting, similar), `App\Support\PropertyPresenter` (JSON shapes).
+
 ## Public site (F15, DEC-047)
 
 The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `robots.txt`, `site.webmanifest`. These copies are git-ignored.

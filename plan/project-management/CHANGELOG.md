@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B6 photos and videos — in review)
+## 2026-11-26 (B7 search API — in review)
+- B6 merged into main (PR #24).
+- Built B7 on branch `section/c-b7-search-api`: public read-only API — search with the React page's filter names (price only within a currency, DEC-009), sorting as the current site (each currency together, "on request" last), pagination with exact counts; one listing with photos, videos, amenities, allowed agent details and 3 similar; comparison of up to 4 listings; filter options with counts; rate limit. Agent public details moved into `AgentProfile::publicData()` (same output). No database changes, no decisions needed.
+- Tests: 143 passing (10 new). Spot checks on the local MariaDB with the 8 real listings.
+- Docs: backend README (API reference), BACKEND_CHECKLIST §6 done / §7 in review, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST.
+
+## 2026-11-26 (B6 photos and videos — merged)
 - B5 merged into main (PR #23).
 - Approved DEC-093 (photos 30 × 15 MB; videos 3 × 100 MB) and DEC-094 (agent media changes on a live listing need approval). DEC-091 marked done.
 - Built B6 on branch `section/c-b6-media`: `ImageProcessor` (GD → WebP 800 + 1600, never enlarged, EXIF orientation, 40 MP cap); photo upload, cover, order, caption, ALT and delete; video upload and delete; same actions for agents (own, not archived) and admins; files removed with the photo or video; disk usage on the Super admin dashboard; agent photos as WebP 400 + 800; `listings:import-real` imports MGR-0001 to MGR-0008 with 61 photos as published company listings and exports `real-listings.sql` + photos for the first installation. Addresses no longer repeat the area when the title already has it, and keep decimals readable ("6-4-acre"). No database changes.

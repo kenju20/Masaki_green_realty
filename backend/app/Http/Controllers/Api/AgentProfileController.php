@@ -14,17 +14,6 @@ class AgentProfileController extends Controller
         $profile = AgentProfile::with(['user.agentDisplay'])->where('slug', $slug)->first();
         abort_unless($profile && $profile->user?->isAgent() && $profile->user->isActive(), 404);
 
-        $show = $profile->user->agentDisplay ?? new \App\Models\AgentDisplaySetting;
-
-        return response()->json(['agent' => [
-            'slug' => $profile->slug,
-            'name' => $show->show_name ? $profile->display_name : 'Masaki Green Realty agent',
-            'photo_url' => $show->show_photo ? $profile->photoUrl() : null,
-            'bio' => $show->show_bio ? $profile->bio : null,
-            'phone' => $show->show_phone ? $profile->phone : null,
-            'email' => $show->show_email ? $profile->user->email : null,
-            'areas' => $profile->areas,
-            'specialty' => $profile->specialty,
-        ]]);
+        return response()->json(['agent' => $profile->publicData()]);
     }
 }
