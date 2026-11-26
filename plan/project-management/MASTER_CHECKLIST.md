@@ -2,8 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-080). Live build status: plan/PROGRESS.md.
-Updated 2026-11-26: building started. F1–F13 merged; F14 (last of Phase A) in review.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-081). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: Phase A (F1–F14) merged. Phase B started: B1 in review.
 
 ---
 
@@ -17,7 +17,7 @@ Updated 2026-11-26: building started. F1–F13 merged; F14 (last of Phase A) in 
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F13 merged; F14 in review.
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). Phase A merged; B1 in review.
 10. **Lawyer's advice on currency** (DEC-075): may listings show USD prices under GN 198 of 2025? Also a lawyer check of the FAQ legal answers (F7) and legal pages (F8).
 11. **Data protection (F8):** PDPC registration number; hosting server country; create the legal@ mailbox.
 
@@ -101,14 +101,14 @@ Updated 2026-11-26: building started. F1–F13 merged; F14 (last of Phase A) in 
 - ✅ F11 Insights / blog: merged 2026-11-26 (PR #13, DEC-058, DEC-079)
 - ✅ F12 Code warnings: merged 2026-11-26 (PR #14, DEC-054)
 - ✅ F13 Newsletter on home page: merged 2026-11-26 (PR #15, DEC-052)
-- 🔍 F14 Contact details and enquiry type: built on branch section/a-f14-enquiry-type, pull request open (DEC-049, DEC-080). Last section of Phase A
+- ✅ F14 Contact details and enquiry type: merged 2026-11-26 (PR #16, DEC-049, DEC-080). Phase A complete
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)
 
 ## 6. Backend (Laravel): see docs/BACKEND_CHECKLIST.md
 
-All 20 sections ⬜ Not started. Build one section at a time, reporting to Alex after each.
+🔍 B1 Project setup: Laravel 13 in `backend/`, pull request open (DEC-081). Other 19 sections ⬜ Not started. Build one section at a time, reporting to the owner after each.
 1 Setup · 2 Database and SQL files · 3 Login and roles · 4 Agents · 5 Properties and approval · 6 Photos and videos · 7 Search API · 8 Currency · 9 Multilingual (Google Translate) · 10 Enquiries · 11 Emails · 12 Scheduled jobs · 13 Content · 14 SEO · 15 Dashboards (Laravel pages, DEC-065) · 16 PDF brochures · 17 API for React · 18 Security and privacy · 19 Testing · 20 Release
 
 ## 7. Project documents
@@ -129,11 +129,11 @@ All 20 sections ⬜ Not started. Build one section at a time, reporting to Alex 
 | docs/BRAND_AND_CONTACTS.md | ✅ |
 | docs/BACKEND_CHECKLIST.md | ✅ |
 | docs/TEAM.md | ✅ |
-| README.md | ⬜ needed before building |
+| README.md (repo) and backend/README.md | ✅ |
 | PROJECT_REQUIREMENTS.md v1.2 (updated with DEC-014 to 046) | ⬜ needed before building |
-| DATABASE_SCHEMA.md | ⬜ backend section 2 |
-| TASK_TRACKER.md | ⬜ before building |
-| KNOWN_ISSUES.md | ⬜ before building |
+| DATABASE_SCHEMA.md | 🔍 placeholder (B1); written in B2 |
+| TASK_TRACKER.md | ✅ started (B1) |
+| KNOWN_ISSUES.md | ✅ started (B1) |
 
 ## 8. Privacy and legal (DEC-055)
 

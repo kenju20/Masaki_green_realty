@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F14 enquiry type — in review)
+## 2026-11-26 (B1 Laravel setup — in review)
+- F14 merged into main (PR #16). **Phase A complete.**
+- Approved DEC-081 (Laravel 13 in `backend/` of this repo, Composer targets PHP 8.3, public path from `index.php`, uploads disk, file sessions/cache until B2).
+- Built B1 on branch `section/b-b1-laravel-setup`: Laravel 13.44 app; starter extras removed (welcome page, Vite/npm files, and the starter's own AGENTS.md/CLAUDE.md, since the repo-root AGENTS.md is the only rulebook). `.env.example` rewritten with production defaults and no secrets (MariaDB, SMTP via info@, database queue, daily logs, Africa/Dar_es_Salaam, uploads path). `public/index.php` sets the public folder to its own directory; new `uploads` disk writes to `UPLOADS_PATH` (public_html/uploads). Health check at /up kept. Tests: 7 passing (health, no welcome page, errors hidden and logged, uploads disk, .env.example safety, index.php public path).
+- Docs: backend/README.md, plan/docs/DATABASE_SCHEMA.md (placeholder), TASK_TRACKER.md and KNOWN_ISSUES.md started; DEPLOYMENT.md §1, §2.2, §2.4, §2.6 updated to match the code; HOSTING.md, BACKEND_CHECKLIST §1, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, AGENTS.md §0, READMEs.
+- Blocker cleared: Packagist was not reachable from Claude's workspace; Kennedy allowed it in Claude's network settings.
+
+## 2026-11-26 (F14 enquiry type — merged)
 - F13 merged into main (PR #15).
 - Approved DEC-080 (keep the 7 enquiry choices and map them to mailboxes).
 - Built F14 on branch `section/a-f14-enquiry-type` (DEC-049): form label "What is this about?" on the contact and service forms; `ENQUIRY_ROUTES` (choice → route key) and `PROPERTY_ROUTES` (sale/rent) added to `src/data/company.js` for the backend (B10, F23). Mailbox addresses are not in the frontend; routing table added to BRAND_AND_CONTACTS §5.1. Checked that only info@ is shown on the site (legal@ on the Privacy Policy only). support@ choice left as an open question.

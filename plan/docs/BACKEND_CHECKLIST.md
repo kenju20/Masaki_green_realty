@@ -10,7 +10,7 @@ Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · *
 
 ## Before section 1 starts (blockers)
 
-- [ ] **Access to the React frontend repository** (Alex is arranging GitHub access). Needed to match the API to what the frontend already expects.
+- [x] **Access to the React frontend repository**: given; backend lives in `backend/` of the same repo (DEC-081).
 - [x] **Dashboards**: Laravel server pages (DEC-065).
 - [x] **Languages at launch**: English only (DEC-063). Later languages via Google Translate (DEC-042), which needs a Google Cloud account with billing and an API key.
 - [x] **Locations**: start with Dar es Salaam areas; admin adds more (DEC-064).
@@ -20,12 +20,13 @@ Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · *
 ---
 
 ## 1. Project setup
-- [ ] Laravel version that supports PHP 8.5; project structure agreed with the frontend repo
-- [ ] `.env.example` with every setting (no secrets), production defaults (`APP_DEBUG=false`)
-- [ ] App runs from `public_html` with code outside it (DEPLOYMENT.md §2.2)
-- [ ] Uploads saved to `public_html/uploads` (no `storage:link`)
-- [ ] Error logging to file, no error details shown to visitors
-- [ ] Docs created: README.md, DATABASE_SCHEMA.md, TASK_TRACKER.md, KNOWN_ISSUES.md
+Status: built, in review (branch `section/b-b1-laravel-setup`, DEC-081).
+- [r] Laravel 13 (PHP 8.3–8.5) in `backend/`; Composer targets PHP 8.3 so `vendor/` runs on 8.5
+- [r] `.env.example` with every setting (no secrets), production defaults (`APP_DEBUG=false`), checked by a test
+- [r] App runs from `public_html` with code outside it: `index.php` sets the public path to its own folder (DEPLOYMENT.md §2.2)
+- [r] Uploads saved to `public_html/uploads` through the `uploads` disk and `UPLOADS_PATH` (no `storage:link`)
+- [r] Error logging to daily files (14 days), no error details shown to visitors (tested)
+- [r] Docs created: backend/README.md, DATABASE_SCHEMA.md (placeholder until B2), TASK_TRACKER.md, KNOWN_ISSUES.md
 
 ## 2. Database and SQL files
 - [ ] Migrations for every table (users, roles, agent_applications, agent_profiles, agent_display_settings, properties, property_translations, property_images, property_videos, categories, amenities, locations, price_display_options, enquiries, enquiry_notes, exchange_rates, pages, page_translations, blog_posts, blog_categories, tags, testimonials, team_members, settings, activity_log, jobs, password_resets)

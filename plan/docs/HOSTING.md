@@ -19,7 +19,7 @@ Related: DEC-013, DEC-022, DEC-026 and PND-003 in project-management/DECISIONS.m
 
 ## What this means for the build
 
-- **Laravel (DEC-026):** MariaDB 10.11 is supported by Laravel. Use a Laravel release that officially supports PHP 8.5, and select PHP 8.5 in cPanel MultiPHP Manager for the domain.
+- **Laravel (DEC-026, DEC-081):** Laravel 13 supports PHP 8.3–8.5 and MariaDB 10.11. Select PHP 8.5 in cPanel MultiPHP Manager for the domain. The `vendor` folder is built on the developer's computer targeting PHP 8.3, which runs on 8.5.
 - **Database (DEC-022):** ship complete .sql files (schema + seed data) to import with phpMyAdmin. Target MariaDB 10.11 syntax.
 - **Email:** sendmail is present, so enquiry emails can be sent from the server. SMTP through the domain's mailbox is still recommended for better delivery.
 - **Shared "Basic" plan:** CPU, memory, disk space and file-count (inode) limits apply. Property photos are fine; many large videos may hit the disk limit.
