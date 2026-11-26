@@ -1,10 +1,10 @@
 import { useState } from 'react'
+import { useCompany } from '../lib/company'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { PageHero } from '../components/Layout'
 import { apiSendForm } from '../lib/api'
 import { useApi } from '../lib/useApi'
-import { COMPANY } from '../data/company'
 import { useNoIndex, usePageTitle } from '../lib/usePageTitle'
 
 /*
@@ -111,6 +111,7 @@ function Done({ title, text }) {
 }
 
 export default function BecomeAgent() {
+  const { COMPANY } = useCompany()
   usePageTitle('Become an Agent', 'Apply to list properties with Masaki Green Realty. Basic details only; every agent is approved by our team.')
   const [done, setDone] = useState(null)
   return (
@@ -140,6 +141,7 @@ export default function BecomeAgent() {
 
 /** The private "more information needed" link from the email (DEC-087). */
 export function UpdateAgentApplication() {
+  const { COMPANY } = useCompany()
   useNoIndex()
   usePageTitle('Update your agent application')
   const { id } = useParams()

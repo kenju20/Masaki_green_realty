@@ -66,8 +66,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B13a Insights management (DEC-110, DEC-111): drafts, preview, publish, schedule, archive, categories, tags, covers, SEO fields; API for F26; the 6 current articles imported as drafts.
 - [x] B13b FAQ, legal pages and team (DEC-110, DEC-112; adds the FAQ tables; current text imported word for word).
 - [x] B13c Site settings: contacts and social links (Super admin; DEC-110, DEC-113), plus the Clear cache button.
-- [r] F26a **Insights, FAQ, legal pages and team** read from the backend (DEC-098, DEC-114).
-- [ ] F26b **Company details and social icons** read from the backend across the site (DEC-113, DEC-114).
+- [x] F26a **Insights, FAQ, legal pages and team** read from the backend (DEC-098, DEC-114).
+- [r] F26b **Company details and social icons** read from the backend across the site (DEC-113, DEC-114, DEC-115).
 - [ ] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054); also search-engine HTML for Insights articles, FAQ and the legal pages, no longer pre-built since F26a (DEC-114, K-028).
 - [ ] B15 Admin and agent dashboards as Laravel pages (DEC-065).
 - [ ] B16 PDF brochures.

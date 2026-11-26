@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
+import { useCompany } from '../lib/company'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs } from '../components/Layout'
 import { canonicalUrl, usePageTitle } from '../lib/usePageTitle'
 import { EnquiryForm, Empty, PropertyCard } from '../components/Widgets'
-import { COMPANY, waLink } from '../data/company'
 import { useApi } from '../lib/useApi'
 import { toListing } from '../lib/listings'
 import { LoadError } from '../components/ApiState'
@@ -65,6 +65,7 @@ function Gallery({ p }) {
 }
 
 function ShareBox({ p }) {
+  const { COMPANY } = useCompany()
   const { toast } = useStore()
   // The page's real address, so share links also work in the pre-rendered page (F16)
   const url = canonicalUrl(useLocation().pathname)
@@ -86,6 +87,7 @@ function ShareBox({ p }) {
 }
 
 function Brochure({ p, onClose }) {
+  const { COMPANY } = useCompany()
   const { toast } = useStore()
   useEffect(() => {
     document.body.classList.add('printing-brochure')
@@ -136,7 +138,7 @@ function Brochure({ p, onClose }) {
                 {p.land && <><dt>Land size</dt><dd>{p.land.toLocaleString()} m²</dd></>}
                 {p.floors && <><dt>Floors</dt><dd>{p.floors}</dd></>}
                 <dt>Status</dt><dd>{p.status}</dd>
-                <dt>{p.agent ? 'Agent' : 'Listed by'}</dt><dd>{agentLine(p.agent)}</dd>
+                <dt>{p.agent ? 'Agent' : 'Listed by'}</dt><dd>{agentLine(p.agent, COMPANY.name)}</dd>
                 {rateNote(p.approx) && <><dt>Conversion</dt><dd>{rateNote(p.approx)}</dd></>}
               </dl>
             </div>
@@ -156,6 +158,7 @@ function Brochure({ p, onClose }) {
 }
 
 export default function PropertyDetail() {
+  const { COMPANY, waLink } = useCompany()
   const { slug } = useParams()
   // The listing comes from the database (F17, B7); its search-engine page is made by Laravel in B14
   const res = useApi(`/properties/${slug}`)

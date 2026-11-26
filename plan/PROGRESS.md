@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | F26a Insights, FAQ, legal pages and team from the database |
-| Status | in review (PR #42 on `section/e-f26a-content-from-backend`) |
-| Next | F26b Company details and social icons from the backend, after F26a is approved and merged |
+| Section | F26b Company details and social icons from Settings |
+| Status | in review (pull request on `section/e-f26b-company-details`) |
+| Next | B14 SEO, after F26b is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -55,11 +55,12 @@ Status values: planned · in progress · in review · done.
 | E | B13a Insights management | done (merged 2026-11-26) | section/e-b13a-insights, PR #39 | DEC-110, DEC-111 |
 | E | B13b FAQ, legal pages and team | done (merged 2026-11-26) | section/e-b13b-faq-legal-team, PR #40 | DEC-112 |
 | E | B13c Site settings | done (merged 2026-11-26) | section/e-b13c-site-settings, PR #41 | DEC-113 |
-| E | F26a Content pages from the database | in review | section/e-f26a-content-from-backend, PR #42 | DEC-114 |
-| E | F26b, F25, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
+| E | F26a Content pages from the database | done (merged 2026-11-26) | section/e-f26a-content-from-backend, PR #42 | DEC-114 |
+| E | F26b Company details from Settings | in review | section/e-f26b-company-details | DEC-115 |
+| E | F25, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for F26a. Before launch: the team publishes the Insights articles it approves (Admin > Insights); until then the Insights page says "Articles coming soon". Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for F26b. Before launch: the team publishes the Insights articles it approves (Admin > Insights); until then the Insights page says "Articles coming soon". Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
