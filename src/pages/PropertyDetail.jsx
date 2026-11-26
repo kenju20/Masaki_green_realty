@@ -28,7 +28,7 @@ function Gallery({ p }) {
     <div className="gallery">
       <div className="gallery-main">
         <button className="gallery-open" onClick={() => setLb(true)} aria-label="Open full-screen gallery">
-          <PropertyImage img={p.gallery[i]} alt={imgAlt(p, i)} eager />
+          <PropertyImage img={p.gallery[i]} alt={imgAlt(p, i)} eager sizes="(max-width: 1000px) 100vw, 66vw" />
         </button>
         {n > 1 && <>
           <button className="gal-nav prev" onClick={() => go(-1)} aria-label="Previous image"><Icon name="left" /></button>
@@ -41,7 +41,7 @@ function Gallery({ p }) {
         <div className="gallery-thumbs" role="tablist" aria-label="Gallery images">
           {p.gallery.map((g, k) => (
             <button key={k} role="tab" aria-selected={k === i} className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={`Show image ${k + 1}`}>
-              <PropertyImage img={g} alt="" label={false} />
+              <PropertyImage img={g} alt="" label={false} sizes="160px" />
             </button>
           ))}
         </div>
@@ -50,7 +50,7 @@ function Gallery({ p }) {
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Image gallery" onClick={(e) => e.target === e.currentTarget && setLb(false)}>
           <button className="lb-close" onClick={() => setLb(false)} aria-label="Close gallery"><Icon name="x" size={26} /></button>
           <button className="lb-nav prev" onClick={() => go(-1)} aria-label="Previous image"><Icon name="left" size={30} /></button>
-          <div className="lb-img"><PropertyImage img={p.gallery[i]} alt={imgAlt(p, i)} /></div>
+          <div className="lb-img"><PropertyImage img={p.gallery[i]} alt={imgAlt(p, i)} sizes="100vw" /></div>
           <button className="lb-nav next" onClick={() => go(1)} aria-label="Next image"><Icon name="right" size={30} /></button>
           <span className="lb-count">{i + 1} / {n} · {p.title}</span>
         </div>

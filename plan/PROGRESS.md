@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F9 Price wording |
-| Status | in review (PR #11 on `section/a-f9-price-wording`) |
-| Next | F10 Photos (WebP), after F9 is approved and merged |
+| Section | F10 Photos (WebP) |
+| Status | in review (PR #12 on `section/a-f10-photos`) |
+| Next | F11 Insights / blog, after F10 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -24,8 +24,8 @@ Status values: planned · in progress · in review · done.
 | A | F6 Team section | done (merged 2026-11-26) | section/a-f6-team, PR #8 | DEC-043 to DEC-046, DEC-073, DEC-074 |
 | A | F7 FAQ rewrite | done (merged 2026-11-26) | section/a-f7-faq, PR #9 | DEC-048, DEC-061. Legal answers are drafts for a lawyer; payment currency left out (DEC-075) |
 | A | F8 Privacy, Terms, Cookies | done (merged 2026-11-26) | section/a-f8-legal-pages, PR #10 | DEC-055, DEC-076, DEC-077. Drafts; lawyer check required; 2 PENDING CONFIRMATION items |
-| A | F9 Price wording | in review | section/a-f9-price-wording, PR #11 | DEC-050; neutral "shown as listed" wording while DEC-075 is open. The converted price itself is F19 |
-| A | F10 Photos (WebP) | planned | | Question 3 |
+| A | F9 Price wording | done (merged 2026-11-26) | section/a-f9-price-wording, PR #11 | DEC-050; neutral "shown as listed" wording while DEC-075 is open. The converted price itself is F19 |
+| A | F10 Photos (WebP) | in review | section/a-f10-photos, PR #12 | DEC-054, DEC-078. Phone set 3.1 MB (was 8.4 MB) |
 | A | F11 Insights / blog | planned | | Question 6. Sample article "TZS or USD?" explains USD pricing, the topic of DEC-075; sample, removed in F25 |
 | A | F12 Code warnings | planned | | Lint now shows 5 warnings, not 3 (newer oxlint) |
 | A | F13 Newsletter placement | planned | | |
@@ -40,7 +40,7 @@ Status values: planned · in progress · in review · done.
 ## Questions for the owner (asked when each section comes up)
 1. ~~F5 service names~~ Answered: profile names used; Mortgage & Financing removed (DEC-072). Owner to review the drafted service text in the F5 pull request.
 2. ~~F4 hero image~~ Answered: keep the Amber Coast image (DEC-070).
-3. F10: convert photos to WebP once on the build machine (no new package), or add a Vite image plugin (new package)? F4 used the one-time method for the hero image only.
+3. ~~F10 WebP method~~ Answered: one-time conversion, no new package (DEC-078).
 4. F14: replace the 7 enquiry types with Sales, Rentals, Management, Support, General, or keep 7 and map each to a mailbox?
 5. ~~F6 Mseba bio~~ Answered: fix the three typos (DEC-073).
 6. F11: what is wrong with Insights today?

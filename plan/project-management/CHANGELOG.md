@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F9 price wording — in review)
+## 2026-11-26 (F10 photos — in review)
+- F9 merged into main (PR #11).
+- Approved DEC-078: one-time WebP conversion with scripts/photos_to_webp.py, no new package.
+- Built F10 on branch `section/a-f10-photos` (DEC-054): 61 listing photos converted to WebP at 800 px (all) and 1600 px (54 large enough), never enlarged. PropertyImage now uses srcset + sizes (default: full width on phones, half the screen on larger screens; main gallery 66vw; thumbnails 160px; full-screen view 100vw). Originals moved to plan/assets/photos-original/ and no longer shipped. Phone set totals 3.1 MB and desktop set 4.8 MB, against 8.4 MB of JPGs before; visitors download one size per photo. README and CPANEL_DEPLOYMENT photo instructions updated.
+- Screenshots and a 100% quality comparison in plan/docs/build-evidence/f10/.
+
+## 2026-11-26 (F9 price wording — merged)
 - F8 merged into main (PR #10).
 - Built F9 on branch `section/a-f9-price-wording` (DEC-050): removed all "never converted" / "not converted" wording. Properties filter hint and price-sort note now say "Prices are shown as listed"; the compare warning says mixed TZS/USD amounts "can't be compared directly"; the "We do not convert prices" section removed from the sample article; code comments in format.js and properties.js and the README rule updated. No converted price added (F19, pending DEC-075). No new decisions.
 - Screenshots in plan/docs/build-evidence/f9/.
