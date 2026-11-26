@@ -101,6 +101,7 @@ Rules (from the original register):
 | DEC-085 | Pre-rendering (F16): the release build renders every public page with React's own server rendering (no new packages; no headless browser), including each page's title, description and canonical address; Laravel sends the finished page (shell for filtered addresses); React takes it over in the browser. Compare and Saved are not pre-rendered. Saved/compare/recent lists and the closed preview bar are read from the device right after the page appears | Approved | 2026-11-26 | Kennedy: "go" on the F16 plan. Database listings get server-made SEO pages in B14 (DEC-031) |
 | DEC-086 | Agent details on the website (B4): set by an admin **per agent**. New agents start with name, photo and bio shown, phone and email hidden. Areas and specialty always show. If the name is hidden, "Masaki Green Realty agent" is shown | Approved | 2026-11-26 | Kennedy: "go recommended" (option 1A). Closes the open part of DEC-019 |
 | DEC-087 | "More info needed" (B4): the applicant gets an email with a private link (signed, works once, 14 days) to update their application in the React page; it then returns to Submitted | Approved | 2026-11-26 | Kennedy: "go recommended" (option 2A). React page in F21 |
+| DEC-088 | Rejected agent applications and their photos are deleted 1 month after rejection | Approved | 2026-11-26 | Kennedy: "make it 1 month". Clean-up job in B12; Privacy Policy wording added with the agent application page (F21) |
 
 ## Pending decisions
 

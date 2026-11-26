@@ -12,4 +12,5 @@ Status: open · in progress · done · blocked.
 | T-005 | Decide the support@ enquiry choice | F23 | Kennedy | open | DEC-080 |
 | T-006 | Final test of the backend on PHP 8.5 (test subdomain) | B20 | Developer | open | Local tests run on PHP 8.3 (DEC-081) |
 | T-007 | Confirm the Super admin email and whether to seed more search areas | B2 | Kennedy | done | Confirmed by merging B2 (DEC-082) |
+| T-009 | Delete rejected agent applications and photos 1 month after rejection (job), and add this to the Privacy Policy | B12, F21 | Developer | open | DEC-088 |
 | T-008 | Send the installer a one-time Super admin password hash privately, if go-live happens before emails work | B20 | Developer | open | DEPLOYMENT.md §2.9 |

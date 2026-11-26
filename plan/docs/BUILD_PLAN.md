@@ -57,7 +57,7 @@ Safe to do first; the site stays a static build until Phase B.
 ## Phase D — Enquiries, emails, languages, newsletter
 - [ ] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049).
 - [ ] B11 Emails (SMTP via info@; templates).
-- [ ] B12 Scheduled jobs (rate update, email queue, clean-up) + fallbacks.
+- [ ] B12 Scheduled jobs (rate update, email queue, clean-up incl. rejected agent applications after 1 month, DEC-088) + fallbacks.
 - [ ] B9 Multilingual groundwork (DEC-040, DEC-063): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
 - [ ] F23 Enquiry and contact forms send to the backend (DEC-011); WhatsApp stays as click-to-chat (DEC-038).
 - [ ] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052).

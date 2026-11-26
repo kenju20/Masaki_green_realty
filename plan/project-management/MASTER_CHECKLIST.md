@@ -2,7 +2,7 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-087). Live build status: plan/PROGRESS.md.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-088). Live build status: plan/PROGRESS.md.
 Updated 2026-11-26: Phase A (F1–F14) merged. Phase B (B1–B3, F15, F16) merged. Phase C: B4 in review.
 
 ---

@@ -57,5 +57,5 @@ Status values: planned · in progress · in review · done.
 12. Confirm the legal@ mailbox exists (DEC-077).
 14. ~~Super admin email / extra areas~~ Confirmed by merging B2 (DEC-082).
 13. Add an 8th enquiry choice "Help with this website or my account" routed to support@? (DEC-080 left it open; useful once client login exists, F20.)
-15. How long should rejected agent applications (and their photos) be kept before deletion? (K-010; goes into the Privacy Policy.)
+15. ~~Rejected agent applications retention~~ Answered: 1 month (DEC-088).
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

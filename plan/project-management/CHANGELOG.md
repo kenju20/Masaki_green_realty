@@ -4,7 +4,7 @@ Newest first. Records approved changes to requirements and documentation (and la
 
 ## 2026-11-26 (B4 agents — in review)
 - F16 merged into main (PR #21). Phase B complete.
-- Approved DEC-086 (agent website details set per agent; name, photo, bio shown by default) and DEC-087 (private update link for "More info needed"). DEC-019 note updated.
+- Approved DEC-086 (agent website details set per agent; name, photo, bio shown by default), DEC-087 (private update link for "More info needed") and DEC-088 (rejected applications deleted after 1 month; job in B12, T-009). DEC-019 note updated.
 - Built B4 on branch `section/c-b4-agents`: models AgentApplication, AgentProfile, AgentDisplaySetting; API to apply (validation, photo rules, duplicate check, 5 per hour), private update link (signed, one use, 14 days) and public profile (allowed details only, active agents only); admin pages for the application queue (status tabs), application review (under review, approve, reject with reason, ask for more info) and agents (website details, suspend, reactivate); applicant email at each change; activity log for every action. Approval creates the agent account, profile and display settings and emails a set-password link. No database changes.
 - Tests: 102 passing (adds 8 applicant and 15 admin/profile tests, including set-password → agent sign-in and suspension). Browser check of the admin flow on a local MariaDB.
 - Docs: backend README (agents), DATABASE_SCHEMA (DEC-086), BACKEND_CHECKLIST §4, BUILD_PLAN (F21, F22 notes), PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-008 to K-010).
