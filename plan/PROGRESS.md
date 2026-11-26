@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F5 Services page |
-| Status | in review (PR #7 on `section/a-f5-services`) |
-| Next | F6 Team section, after F5 is approved and merged |
+| Section | F6 Team section |
+| Status | in review (PR #8 on `section/a-f6-team`) |
+| Next | F7 FAQ rewrite, after F6 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -20,8 +20,8 @@ Status values: planned · in progress · in review · done.
 | A | F2 Footer | done (merged 2026-11-26) | section/a-f2-footer, PR #3 | DEC-057. 5 new service links open the Services page top until F5 adds their sections |
 | A | F3 Remove Google Maps links | done (merged 2026-11-26) | section/a-f3-remove-map-links, PR #4 | DEC-053, DEC-032, DEC-069 (map-like pictures replaced by address cards) |
 | A | F4 Modern hero | done (merged 2026-11-26) | section/a-f4-modern-hero, PR #5 | DEC-058, DEC-070 (same image, new layout, quick links, WebP hero) |
-| A | F5 Services page | in review | section/a-f5-services, PR #7 | DEC-056, DEC-058, DEC-072 (no Mortgage & Financing). Source: plan/source/ profile (DEC-071) |
-| A | F6 Team section | planned | | Question 5 |
+| A | F5 Services page | done (merged 2026-11-26) | section/a-f5-services, PR #7 | DEC-056, DEC-058, DEC-072 (no Mortgage & Financing). Source: plan/source/ profile (DEC-071) |
+| A | F6 Team section | in review | section/a-f6-team, PR #8 | DEC-043 to DEC-046, DEC-073, DEC-074 |
 | A | F7 FAQ rewrite | planned | | Draft for owner review; legal points flagged |
 | A | F8 Privacy, Terms, Cookies | planned | | Drafts; lawyer check advised |
 | A | F9 Price wording | planned | | |
@@ -41,8 +41,8 @@ Status values: planned · in progress · in review · done.
 2. ~~F4 hero image~~ Answered: keep the Amber Coast image (DEC-070).
 3. F10: convert photos to WebP once on the build machine (no new package), or add a Vite image plugin (new package)? F4 used the one-time method for the hero image only.
 4. F14: replace the 7 enquiry types with Sales, Rentals, Management, Support, General, or keep 7 and map each to a mailbox?
-5. F6: keep Mr. Mseba's bio exactly as written, including typos ("thepast", "an therefore", "United State"), or fix spacing and spelling only?
+5. ~~F6 Mseba bio~~ Answered: fix the three typos (DEC-073).
 6. F11: what is wrong with Insights today?
-8. F6 (About): the final profile's mission, vision and core values (Quality, Agility, Professionalism, Ability, Competence) differ from the site's (from the older profile: Trust, Integrity, Transparency, Excellence). DEC-024 names the final profile as the About source. Which to show?
+8. ~~About mission, vision, values~~ Answered: keep the current ones (DEC-074).
 9. F8: the final profile says "Masaki Green Realty Limited … registered company under the Laws of the United Republic of Tanzania". Use "Limited" on legal pages?
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

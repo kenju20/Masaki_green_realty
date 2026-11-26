@@ -296,6 +296,13 @@ textarea { resize: vertical; }
 .why + .why { border-left: 1px solid var(--line); }
 .why-n { font-family: var(--serif); font-size: 2.3rem; color: var(--green); line-height: 1; display: block; margin-bottom: 1rem; }
 .why h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.team-card { display: grid; grid-template-columns: 160px 1fr; gap: 26px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
+.team-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid var(--green-soft); }
+.team-card h3 { font-size: 1.3rem; margin-bottom: .2rem; }
+.team-card h3.no-role { margin-bottom: .8rem; }
+.team-role { color: var(--green-dk); font-weight: 600; font-size: .92rem; margin-bottom: .8rem; }
+.team-card p:not(.team-role) { font-size: .95rem; margin-bottom: .7rem; }
 .why p { color: var(--muted); font-size: .95rem; }
 .why-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
 .why-points > div { display: flex; gap: .9rem; align-items: flex-start; }
@@ -696,6 +703,7 @@ a.cinfo:hover { border-color: var(--green); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .cat-grid { grid-template-columns: repeat(2, 1fr); }
   .intro, .about-us, .positioning, .svc-detail-in, .contact-cta, .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+  .team-grid { grid-template-columns: 1fr; }
   .svc-detail-in.rev > :first-child { order: 0; }
   .why-grid { grid-template-columns: 1fr 1fr; }
   .why:nth-child(3) { border-left: 0; }
@@ -743,6 +751,8 @@ a.cinfo:hover { border-color: var(--green); }
   .hero-search-grid .field:first-child, .hero-search-btn { grid-column: auto; }
   .grid-2, .grid-3, .grid-4, .cat-grid, .svc-grid { grid-template-columns: 1fr; }
   .svc-more-grid { grid-template-columns: 1fr; }
+  .team-card { grid-template-columns: 1fr; padding: 22px; gap: 16px; }
+  .team-photo { width: 120px; height: 120px; }
   .svc-more-card { padding: 22px; }
   .svc-jump-label { min-width: 0; width: 100%; }
   .svc-strip { grid-template-columns: 1fr; }

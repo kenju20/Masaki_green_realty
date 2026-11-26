@@ -2,7 +2,7 @@
 
 Status: names and photos confirmed by Alex (DEC-043, DEC-044, DEC-045), 2026-11-25. Only these two people are shown.
 Source: Alex's copy of the final company profile (screenshot, 2026-11-25). The PDF copy (plan/source/Masaki_Green_Realty_profile_Final.pdf) lacks Ms. Massawe's page.
-Rule (DEC-046): use only what the profile says. Original bio wording is used as is; no job titles that the profile does not state.
+Rule (DEC-046): use only what the profile says. Original bio wording is used as is; no job titles that the profile does not state. Exception (DEC-073): three typos in Mr. Mseba's bio are fixed on the website ("the past", "and therefore", "United States"). Live on the About page since F6; data in `src/data/company.js` (`TEAM`).
 
 ## 1. Ms. Joy Samuel Massawe
 - Title: Real Estate Practitioner (stated in her bio)

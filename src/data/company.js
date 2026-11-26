@@ -152,3 +152,29 @@ export const SOCIAL = [
   { icon: 'xsocial', name: 'X' },
   { icon: 'linkedin', name: 'LinkedIn' },
 ]
+
+// About page team (DEC-043 to DEC-046, DEC-073). Bios are the company profile's
+// original wording (plan/docs/TEAM.md); only three typos fixed in Mr. Mseba's bio (DEC-073).
+// No job titles beyond what the profile states (DEC-046).
+export const TEAM = [
+  {
+    slug: 'joy-massawe',
+    name: 'Ms. Joy Samuel Massawe',
+    role: 'Real Estate Practitioner',
+    bio: [
+      "Ms. Massawe is an experienced expert in real estate industry who for the past 7 years has been offering clients valuable advice and share expert knowledge that her clients used to inquire. She worked in various aspects of the real estate industry.",
+      "Ms. Massawe is a Real Estate Practitioner as she has been linking sellers to buyers in respect to their properties that are on markets.",
+      "Ms. Massawe's experience on real estate compelled her to join her team mates to do justice to this industry by bringing/introducing a modern way to manage it."
+    ],
+  },
+  {
+    slug: 'shabani-mseba-hassani',
+    name: 'Mr. Shabani Mseba Hassani',
+    role: null,
+    bio: [
+      "Mr. Mseba is the President/Founder for Jeneva LLP, an incorporated company with its registered office in New York, NY 10026 in the United States of America. He has been working as an energy consultant for the past 20 years. He has been involved in advising clients on how to use their energy supplies more efficiently and cut unnecessary costs by implementing updated energy systems and researching current energy trends.",
+      "His experience in United States has developed a tremendous interest to develop luxurious housing and premises in Tanzania.",
+      "Mr. Mseba gained this interest and therefore is eager to transmit his skills, knowledge and expertise to people of Tanzania with the aspiration to trigger the real estate industry."
+    ],
+  },
+]
