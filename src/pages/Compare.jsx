@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
-import { PageHero, usePageTitle } from '../components/Layout'
+import { PageHero } from '../components/Layout'
+import { usePageTitle } from '../lib/usePageTitle'
 import { Empty, PropertyCard } from '../components/Widgets'
 import { byRef } from '../data/properties'
 import { bedsText, formatPrice, fullLocation, rentSuffix, txLabel } from '../lib/format'
-import { useStore } from '../lib/store'
+import { useStore } from '../lib/useStore'
 
 export default function Compare() {
   usePageTitle('Compare Properties')

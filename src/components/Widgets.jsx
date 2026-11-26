@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { COMPANY, ENQUIRY_TYPES, waLink } from '../data/company'
 import { bedsText, formatPrice, location, rentSuffix, sizeLabel, txLabel } from '../lib/format'
-import { useStore } from '../lib/store'
+import { useStore } from '../lib/useStore'
 import Icon from './Icon'
 import PropertyImage from './PropertyImage'
 

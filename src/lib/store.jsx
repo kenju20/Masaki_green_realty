@@ -1,8 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { StoreContext as Ctx } from './useStore'
 
 // Browser-only state: saved properties, comparison list, recently viewed.
 // Stored in localStorage on this device only — no account or server involved.
-const Ctx = createContext(null)
 const MAX_COMPARE = 4
 
 function load(key, fallback) {
@@ -69,5 +69,3 @@ export function StoreProvider({ children }) {
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
-
-export const useStore = () => useContext(Ctx)

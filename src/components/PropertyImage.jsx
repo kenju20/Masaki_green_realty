@@ -18,7 +18,6 @@ for (const [path, url] of Object.entries(files)) {
   if (m) (PHOTOS[m[1]] ||= []).push([Number(m[2]), url])
 }
 for (const list of Object.values(PHOTOS)) list.sort((a, b) => a[0] - b[0])
-export const hasPhoto = (key) => Boolean(PHOTOS[key])
 
 // Default slot: full width on phones, about half the screen on larger screens (cards, sections)
 const DEFAULT_SIZES = '(max-width: 700px) 100vw, 50vw'
