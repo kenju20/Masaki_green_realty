@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { StoreProvider } from './lib/store'
+import { AuthProvider } from './lib/auth'
 import './styles.css'
 
 // Normal page addresses (e.g. /properties), DEC-047. The Laravel app serves this
@@ -10,9 +11,11 @@ import './styles.css'
 const app = (
   <StrictMode>
     <BrowserRouter>
-      <StoreProvider>
-        <App />
-      </StoreProvider>
+      <AuthProvider>
+        <StoreProvider>
+          <App />
+        </StoreProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 )

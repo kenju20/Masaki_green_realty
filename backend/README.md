@@ -38,7 +38,7 @@ php artisan test                  # run the tests
 | --- | --- | --- |
 | Super admin, Admin | `/admin/login` → `/admin` | Laravel pages (DEC-065) |
 | Agent | `/agent/login` → `/agent` | Laravel pages; agents can't use the admin page and vice versa |
-| Client | `/api/auth/*` (register, login, logout, me, profile, password, forgot/reset, verify email) | JSON for the React account pages (F20); cookie sessions through Laravel Sanctum |
+| Client | `/api/auth/*` (register, login, logout, session, me, profile, password, forgot/reset, verify email) | JSON for the React account pages at `/account…` (F20); cookie sessions through Laravel Sanctum. `GET /api/auth/session` always answers 200 (`user` or null) |
 
 - Abilities are defined once in `app/Providers/AppServiceProvider.php` (`manage-admin-users`, `manage-settings`, `delete-permanently` for Super admin; `manage-agents`, `approve-listings`, `view-all-leads`, `manage-content` for Admin too; `manage-own-listings` for agents too; `edit-own-profile` for everyone). Suspended accounts have none. Areas are closed with the `role:` middleware.
 - Sign-in locks for a minute after 5 failed attempts (per email and IP). Passwords need at least 10 characters. Clients must verify their email before signing in.

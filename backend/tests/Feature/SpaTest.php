@@ -35,6 +35,7 @@ class SpaTest extends TestCase
             '/', '/properties', '/property/5-bedroom-house-mbezi-beach-mgr-0002', '/compare', '/saved',
             '/services', '/about', '/insights', '/insights/buying-property-in-tanzania', '/faq',
             '/contact', '/privacy', '/terms', '/cookies',
+            '/account', '/account/login', '/account/register', '/account/forgot-password', '/account/reset-password',
         ]);
     }
 
@@ -56,7 +57,7 @@ class SpaTest extends TestCase
 
     public function test_unknown_addresses_get_the_site_with_a_404_status(): void
     {
-        foreach (['/no-such-page', '/property', '/property/a/b', '/insights/Bad_Slug', '/account'] as $path) {
+        foreach (['/no-such-page', '/property', '/property/a/b', '/insights/Bad_Slug', '/account/other'] as $path) {
             $this->get($path)->assertNotFound()->assertSee('Masaki SPA test shell', false);
         }
     }

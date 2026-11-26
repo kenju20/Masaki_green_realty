@@ -2,9 +2,11 @@
 // development Vite forwards /api to the local Laravel server (vite.config.js).
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, data = null) {
     super(message)
     this.status = status
+    this.data = data
+    this.errors = data?.errors ?? {} // Laravel validation errors, per field
   }
 }
 
@@ -25,4 +27,42 @@ export async function apiGet(path, params = {}) {
     throw new ApiError(res.status, res.status === 404 ? 'Not found' : 'Something went wrong while loading. Please try again.')
   }
   return res.json()
+}
+
+// ---- Sending forms (F20) ----
+// Laravel Sanctum's cookie sign-in: get the security cookie once, then send it back as
+// the X-XSRF-TOKEN header with every form. No tokens are stored in the browser.
+const xsrf = () => {
+  const m = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/)
+  return m ? decodeURIComponent(m[1]) : null
+}
+
+async function csrfCookie() {
+  await fetch('/sanctum/csrf-cookie', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+}
+
+/** POST/PUT JSON to /api<path>. Throws ApiError with `errors` for 422 answers. */
+export async function apiSend(method, path, body = {}, retried = false) {
+  if (!xsrf()) await csrfCookie().catch(() => {})
+  let res
+  try {
+    res = await fetch(`/api${path}`, {
+      method,
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf() || '' },
+      body: JSON.stringify(body),
+    })
+  } catch {
+    throw new ApiError(0, 'We could not reach the server. Check your connection and try again.')
+  }
+  if (res.status === 419 && !retried) { // security cookie expired: get a new one and try once more
+    await csrfCookie().catch(() => {})
+    return apiSend(method, path, body, true)
+  }
+  const data = await res.json().catch(() => null)
+  if (!res.ok) {
+    const first = data?.errors ? Object.values(data.errors)[0]?.[0] : null
+    throw new ApiError(res.status, first || data?.message || 'Something went wrong. Please try again.', data)
+  }
+  return data
 }

@@ -23,7 +23,7 @@ foreach (['admin' => 'role:super_admin,admin', 'agent' => 'role:agent'] as $area
             Route::post('login', [StaffAuthController::class, 'login'])->defaults('area', $area)->name('login.attempt');
             Route::get('forgot-password', [StaffAuthController::class, 'showForgot'])->defaults('area', $area)->name('password.request');
             Route::post('forgot-password', [StaffAuthController::class, 'sendResetLink'])->defaults('area', $area)
-                ->middleware('throttle:6,1')->name('password.email');
+                ->middleware('throttle:6,1,staff-forgot')->name('password.email');
         });
         Route::middleware(['auth', $roleMiddleware])->group(function () use ($area) {
             Route::get('/', [StaffAuthController::class, 'dashboard'])->defaults('area', $area)->name('dashboard');
@@ -82,7 +82,7 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
     // Exchange rate (B8): Super admin only (site settings, DEC-028)
     Route::prefix('exchange-rate')->name('admin.exchange-rate.')->middleware('can:manage-settings')->group(function () {
         Route::get('/', [ExchangeRateController::class, 'index'])->name('index');
-        Route::post('fetch', [ExchangeRateController::class, 'fetch'])->middleware('throttle:10,1')->name('fetch');
+        Route::post('fetch', [ExchangeRateController::class, 'fetch'])->middleware('throttle:10,1,rate-fetch')->name('fetch');
         Route::post('/', [ExchangeRateController::class, 'store'])->name('store');
     });
 

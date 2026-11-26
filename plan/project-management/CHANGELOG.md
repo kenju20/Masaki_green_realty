@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F19 both prices — in review)
+## 2026-11-26 (F20 client accounts — in review)
+- F19 merged into main (PR #29); DEC-100 and the wording confirmed.
+- Approved DEC-101 (account pages, header sign-in icon).
+- Built F20 on branch `section/c-f20-client-accounts`: `src/pages/Account.jsx` (register with privacy consent and "check your email" + resend, sign in with unconfirmed/lockout messages, forgot and reset password, account page with details, email change, password change, sign out, "email confirmed"); `AuthProvider` / `useAuth`; `apiSend` with the Sanctum security cookie (retry on expiry); header person icon and phone-menu link; noindex on account pages. Backend: `GET /api/auth/session`; account addresses in `SpaController::PAGES` (K-006 fixed); **rate limits now each have their own counter** (they shared one per visitor; K-019).
+- Tests: 163 passing (3 new: session, account addresses, separate rate-limit counters). Full browser run on the local server with emails read from the local mail log: register, resend, confirm, wrong password, sign in, edit, change password, stay signed in after reload, sign out, forgot, reset, sign in with the new password, agent refused, lockout, phone menu.
+- Docs: README, backend README, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-006 fixed, K-019).
+
+## 2026-11-26 (F19 both prices — merged)
 - F18 merged into main (PR #28); DEC-099 confirmed.
 - DEC-100 (owner said "go" without choosing; full amounts on cards applied and flagged).
 - Built F19 on branch `section/c-f19-both-prices`: `approxPrice` and `rateNote` helpers; cards show "≈ <other currency> <amount> (approx.)"; the property page price box, specifications, brochure and Compare show the other currency with the rate, source and date; "Converted price on request" without a rate. Wording: filter hint, price-sort note, Compare intro and currency note, home "Clear, honest pricing", Terms "Prices" clause, FAQ comparison answer and new "Which currency do I pay in?", currency article shown again with updated text. 16 pages pre-rendered (the article is back).
