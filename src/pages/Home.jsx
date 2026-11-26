@@ -4,7 +4,7 @@ import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { SectionHead } from '../components/Layout'
 import { usePageTitle } from '../lib/usePageTitle'
-import { PropertyCard } from '../components/Widgets'
+import { NewsletterForm, PropertyCard } from '../components/Widgets'
 import { COMPANY, SERVICES, waLink } from '../data/company'
 import { CATEGORIES, listingOrder, publicProperties } from '../data/properties'
 import { PUBLISHED } from '../data/articles'
@@ -259,6 +259,20 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NEWSLETTER (DEC-052): sign-up stored by the backend in F24; until then the form says "coming soon" */}
+      <section className="section-tight">
+        <div className="container">
+          <div className="home-news">
+            <div>
+              <span className="eyebrow">Newsletter</span>
+              <h2>Property insights in your inbox</h2>
+              <p>Occasional guides and updates from Masaki Green Realty.</p>
+            </div>
+            <NewsletterForm />
           </div>
         </div>
       </section>

@@ -30,8 +30,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F9 **Price wording**: remove "never converted" text from FAQ, filters, compare and terms (DEC-050). The converted price itself arrives in Phase C. Neutral "shown as listed" wording used while DEC-075 is open.
 - [x] F10 **Photos** (DEC-054): WebP versions in several sizes, lazy loading kept; target well under 8.4 MB total. Method: one-time conversion, scripts/photos_to_webp.py (DEC-078).
 - [x] F11 **Insights / blog** fixes and modern layout (DEC-058). Sample articles stay labelled until real ones exist. Branded covers, scrolling category row, share icons, all-services CTA; currency sample article hidden (DEC-079).
-- [r] F12 **Code warnings**: fix the 3 lint warnings (DEC-054). Lint showed 5 (newer oxlint); now 0.
-- [ ] F13 **Newsletter** stays on home and footer (DEC-052); form wired to the backend in Phase D.
+- [x] F12 **Code warnings**: fix the 3 lint warnings (DEC-054). Lint showed 5 (newer oxlint); now 0.
+- [r] F13 **Newsletter** stays on home and footer (DEC-052); form wired to the backend in Phase D. Home section added (was footer only); privacy line under both forms.
 - [ ] F14 **Contact details**: show only info@ (DEC-049); the contact form gets a "What is this about?" choice (Sales, Rentals, Management, Support, General) used for routing in Phase D.
 
 ## Phase B — Backend foundation + indexable addresses
