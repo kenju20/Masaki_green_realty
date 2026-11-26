@@ -25,7 +25,7 @@ Nothing listed under "Undecided" or "Suggested, not approved" is in scope until 
 | Agent applications | Basic details only, no document uploads | DEC-041 |
 | Audience | Tanzanian and international buyers and tenants (USA, Europe, Australia, Canada, China and others) | DEC-061 |
 | Newsletter | Sign-up on home and footer, stored subscribers with consent and unsubscribe | DEC-052 |
-| Extra services | Property consultation, legal inputs, joint ventures, mortgage and financing, sales and marketing | DEC-056 |
+| Extra services | Property consultation, legal inputs, joint ventures and partnerships, sales and marketing opportunities (no mortgage and financing) | DEC-056, DEC-072 |
 | Legal pages | Privacy and Terms drafted under Tanzanian law (PDPA 2022) | DEC-055 |
 | FAQ | Tanzania's most asked questions plus a section for foreigners | DEC-048 |
 | Admin panel | Properties, categories, amenities, media, enquiries, blog, pages, testimonials (genuine only), SEO settings, users, activity log | Req §12 |

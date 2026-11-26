@@ -93,16 +93,57 @@ export const ENQUIRY_TYPES = [
   'General enquiry',
 ]
 
-// Every service the footer lists (DEC-056, DEC-057). The first four have full
-// content in SERVICES; the rest get their Services page sections in F5.
-export const SERVICE_LINKS = [
-  ...SERVICES.map(({ slug, name }) => ({ slug, name })),
-  { slug: 'consultation', name: 'Property Consultation' },
-  { slug: 'legal', name: 'Legal Inputs' },
-  { slug: 'joint-ventures', name: 'Joint Ventures' },
-  { slug: 'mortgage', name: 'Mortgage & Financing' },
-  { slug: 'marketing', name: 'Sales & Marketing' },
-]
+// Advisory and opportunity services from the final company profile
+// (plan/source/Masaki_Green_Realty_profile_Final.pdf, DEC-056, DEC-071). Text is
+// reworded for the web from the profile's own sentences; no facts added.
+// Mortgage & Financing is NOT offered (DEC-072).
+export const MORE_SERVICES = [
+  {
+    slug: 'consultation',
+    name: 'Property Consultation',
+    icon: 'users',
+    short: 'Expert opinion tailored to who you are and what you need from a property.',
+    long: [
+      'Our advice depends on the client. When we locate a high-end property for a diplomat, a foreign expat or an investor, we consider your brand, your business mission and your need for security and relaxation, then advise on suitable properties in prime areas.',
+      'Our expert opinion also covers the financial and insurance matters around the property.',
+    ],
+    points: ['Advice tailored to each client', 'Suitable properties in prime areas', 'For diplomats, expats and investors', 'Financial and insurance matters around the property'],
+  },
+  {
+    slug: 'legal',
+    name: 'Legal Inputs',
+    icon: 'file',
+    short: 'Real estate attorneys and conveyancers to guide you from due diligence to completion.',
+    long: [
+      'Our team of real estate attorneys and conveyancers takes clients from the first stage, due diligence on the property, through the type of transaction that suits the property, to the execution of the deal.',
+    ],
+    points: ['Due diligence on the property', 'The right type of transaction for the property', 'Support until the deal is executed', 'Real estate attorneys and conveyancers'],
+  },
+  {
+    slug: 'joint-ventures',
+    name: 'Joint Ventures & Partnerships',
+    icon: 'link',
+    short: 'Helping developers and owners connect with other stakeholders in the market.',
+    long: [
+      'Real estate developers and owners can learn about other stakeholders in the market. Those developing condominium properties can partner with management companies that maintain and preserve the standard of their buildings.',
+      'You can also meet development partners across the value chain, such as architects, engineers and contractors.',
+    ],
+    points: ['Connections for developers and owners', 'Management partners for condominiums', 'Architects, engineers and contractors', 'Partners across the value chain'],
+  },
+  {
+    slug: 'marketing',
+    name: 'Sales & Marketing Opportunities',
+    icon: 'layers',
+    short: 'A platform and spaces for business partners to market their businesses.',
+    long: [
+      'Our clients can learn about the main categories of real estate available to them: residential, commercial, industrial, raw land and special use. Anyone can invest in real estate directly, by buying a home, a rental or another property, or indirectly through a real estate investment company.',
+    ],
+    points: ['A marketing platform for business partners', 'Residential, commercial and industrial', 'Raw land and special-use property', 'Direct and indirect ways to invest'],
+  },
+].map((s) => ({ ...s, interest: 'General enquiry', message: `I would like to ask about ${s.name}.`, cta: 'Send an enquiry' }))
+
+// Every service the footer lists (DEC-057)
+export const SERVICE_LINKS = [...SERVICES, ...MORE_SERVICES].map(({ slug, name }) => ({ slug, name }))
 
 // Social media shown in the footer as icons only, with no links yet (DEC-057).
 export const SOCIAL = [

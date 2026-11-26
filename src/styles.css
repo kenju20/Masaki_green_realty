@@ -537,7 +537,21 @@ textarea { resize: vertical; }
 body:has(.compare-tray) .wa-float { bottom: 96px; }
 
 /* ---------- services / about ---------- */
-.svc-jump { display: flex; gap: 8px; flex-wrap: wrap; padding: 22px 0 0; }
+.svc-jump-wrap { display: grid; gap: 14px; padding-top: 26px; }
+.svc-jump-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.svc-jump-label { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); min-width: 190px; }
+.svc-jump { display: flex; gap: 8px; flex-wrap: wrap; }
+.svc-group-head { padding-top: 56px; }
+.svc-group-head .section-head { margin-bottom: 0; }
+.svc-group-head + .svc-detail { padding-top: 36px; }
+.svc-more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.svc-more-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 30px; display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 16px); }
+.svc-more-card .svc-ico { margin-bottom: 1rem; }
+.svc-more-card h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.svc-more-card p { margin-bottom: .8rem; }
+.svc-more-card .lead { font-size: 1.02rem; color: var(--navy); }
+.svc-more-card .ticks { margin-bottom: 1.2rem; }
+.svc-more-card .btn-row { margin-top: auto; }
 .svc-jump a { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .95rem; border: 1px solid var(--line); border-radius: var(--r); font-weight: 600; font-size: .9rem; color: var(--navy); }
 .svc-jump a:hover { border-color: var(--green); color: var(--green-dk); }
 .svc-jump svg { color: var(--green); }
@@ -728,6 +742,9 @@ a.cinfo:hover { border-color: var(--green); }
   .hero-search-grid { grid-template-columns: 1fr; }
   .hero-search-grid .field:first-child, .hero-search-btn { grid-column: auto; }
   .grid-2, .grid-3, .grid-4, .cat-grid, .svc-grid { grid-template-columns: 1fr; }
+  .svc-more-grid { grid-template-columns: 1fr; }
+  .svc-more-card { padding: 22px; }
+  .svc-jump-label { min-width: 0; width: 100%; }
   .svc-strip { grid-template-columns: 1fr; }
   .svc-strip-item + .svc-strip-item { border-left: 0; border-top: 1px solid var(--line); }
   .why-grid { grid-template-columns: 1fr; }

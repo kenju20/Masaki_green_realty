@@ -4,27 +4,46 @@ import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs, PageHero, SectionHead, usePageTitle } from '../components/Layout'
 import { Accordion, EnquiryForm, Empty } from '../components/Widgets'
-import { COMPANY, SERVICES, waLink } from '../data/company'
+import { COMPANY, MORE_SERVICES, SERVICES, waLink } from '../data/company'
 import { ARTICLES, ARTICLE_CATEGORIES, findArticle } from '../data/articles'
 import { FAQ_GROUPS } from '../data/faqs'
 import { fmtDate } from '../lib/format'
 
 
 /* ================= SERVICES ================= */
+const jump = (slug) => (e) => { e.preventDefault(); document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth' }) }
+
 export function Services() {
-  usePageTitle('Our Services', 'Property sales, property rentals, property management and real estate investment advisory in Tanzania.')
-  const [interest, setInterest] = useState(SERVICES[0].interest)
+  usePageTitle('Our Services', 'Property sales, rentals, management, investment advisory, consultation, legal inputs, joint ventures and marketing opportunities in Tanzania.')
+  const [interest, setInterest] = useState({ type: SERVICES[0].interest, message: '' })
   const [formKey, setFormKey] = useState(0)
   function enquire(s) {
-    setInterest(s.interest); setFormKey((k) => k + 1)
+    setInterest({ type: s.interest, message: s.message || '' }); setFormKey((k) => k + 1)
     setTimeout(() => document.getElementById('service-enquiry')?.scrollIntoView({ behavior: 'smooth' }), 30)
   }
+  const actions = (s) => (
+    <div className="btn-row">
+      <button className="btn btn-green" onClick={() => enquire(s)}>{s.cta}</button>
+      <a className="btn btn-outline" href={waLink(`Hello Masaki Green Realty, I would like to ask about ${s.name}.`)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> WhatsApp</a>
+    </div>
+  )
   return (
     <>
       <PageHero eyebrow="Our services" title="Real estate services for every stage" crumbs={[['Home', '/'], ['Services']]}
-        text="Buying, selling, renting, managing or investing: we provide dependable service and professional property guidance." />
-      <div className="container svc-jump">
-        {SERVICES.map((s) => <a key={s.slug} href={`#/services#${s.slug}`} onClick={(e) => { e.preventDefault(); document.getElementById(s.slug)?.scrollIntoView({ behavior: 'smooth' }) }}><Icon name={s.icon} size={18} /> {s.name}</a>)}
+        text="Buying, selling, renting, managing or investing, with expert advice, legal support and partnerships along the way." />
+      <nav className="container svc-jump-wrap" aria-label="Services on this page">
+        <div className="svc-jump-group">
+          <span className="svc-jump-label">Core services</span>
+          <div className="svc-jump">{SERVICES.map((s) => <a key={s.slug} href={`#/services#${s.slug}`} onClick={jump(s.slug)}><Icon name={s.icon} size={18} /> {s.name}</a>)}</div>
+        </div>
+        <div className="svc-jump-group">
+          <span className="svc-jump-label">Advisory &amp; opportunities</span>
+          <div className="svc-jump">{MORE_SERVICES.map((s) => <a key={s.slug} href={`#/services#${s.slug}`} onClick={jump(s.slug)}><Icon name={s.icon} size={18} /> {s.name}</a>)}</div>
+        </div>
+      </nav>
+
+      <div className="container svc-group-head">
+        <SectionHead eyebrow="Core services" title="Buy, sell, rent and invest" />
       </div>
       {SERVICES.map((s, i) => (
         <section key={s.slug} id={s.slug} className={`section svc-detail ${i % 2 ? 'bg-soft' : ''}`}>
@@ -39,18 +58,34 @@ export function Services() {
               <p className="lead">{s.short}</p>
               {s.long.map((t, k) => <p key={k}>{t}</p>)}
               <ul className="ticks">{s.points.map((pt) => <li key={pt}><Icon name="check" size={18} /> {pt}</li>)}</ul>
-              <div className="btn-row">
-                <button className="btn btn-green" onClick={() => enquire(s)}>{s.cta}</button>
-                <a className="btn btn-outline" href={waLink(`Hello Masaki Green Realty, I would like to ask about ${s.name}.`)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> WhatsApp</a>
-              </div>
+              {actions(s)}
             </div>
           </div>
         </section>
       ))}
+
+      <section className="section bg-soft svc-more">
+        <div className="container">
+          <SectionHead eyebrow="Advisory & opportunities" title="Expert advice, legal support and partnerships" text="Services that support you around the property itself, from first advice to the people you work with." />
+          <div className="svc-more-grid">
+            {MORE_SERVICES.map((s) => (
+              <article key={s.slug} id={s.slug} className="svc-more-card">
+                <span className="svc-ico"><Icon name={s.icon} size={24} /></span>
+                <h3>{s.name}</h3>
+                <p className="lead">{s.short}</p>
+                {s.long.map((t, k) => <p key={k}>{t}</p>)}
+                <ul className="ticks">{s.points.map((pt) => <li key={pt}><Icon name="check" size={18} /> {pt}</li>)}</ul>
+                {actions(s)}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section" id="service-enquiry">
         <div className="container narrow">
           <SectionHead eyebrow="Service enquiry" title="Tell us how we can help" center text="Choose the service you are interested in and send us a few details." />
-          <EnquiryForm key={formKey} defaultType={interest} title="Service enquiry" />
+          <EnquiryForm key={formKey} defaultType={interest.type} defaultMessage={interest.message} title="Service enquiry" />
         </div>
       </section>
     </>
