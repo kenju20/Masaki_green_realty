@@ -2,6 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-26 (F5 services page — in review)
+- F4 merged into main (PR #5).
+- Approved DEC-072: Mortgage & Financing is not offered; removed from the Services page, footer and plan. DEC-056 marked Partly superseded.
+- Built F5 on branch `section/a-f5-services`: Services page in two groups with a jump-link row at the top. Core services (Sales, Rentals, Management, Investment & Advisory) keep their text and layout. New "Advisory & opportunities" cards: Property Consultation, Legal Inputs, Joint Ventures & Partnerships, Sales & Marketing Opportunities, with text reworded from plan/source/Masaki_Green_Realty_profile_Final.pdf only (the profile's "best team" claim left out). Each card has Send an enquiry (pre-fills the service form) and WhatsApp.
+- Footer names now match the profile; all 8 footer service links jump to their own section. `MORE_SERVICES` added to `src/data/company.js`; `EnquiryForm` accepts a default message.
+- Screenshots in plan/docs/build-evidence/f5/.
+
 ## 2026-11-26 (final company profile added)
 - Approved DEC-071: added the final company profile PDF at plan/source/Masaki_Green_Realty_profile_Final.pdf (source for About, Team and Services, DEC-024). Referenced from plan/README.md. No other PDFs added.
 

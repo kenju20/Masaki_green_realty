@@ -2,8 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-071). Live build status: plan/PROGRESS.md.
-Updated 2026-11-26: building started. F1–F3 merged; F4 in review.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-072). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: building started. F1–F4 merged; F5 in review.
 
 ---
 
@@ -17,7 +17,7 @@ Updated 2026-11-26: building started. F1–F3 merged; F4 in review.
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F3 merged; F4 in review.
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F4 merged; F5 in review.
 
 ---
 
@@ -56,7 +56,7 @@ Updated 2026-11-26: building started. F1–F3 merged; F4 in review.
 - ✅ Team section text: docs/TEAM.md (2 people, original bios)
 - ✅ Team photos: assets/team/ (square crops, 800 and 400 px, WebP + JPG)
 - ⏳ Optional better photos (see Waiting list #10)
-- ✅ Extra services: added to Services (DEC-056)
+- ✅ Extra services: added to Services (DEC-056); Mortgage & Financing not offered (DEC-072)
 - ⏳ Legal name (Waiting list #7)
 - ⬜ Draft text: Services (DEC-056), Tanzania FAQ incl. foreigners (DEC-048), Privacy and Terms under Tanzanian law (DEC-055), Cookies: drafted during the build, then Alex reviews
 - ⬜ Property photos and the first listings to load
@@ -89,7 +89,8 @@ Updated 2026-11-26: building started. F1–F3 merged; F4 in review.
 - ✅ F1 Logo set: merged 2026-11-26 (PR #2, DEC-067)
 - ✅ F2 Footer: merged 2026-11-26 (PR #3, DEC-057)
 - ✅ F3 Remove Google Maps links: merged 2026-11-26 (PR #4, DEC-053, DEC-069)
-- 🔍 F4 Modern hero: built on branch section/a-f4-modern-hero, pull request open (DEC-058, DEC-070)
+- ✅ F4 Modern hero: merged 2026-11-26 (PR #5, DEC-058, DEC-070)
+- 🔍 F5 Services page: built on branch section/a-f5-services, pull request open (DEC-056, DEC-072)
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)

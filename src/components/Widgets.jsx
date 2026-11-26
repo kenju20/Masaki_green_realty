@@ -59,11 +59,11 @@ export function PropertyCard({ p, layout = 'grid' }) {
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 const phoneOk = (v) => /^\+?[0-9\s()-]{9,}$/.test(v)
 
-export function EnquiryForm({ property, defaultType, compact = false, title = 'Send an enquiry' }) {
+export function EnquiryForm({ property, defaultType, defaultMessage = '', compact = false, title = 'Send an enquiry' }) {
   const [f, setF] = useState({
     name: '', email: '', phone: '',
     type: defaultType || (property ? (property.tx === 'sale' ? 'Buying a property' : 'Renting a property') : 'General enquiry'),
-    message: property ? `I am interested in ${property.title} (${property.ref}). Please send me more information.` : '',
+    message: property ? `I am interested in ${property.title} (${property.ref}). Please send me more information.` : defaultMessage,
     consent: false, website: '',
   })
   const [errors, setErrors] = useState({})
