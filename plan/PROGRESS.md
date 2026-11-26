@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | B4 Agents |
-| Status | in review (pull request on `section/c-b4-agents`) |
+| Status | in review (PR #22 on `section/c-b4-agents`) |
 | Next | B5 Properties and approval, after B4 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -35,7 +35,7 @@ Status values: planned · in progress · in review · done.
 | B | B3 Login, roles and permissions | done (merged 2026-11-26) | section/b-b3-auth-roles, PR #19 | DEC-083. /admin/login, /agent/login, client API, Sanctum |
 | B | F15 Real page addresses | done (merged 2026-11-26) | section/b-f15-real-addresses, PR #20 | DEC-047, DEC-084. Laravel serves React; canonical per page; old # links not redirected |
 | B | F16 Pre-rendering | done (merged 2026-11-26) | section/b-f16-prerendering, PR #21 | DEC-027, DEC-085. 29 finished pages; no new packages |
-| C | B4 Agents | in review | section/c-b4-agents | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
+| C | B4 Agents | in review | section/c-b4-agents, PR #22 | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
 | C–E | F17–F25, B5–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
