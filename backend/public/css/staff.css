@@ -152,3 +152,29 @@ tr.muted td { color: var(--muted); }
 .seo-list li { padding: 6px 0; border-top: 1px solid var(--line, #e3e7ec); }
 .seo-pass > span:first-child { color: #1b5e0d; } .seo-todo > span:first-child { color: #7a5300; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* B15 dashboards */
+.topbar-right { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.topbar-right a { color: #fff; text-decoration: none; font-size: .9rem; opacity: .9; } .topbar-right a:hover, .topbar-right a.on { opacity: 1; text-decoration: underline; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
+.tile { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; text-decoration: none; color: var(--ink); }
+.tile:hover { border-color: var(--navy); }
+.tile strong { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--navy); }
+.tile.attention { border-left: 4px solid #d99a00; } .tile.attention strong { color: #7a5300; }
+.tile span { font-size: .9rem; color: var(--muted); }
+.health { list-style: none; padding: 0; margin: 0; }
+.health li { display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.health li:first-child { border-top: 0; }
+.health .dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: #2e7d1f; }
+.health .bad .dot { background: #c77700; }
+.feed { list-style: none; padding: 0; margin: 0; }
+.feed li { padding: 9px 0; border-top: 1px solid var(--line); font-size: .92rem; } .feed li:first-child { border-top: 0; }
+.feed time { color: var(--muted); font-size: .82rem; display: block; }
+.section-gap { margin-top: 22px; }
+.inline-form { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+.inline-form select { width: auto; padding: .35rem .5rem; }
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .table.stack thead { display: none; }
+  .table.stack tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .table.stack td { display: block; border: 0; padding: 4px 14px; }
+}

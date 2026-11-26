@@ -123,7 +123,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 1. **Give the Super admin a password (DEC-082).** The seeded account `admin@masakigreenrealty.co.tz` has no password, because the repository is public.
    - Once emails work (B11): open the login page, choose **Forgot password**, and follow the email sent to admin@.
    - Before emails work: the developer sends the installer a one-time password **privately** (never in Git, chat logs or release notes) together with its hash. In phpMyAdmin > `users` > edit the Super admin row, paste the hash into `password`, save. Log in and **change the password immediately**.
-2. Open `https://masakigreenrealty.co.tz/admin/login` and sign in as the Super admin. Agents sign in at `/agent/login` (DEC-083).
+2. Open `https://masakigreenrealty.co.tz/admin/login` and sign in as the Super admin. Agents sign in at `/agent/login` (DEC-083). Add other Admins at Super admin > **Users** (`/admin/users`): each gets an email to set their own password, so never send passwords (DEC-117). The admin home page shows site health (exchange rate, scheduled tasks, failed emails).
 3. Run this checklist:
    - [ ] Home, listings, a property page, blog, contact, FAQ and legal pages load over https
    - [ ] View page source of a property page: title, description and price are in the HTML (DEC-031)

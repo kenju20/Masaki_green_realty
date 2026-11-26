@@ -47,4 +47,7 @@
         @endif
     </div>
 </div>
+<div class="section-gap">
+    @include('staff._agent-details', ['agent' => $agent, 'action' => route('admin.agents.details', $agent), 'heading' => 'Edit details'])
+</div>
 @endsection

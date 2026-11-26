@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // API language from ?lang= (B9, DEC-107)
         $middleware->api(append: [\App\Http\Middleware\SetApiLocale::class]);
         $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
+        // A changed password signs the account out on every other device (B15, DEC-117)
+        $middleware->web(append: [\Illuminate\Session\Middleware\AuthenticateSession::class]);
 
         // Not signed in: agents go to /agent/login, everyone else to /admin/login
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('agent', 'agent/*')

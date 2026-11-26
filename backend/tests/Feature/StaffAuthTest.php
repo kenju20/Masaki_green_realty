@@ -97,7 +97,8 @@ class StaffAuthTest extends TestCase
         $this->actingAs($this->user('agent'))->get('/admin')->assertForbidden();
         $this->actingAs($this->user('admin'))->get('/agent')->assertForbidden();
         $this->actingAs($this->user('client'))->get('/admin')->assertForbidden();
-        $this->actingAs($this->user('admin', ['status' => 'suspended']))->get('/admin')->assertForbidden();
+        $this->actingAs($this->user('admin', ['status' => 'suspended']))->get('/admin')->assertRedirect(route('admin.login')); // signed out (B15)
+        $this->assertGuest();
     }
 
     public function test_signed_in_staff_opening_the_sign_in_page_go_to_their_dashboard(): void
