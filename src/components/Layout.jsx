@@ -4,8 +4,7 @@ import logoColor from '../assets/brand/masaki-logo-full-color-180w.webp'
 import logoColor2x from '../assets/brand/masaki-logo-full-color-360w.webp'
 import logoWhite from '../assets/brand/masaki-logo-full-white-180w.webp'
 import logoWhite2x from '../assets/brand/masaki-logo-full-white-360w.webp'
-import { COMPANY, SERVICES, waLink } from '../data/company'
-import { CATEGORIES } from '../data/properties'
+import { COMPANY, SERVICE_LINKS, SOCIAL, waLink } from '../data/company'
 import { useStore } from '../lib/store'
 import Icon from './Icon'
 import Newsletter from './Newsletter'
@@ -108,22 +107,19 @@ export function Footer() {
           <div className="footer-brand">
             <Link to="/" className="footer-logo"><img src={logoWhite} srcSet={`${logoWhite} 1x, ${logoWhite2x} 2x`} alt="Masaki Green Realty" width="180" height="114" loading="lazy" /></Link>
             <p>{COMPANY.promise} Property sales, rentals, management and investment advisory, from Masaki, Dar es Salaam, serving clients across Tanzania.</p>
-          </div>
-          <div>
-            <h4>Properties</h4>
-            <ul>
-              <li><Link to="/properties?tx=sale">For Sale</Link></li>
-              <li><Link to="/properties?tx=rent">For Rent</Link></li>
-              {CATEGORIES.slice(0, 5).map((c) => <li key={c.slug}><Link to={`/properties?cat=${encodeURIComponent(c.name)}`}>{c.name}</Link></li>)}
+            {/* Icons only: the accounts are not linked yet (DEC-057) */}
+            <ul className="footer-social" aria-label="Social media, links coming soon">
+              {SOCIAL.map((s) => <li key={s.icon} title={`${s.name} (coming soon)`}><Icon name={s.icon} size={18} title={s.name} /></li>)}
             </ul>
           </div>
           <div>
             <h4>Company</h4>
             <ul>
               <li><Link to="/about">About Us</Link></li>
-              {SERVICES.map((s) => <li key={s.slug}><Link to={`/services#${s.slug}`}>{s.name}</Link></li>)}
+              {SERVICE_LINKS.map((s) => <li key={s.slug}><Link to={`/services#${s.slug}`}>{s.name}</Link></li>)}
               <li><Link to="/insights">Insights</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>
           <div>
