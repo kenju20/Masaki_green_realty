@@ -9,7 +9,6 @@ import { ARTICLES, ARTICLE_CATEGORIES, findArticle } from '../data/articles'
 import { FAQ_GROUPS } from '../data/faqs'
 import { fmtDate } from '../lib/format'
 
-const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('190 Kimweri Road, Masaki, Dar es Salaam, Tanzania')
 
 /* ================= SERVICES ================= */
 export function Services() {
@@ -314,20 +313,6 @@ export function Contact() {
             <a href={waLink('Hello Masaki Green Realty, I have a property enquiry.')} target="_blank" rel="noopener noreferrer" className="cinfo"><span className="svc-ico"><Icon name="whatsapp" /></span><span><small>WhatsApp</small><strong>{COMPANY.whatsappDisplay}</strong></span></a>
             <a href={`mailto:${COMPANY.email}`} className="cinfo"><span className="svc-ico"><Icon name="mail" /></span><span><small>Email</small><strong>{COMPANY.email}</strong></span></a>
             <div className="cinfo"><span className="svc-ico"><Icon name="pin" /></span><span><small>Office</small><strong>{COMPANY.address[0]}, {COMPANY.address[1]}<br />{COMPANY.address[2]}</strong></span></div>
-            <div className="map-card office-map">
-              <svg viewBox="0 0 600 300" aria-hidden="true" className="map-illus">
-                <rect width="600" height="300" fill="#eef1f4" />
-                <path d="M0 230 C150 190 250 260 380 210 S560 160 600 175" stroke="#d9e1ea" strokeWidth="34" fill="none" />
-                <path d="M80 0 L170 300 M330 0 L290 300 M0 100 L600 80 M470 0 L560 300" stroke="#fff" strokeWidth="12" />
-                <circle cx="300" cy="135" r="70" fill="#238411" opacity=".12" />
-              </svg>
-              <div className="map-pin"><Icon name="pin" size={32} /></div>
-              <div className="map-info">
-                <strong>Masaki Green Realty</strong>
-                <span>{COMPANY.addressLine}</span>
-                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="link-arrow">Open in Google Maps <Icon name="arrow" size={15} /></a>
-              </div>
-            </div>
           </div>
           <EnquiryForm title="Send us an enquiry" />
         </div>
@@ -357,7 +342,7 @@ const LEGAL = {
       ['Prices and currencies', 'Prices are shown in the currency in which each property is listed (TZS or USD). Prices are not converted between currencies.'],
       ['Images', 'Images are provided for illustration. Where an image is indicative rather than of the specific property, this will be noted.'],
       ['Listings', `Properties on this website are listed and managed by ${COMPANY.name}. Third-party property submissions are not accepted through this website.`],
-      ['Links to other websites', 'We are not responsible for the content of external websites linked from this site, including WhatsApp, social media and map services.'],
+      ['Links to other websites', 'We are not responsible for the content of external websites linked from this site, including WhatsApp and social media.'],
     ],
   },
   cookies: {

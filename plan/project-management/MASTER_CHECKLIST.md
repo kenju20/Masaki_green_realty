@@ -2,8 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-068). Live build status: plan/PROGRESS.md.
-Updated 2026-11-26: building started. F1 merged; F2 in review.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-069). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: building started. F1 and F2 merged; F3 in review.
 
 ---
 
@@ -17,7 +17,7 @@ Updated 2026-11-26: building started. F1 merged; F2 in review.
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1 merged; F2 in review.
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1 and F2 merged; F3 in review.
 
 ---
 
@@ -87,7 +87,8 @@ Updated 2026-11-26: building started. F1 merged; F2 in review.
 - ✅ Review written: docs/FRONTEND_REVIEW.md (13 must-change items, 8 suggestions)
 - ✅ Alex's answers recorded (DEC-047 to DEC-059); changes planned in docs/BUILD_PLAN.md
 - ✅ F1 Logo set: merged 2026-11-26 (PR #2, DEC-067)
-- 🔍 F2 Footer: built on branch section/a-f2-footer, pull request open (DEC-057)
+- ✅ F2 Footer: merged 2026-11-26 (PR #3, DEC-057)
+- 🔍 F3 Remove Google Maps links: built on branch section/a-f3-remove-map-links, pull request open (DEC-053, DEC-069)
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)

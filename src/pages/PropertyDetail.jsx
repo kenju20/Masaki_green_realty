@@ -168,7 +168,6 @@ export default function PropertyDetail() {
   const isSaved = saved.includes(p.ref)
   const inCompare = compare.includes(p.ref)
   const waMsg = `Hello Masaki Green Realty, I am interested in ${p.title} (Ref ${p.ref}). Please share more details.`
-  const mapQ = encodeURIComponent(`${p.area}, ${p.city}, Tanzania`)
 
   return (
     <>
@@ -252,19 +251,9 @@ export default function PropertyDetail() {
 
               <div className="detail-block">
                 <h2>Location</h2>
-                <div className="map-card">
-                  <svg viewBox="0 0 600 260" aria-hidden="true" className="map-illus">
-                    <rect width="600" height="260" fill="#eef1f4" />
-                    <path d="M0 180 C120 150 200 210 320 170 S520 120 600 140" stroke="#dfe5ec" strokeWidth="28" fill="none" />
-                    <path d="M60 0 L140 260 M300 0 L260 260 M0 80 L600 60 M420 0 L520 260" stroke="#fff" strokeWidth="10" />
-                    <circle cx="300" cy="118" r="60" fill="#238411" opacity=".12" />
-                  </svg>
-                  <div className="map-pin"><Icon name="pin" size={30} /></div>
-                  <div className="map-info">
-                    <strong>{p.area}, {p.city}</strong>
-                    <span>Approximate area shown. The exact address is shared on enquiry.</span>
-                    <a href={`https://www.google.com/maps/search/?api=1&query=${mapQ}`} target="_blank" rel="noopener noreferrer" className="link-arrow">View area on Google Maps <Icon name="arrow" size={15} /></a>
-                  </div>
+                <div className="cinfo loc-card">
+                  <span className="svc-ico"><Icon name="pin" /></span>
+                  <span><small>Area</small><strong>{fullLocation(p)}</strong><span className="loc-note">The exact address is shared on enquiry.</span></span>
                 </div>
               </div>
 

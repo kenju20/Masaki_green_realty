@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F2 footer — in review)
+## 2026-11-26 (F3 remove Google Maps links — in review)
+- F2 merged into main (PR #3).
+- Approved DEC-069: map-like pictures removed along with the map links.
+- Built F3 on branch `section/a-f3-remove-map-links` (DEC-053, DEC-032, DEC-069): removed the "View area on Google Maps" link and the map-like picture on property pages, replaced by an address card (area as text, exact address shared on enquiry). Removed the "Open in Google Maps" link and map-like picture on the contact page; the Office address card stays. Terms page no longer mentions map services. Removed the unused map CSS.
+- Screenshots in plan/docs/build-evidence/f3/.
+
+## 2026-11-26 (F2 footer — merged)
 - F1 merged into main (PR #2).
 - Built F2 on branch `section/a-f2-footer` (DEC-057): removed the Properties column; one Company column with About Us, all 9 services, Insights, FAQ and Contact (Contact newly added); social media icons (Facebook, Instagram, X, LinkedIn) under the brand text, not linked and not focusable. Footer is 3 columns on desktop, brand on its own row on tablets, 1 column on phones.
 - Added `SERVICE_LINKS` and `SOCIAL` to `src/data/company.js` and 4 social icons to `Icon.jsx`. The 5 new services only have names for now; their Services page sections come in F5.

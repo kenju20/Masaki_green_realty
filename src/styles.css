@@ -430,13 +430,7 @@ textarea { resize: vertical; }
 .amen-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem 1rem; }
 .amen-list li { display: flex; gap: .5rem; align-items: center; font-size: .95rem; }
 .amen-list svg { color: var(--green); flex: none; background: var(--green-soft); border-radius: 50%; padding: 3px; width: 22px; height: 22px; }
-.map-card { position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
-.map-illus { width: 100%; height: 260px; object-fit: cover; }
-.map-pin { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -100%); color: var(--green); filter: drop-shadow(0 4px 6px rgba(7, 39, 78, .25)); }
-.map-pin svg { fill: #fff; }
-.map-info { position: absolute; left: 16px; bottom: 16px; right: 16px; max-width: 380px; background: #fff; border-radius: var(--r); padding: 14px 16px; box-shadow: var(--shadow); display: grid; gap: .2rem; font-size: .88rem; }
-.map-info strong { color: var(--navy); font-size: 1rem; }
-.map-info span { color: var(--muted); }
+.loc-note { display: block; margin-top: .2rem; font-size: .88rem; color: var(--muted); }
 .detail-side { position: sticky; top: calc(var(--header-h) + 18px); display: grid; gap: 16px; }
 .price-card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-sm); background: #fff; }
 .price-card > small { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .07em; font-size: .76rem; }
@@ -623,7 +617,6 @@ body:has(.compare-tray) .wa-float { bottom: 96px; }
 a.cinfo:hover { border-color: var(--green); }
 .cinfo small { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .cinfo strong { color: var(--navy); word-break: break-word; }
-.office-map .map-illus { height: 240px; }
 
 /* ---------- footer ---------- */
 .footer { background: var(--navy); color: #b4c2d6; font-size: .93rem; padding-top: 56px; }
