@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | B — Backend foundation + indexable addresses (Phase A done) |
 | Section | B1 Project setup (Laravel) |
-| Status | in review (pull request on `section/b-b1-laravel-setup`) |
+| Status | in review (PR #17 on `section/b-b1-laravel-setup`) |
 | Next | B2 Database and SQL files, after B1 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -30,7 +30,7 @@ Status values: planned · in progress · in review · done.
 | A | F12 Code warnings | done (merged 2026-11-26) | section/a-f12-lint-warnings, PR #14 | DEC-054. 5 warnings → 0 |
 | A | F13 Newsletter placement | done (merged 2026-11-26) | section/a-f13-newsletter, PR #15 | DEC-052. Home section added; stays "coming soon" until F24 |
 | A | F14 Contact details + enquiry type | done (merged 2026-11-26) | section/a-f14-enquiry-type, PR #16 | DEC-049, DEC-080. Only info@ shown (legal@ on Privacy only) |
-| B | B1 Project setup (Laravel) | in review | section/b-b1-laravel-setup | DEC-026, DEC-081. Laravel 13 in backend/ |
+| B | B1 Project setup (Laravel) | in review | section/b-b1-laravel-setup, PR #17 | DEC-026, DEC-081. Laravel 13 in backend/ |
 | B | B2 Database and SQL files | planned | | |
 | B | B3 Login, roles and permissions | planned | | |
 | B | F15 Real page addresses | planned | | |
