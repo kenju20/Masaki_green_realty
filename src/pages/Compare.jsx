@@ -7,7 +7,7 @@ import { Empty, PropertyCard } from '../components/Widgets'
 import { useApi } from '../lib/useApi'
 import { toListing } from '../lib/listings'
 import { CardSkeletons, LoadError } from '../components/ApiState'
-import { bedsText, formatPrice, fullLocation, rentSuffix, txLabel } from '../lib/format'
+import { bedsText, formatPrice, fullLocation, priceTerms, rentSuffix, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 
 export default function Compare() {
@@ -23,6 +23,7 @@ export default function Compare() {
   const rows = [
     ['Reference', (p) => p.ref],
     ['Price', (p) => <><strong className="cmp-price">{formatPrice(p)}</strong>{rentSuffix(p) && <small>{rentSuffix(p)}</small>}</>],
+    ['Price terms', (p) => priceTerms(p)],
     ['Currency', (p) => <span className={`cur-tag cur-${p.currency.toLowerCase()}`}>{p.currency}</span>],
     ['Transaction', (p) => txLabel(p.tx)],
     ['Property type', (p) => p.category],

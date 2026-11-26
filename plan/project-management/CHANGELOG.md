@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F17 listings from the database — in review)
+## 2026-11-26 (F18 price display — in review)
+- F17 merged into main (PR #27).
+- DEC-099 (owner said "go" without choosing; recommended options applied and flagged): no tag for Fixed on cards; "Price terms" row; admin-managed price display list.
+- Built F18 on branch `section/c-f18-price-display`: `priceTag` / `priceTerms` helpers; cards and the property price box show the option's label as a tag (Negotiable, Slightly negotiable, or any new option); "Price terms" row on the property page, brochure and Compare (replaces "Negotiable: Yes/No"); admin Lists > Price display (rename, switch off, add with "show the price"; codes fixed; last active option protected).
+- Tests: 156 passing (3 new). Browser check with each of the 5 options on the local listings (cards, property page, Compare, admin list, phone). Lint 0 warnings.
+- Docs: backend README, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST.
+
+## 2026-11-26 (F17 listings from the database — merged)
 - B8 merged into main (PR #26); DEC-097 recorded before merging (always show both TZS and USD).
 - Approved DEC-098 (F17 covers listings only; new item F26 for articles, FAQ and pages after B13).
 - Built F17 on branch `section/c-f17-listings-api`: `src/lib/api.js`, `useApi`, `toListing` (API → the site's listing shape, so the look stays); home featured listings, category counts and search regions; Properties page search, filters, sorting and pages on the server, filter choices from the database; property page with photos, artist's-impression note, similar listings, sold banner and "not found"; Compare, Saved and recently viewed; loading cards and a "Try again" message; server photos in `PropertyImage` (800/1600 srcset). Preview banner and sample listings gone; hero caption link updated to the new address. Property pages no longer pre-rendered (B14). Dev proxy for `/api` and `/uploads`. Backend: `GET /api/properties/by-refs`.

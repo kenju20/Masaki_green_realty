@@ -106,3 +106,4 @@ button.icon { background: #fff; border: 1px solid var(--line); border-radius: 6p
 /* Exchange rate (B8) */
 .big-rate { font-size: 1.6rem; font-weight: 700; color: var(--navy); margin: 4px 0; }
 input.field { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.inline-check { margin: 0; align-self: center; }

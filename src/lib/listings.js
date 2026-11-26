@@ -27,6 +27,7 @@ export function toListing(c) {
     rentTerm: c.rent_term,
     priceDisplay: c.price?.on_request ? 'request' : code === 'from' ? 'from' : 'exact',
     priceLabel: c.price?.display?.label,
+    priceCode: code ?? null,
     negotiable: code === 'negotiable' || code === 'slightly_negotiable',
     approx: c.price?.approx ?? null,
     beds: c.bedrooms,

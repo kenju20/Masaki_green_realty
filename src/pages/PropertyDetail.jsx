@@ -9,7 +9,7 @@ import { COMPANY, waLink } from '../data/company'
 import { useApi } from '../lib/useApi'
 import { toListing } from '../lib/listings'
 import { LoadError } from '../components/ApiState'
-import { bedsText, formatPrice, fmtDate, fullLocation, rentSuffix, sizeLabel, txLabel } from '../lib/format'
+import { bedsText, formatPrice, fmtDate, fullLocation, priceTag, priceTerms, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
 
@@ -126,6 +126,7 @@ function Brochure({ p, onClose }) {
               <h3>Specifications</h3>
               <dl className="br-specs">
                 <dt>Type</dt><dd>{p.category}</dd>
+                <dt>Price terms</dt><dd>{priceTerms(p)}</dd>
                 {bedsText(p) && <><dt>Bedrooms</dt><dd>{p.bedsLabel || p.beds}</dd></>}
                 {p.baths != null && <><dt>Bathrooms</dt><dd>{p.baths}</dd></>}
                 {p.size && <><dt>{p.sizeText ? 'Unit sizes' : 'Floor area'}</dt><dd>{p.sizeText || `${p.size.toLocaleString()} m²`}</dd></>}
@@ -247,7 +248,7 @@ export default function PropertyDetail() {
                   <div><dt>Price</dt><dd>{formatPrice(p)}{rentSuffix(p)}</dd></div>
                   {p.unitRate && <div><dt>Rate</dt><dd>{p.unitRate}</dd></div>}
                   <div><dt>Currency</dt><dd>{p.currency === 'TZS' ? 'Tanzanian Shilling (TZS)' : 'US Dollar (USD)'}</dd></div>
-                  {p.priceDisplay !== 'request' && <div><dt>Negotiable</dt><dd>{p.negotiable ? 'Yes' : 'No'}</dd></div>}
+                  <div><dt>Price terms</dt><dd>{priceTerms(p)}</dd></div>
                   {bedsText(p) && <div><dt>Bedrooms</dt><dd>{p.bedsLabel || p.beds}</dd></div>}
                   {p.baths != null && <div><dt>Bathrooms</dt><dd>{p.baths}</dd></div>}
                   {p.size && <div><dt>{p.sizeText ? 'Unit sizes' : 'Floor area'}</dt><dd>{p.sizeText || `${p.size.toLocaleString()} m²`}</dd></div>}
@@ -285,7 +286,7 @@ export default function PropertyDetail() {
               <div className="price-card">
                 <small>{txLabel(p.tx)} · {p.currency}</small>
                 <div className="price-big">{formatPrice(p)}<span>{rentSuffix(p)}</span></div>
-                {p.negotiable && p.priceDisplay !== 'request' && <span className="neg">Negotiable</span>}
+                {priceTag(p) && <span className="neg">{priceTag(p)}</span>}
                 {p.unitRate && <p className="unit-rate">{p.unitRate}</p>}
                 <div className={`status-line s-${p.status.toLowerCase()}`}><span className="sdot" /> {p.status}</div>
                 <div className="price-card-actions">
