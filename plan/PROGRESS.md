@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done) |
 | Section | F23 Enquiry forms send to the backend |
-| Status | in review (pull request on `section/d-f23-enquiry-forms`) |
+| Status | in review (PR #37 on `section/d-f23-enquiry-forms`) |
 | Next | F24 Newsletter sign-up, after F23 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -50,7 +50,7 @@ Status values: planned · in progress · in review · done.
 | D | B11 Emails | done (merged 2026-11-26) | section/d-b11-emails, PR #34 | DEC-105 |
 | D | B12 Scheduled jobs | done (merged 2026-11-26) | section/d-b12-scheduled-jobs, PR #35 | DEC-106 |
 | D | B9 Multilingual groundwork | done (merged 2026-11-26) | section/d-b9-multilingual, PR #36 | DEC-107 |
-| D | F23 Enquiry forms send to the backend | in review | section/d-f23-enquiry-forms | DEC-108 |
+| D | F23 Enquiry forms send to the backend | in review | section/d-f23-enquiry-forms, PR #37 | DEC-108 |
 | D–E | F24–F26, B13–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
