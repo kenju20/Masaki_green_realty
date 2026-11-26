@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F10 Photos (WebP) |
-| Status | in review (PR #12 on `section/a-f10-photos`) |
-| Next | F11 Insights / blog, after F10 is approved and merged |
+| Section | F11 Insights / blog |
+| Status | in review (pull request on `section/a-f11-insights`) |
+| Next | F12 Code warnings, after F11 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -25,8 +25,8 @@ Status values: planned · in progress · in review · done.
 | A | F7 FAQ rewrite | done (merged 2026-11-26) | section/a-f7-faq, PR #9 | DEC-048, DEC-061. Legal answers are drafts for a lawyer; payment currency left out (DEC-075) |
 | A | F8 Privacy, Terms, Cookies | done (merged 2026-11-26) | section/a-f8-legal-pages, PR #10 | DEC-055, DEC-076, DEC-077. Drafts; lawyer check required; 2 PENDING CONFIRMATION items |
 | A | F9 Price wording | done (merged 2026-11-26) | section/a-f9-price-wording, PR #11 | DEC-050; neutral "shown as listed" wording while DEC-075 is open. The converted price itself is F19 |
-| A | F10 Photos (WebP) | in review | section/a-f10-photos, PR #12 | DEC-054, DEC-078. Phone set 3.1 MB (was 8.4 MB) |
-| A | F11 Insights / blog | planned | | Question 6. Sample article "TZS or USD?" explains USD pricing, the topic of DEC-075; sample, removed in F25 |
+| A | F10 Photos (WebP) | done (merged 2026-11-26) | section/a-f10-photos, PR #12 | DEC-054, DEC-078. Phone set 3.1 MB (was 8.4 MB) |
+| A | F11 Insights / blog | in review | section/a-f11-insights | DEC-058, DEC-079. Currency sample article hidden until the lawyer answers |
 | A | F12 Code warnings | planned | | Lint now shows 5 warnings, not 3 (newer oxlint) |
 | A | F13 Newsletter placement | planned | | |
 | A | F14 Contact details + enquiry type | planned | | Question 4 |
@@ -43,7 +43,7 @@ Status values: planned · in progress · in review · done.
 3. ~~F10 WebP method~~ Answered: one-time conversion, no new package (DEC-078).
 4. F14: replace the 7 enquiry types with Sales, Rentals, Management, Support, General, or keep 7 and map each to a mailbox?
 5. ~~F6 Mseba bio~~ Answered: fix the three typos (DEC-073).
-6. F11: what is wrong with Insights today?
+6. ~~F11 Insights~~ Answered: agent proposed fixes, owner approved (DEC-079).
 8. ~~About mission, vision, values~~ Answered: keep the current ones (DEC-074).
 9. ~~F8 legal name~~ Answered: Masaki Green Realty Limited (DEC-076).
 10. PDPC registration: is Masaki Green Realty Limited registered with the Personal Data Protection Commission? Registration number for the Privacy Policy.

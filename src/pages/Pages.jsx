@@ -5,13 +5,16 @@ import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs, PageHero, SectionHead, usePageTitle } from '../components/Layout'
 import { Accordion, EnquiryForm, Empty } from '../components/Widgets'
 import { COMPANY, MORE_SERVICES, SERVICES, TEAM, waLink } from '../data/company'
+
+const ALL_SERVICES = [...SERVICES, ...MORE_SERVICES]
 import joy400 from '../assets/team/joy-massawe-400.webp'
 import joy800 from '../assets/team/joy-massawe-800.webp'
 import seb400 from '../assets/team/shabani-mseba-hassani-400.webp'
 import seb800 from '../assets/team/shabani-mseba-hassani-800.webp'
 
 const TEAM_PHOTOS = { 'joy-massawe': [joy400, joy800], 'shabani-mseba-hassani': [seb400, seb800] }
-import { ARTICLES, ARTICLE_CATEGORIES, findArticle } from '../data/articles'
+import { ARTICLE_CATEGORIES, CATEGORY_META, PUBLISHED, findArticle } from '../data/articles'
+import ArticleCover from '../components/ArticleCover'
 import { FAQ_GROUPS } from '../data/faqs'
 import { fmtDate } from '../lib/format'
 
@@ -211,7 +214,7 @@ export function About() {
 function ArticleCard({ a }) {
   return (
     <Link to={`/insights/${a.slug}`} className="acard">
-      <div className="acard-media"><PropertyImage img={a.image} alt="" label={false} /></div>
+      <div className="acard-media"><ArticleCover article={a} /></div>
       <div className="acard-body">
         <span className="acard-cat">{a.category}</span>
         <h3>{a.title}</h3>
@@ -227,12 +230,12 @@ export function Insights() {
   const [cat, setCat] = useState('')
   const [q, setQ] = useState('')
   const [page, setPage] = useState(1)
-  const list = useMemo(() => ARTICLES.filter((a) => (!cat || a.category === cat) && (!q.trim() || (a.title + a.summary + a.tags.join(' ')).toLowerCase().includes(q.toLowerCase().trim()))), [cat, q])
+  const list = useMemo(() => PUBLISHED.filter((a) => (!cat || a.category === cat) && (!q.trim() || (a.title + a.summary + a.tags.join(' ')).toLowerCase().includes(q.toLowerCase().trim()))), [cat, q])
   const PER = 6
   const pages = Math.max(1, Math.ceil(list.length / PER))
   const shown = list.slice((page - 1) * PER, page * PER)
   const [lead, ...rest] = shown
-  const usedCats = ARTICLE_CATEGORIES.filter((c) => ARTICLES.some((a) => a.category === c))
+  const usedCats = ARTICLE_CATEGORIES.filter((c) => PUBLISHED.some((a) => a.category === c))
   return (
     <>
       <PageHero eyebrow="Insights" title="Property insights and guides" crumbs={[['Home', '/'], ['Insights']]}
@@ -256,7 +259,7 @@ export function Insights() {
             <>
               {lead && (
                 <Link to={`/insights/${lead.slug}`} className="acard-lead">
-                  <div className="acard-media"><PropertyImage img={lead.image} alt="" label={false} /></div>
+                  <div className="acard-media"><ArticleCover article={lead} large /></div>
                   <div className="acard-body">
                     <span className="acard-cat">{lead.category}</span>
                     <h2>{lead.title}</h2>
@@ -285,8 +288,9 @@ export function Article() {
   const a = findArticle(slug)
   usePageTitle(a ? a.title : 'Article not found', a?.summary)
   if (!a) return <div className="container section"><Empty title="Article not found"><Link className="btn btn-green" to="/insights">All insights</Link></Empty></div>
-  const related = ARTICLES.filter((x) => x.slug !== a.slug).sort((x, y) => (y.category === a.category) - (x.category === a.category)).slice(0, 3)
-  const svc = a.category.includes('Rent') ? SERVICES[1] : a.category.includes('Management') ? SERVICES[2] : a.category.includes('Investment') || a.category.includes('Market') ? SERVICES[3] : SERVICES[0]
+  const related = PUBLISHED.filter((x) => x.slug !== a.slug).sort((x, y) => (y.category === a.category) - (x.category === a.category)).slice(0, 3)
+  const svcSlug = a.service || CATEGORY_META[a.category]?.service || 'sales'
+  const svc = ALL_SERVICES.find((x) => x.slug === svcSlug) || SERVICES[0]
   return (
     <>
       <article>
@@ -304,7 +308,7 @@ export function Article() {
           </div>
         </header>
         <div className="container narrow">
-          <div className="article-img"><PropertyImage img={a.image} alt="" /></div>
+          <div className="article-img"><ArticleCover article={a} large /></div>
           <p className="notice-inline"><Icon name="info" size={16} /> Sample article for presentation. General information only — not legal or financial advice.</p>
           <div className="prose">
             {a.body.map((b, i) => b.h ? <h2 key={i}>{b.h}</h2> : b.list ? <ul key={i}>{b.list.map((l) => <li key={l}>{l}</li>)}</ul> : <p key={i}>{b.p}</p>)}
@@ -317,8 +321,8 @@ export function Article() {
           <div className="share left">
             <span>Share this article</span>
             <a href={`https://wa.me/?text=${encodeURIComponent(`${a.title} ${window.location.href}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><Icon name="whatsapp" size={17} /></a>
-            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" className="txt">f</a>
-            <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X" className="txt">X</a>
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><Icon name="facebook" size={17} /></a>
+            <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X"><Icon name="xsocial" size={16} /></a>
             <a href={`mailto:?subject=${encodeURIComponent(a.title)}&body=${encodeURIComponent(window.location.href)}`} aria-label="Share by email"><Icon name="mail" size={17} /></a>
           </div>
         </div>

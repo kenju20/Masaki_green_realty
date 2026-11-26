@@ -80,6 +80,8 @@ export const ARTICLES = [
   },
   {
     slug: 'why-property-prices-are-shown-in-tzs-or-usd',
+    // Hidden until a lawyer advises on the 2025 foreign currency regulations (DEC-075, F11)
+    hidden: true,
     title: 'Understanding property prices listed in TZS and USD',
     category: 'Property Investment',
     date: '2026-10-20',
@@ -137,4 +139,18 @@ export const ARTICLES = [
   },
 ]
 
-export const findArticle = (slug) => ARTICLES.find((a) => a.slug === slug)
+// Articles shown on the website (hidden ones are left out everywhere)
+export const PUBLISHED = ARTICLES.filter((a) => !a.hidden)
+export const findArticle = (slug) => PUBLISHED.find((a) => a.slug === slug)
+
+// Cover icon and the service an article points to, by category (F11). An article
+// can override the service with its own "service" field (any of the 8 service slugs).
+export const CATEGORY_META = {
+  'Property Investment': { icon: 'trend', service: 'investment' },
+  'Buying and Selling Guides': { icon: 'home', service: 'sales' },
+  'Renting and Leasing': { icon: 'key', service: 'rentals' },
+  'Property Management': { icon: 'clipboard', service: 'management' },
+  'Tanzania Real Estate Market': { icon: 'building', service: 'investment' },
+  'Property News and Updates': { icon: 'info', service: 'sales' },
+  'Home and Lifestyle': { icon: 'sun', service: 'rentals' },
+}

@@ -2,8 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-078). Live build status: plan/PROGRESS.md.
-Updated 2026-11-26: building started. F1–F9 merged; F10 in review.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-079). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: building started. F1–F10 merged; F11 in review.
 
 ---
 
@@ -17,7 +17,7 @@ Updated 2026-11-26: building started. F1–F9 merged; F10 in review.
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F9 merged; F10 in review.
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F10 merged; F11 in review.
 10. **Lawyer's advice on currency** (DEC-075): may listings show USD prices under GN 198 of 2025? Also a lawyer check of the FAQ legal answers (F7) and legal pages (F8).
 11. **Data protection (F8):** PDPC registration number; hosting server country; create the legal@ mailbox.
 
@@ -97,7 +97,8 @@ Updated 2026-11-26: building started. F1–F9 merged; F10 in review.
 - ✅ F7 FAQ rewrite: merged 2026-11-26 (PR #9, DEC-048, DEC-075)
 - ✅ F8 Privacy, Terms and Cookies: merged 2026-11-26 (PR #10, DEC-055, DEC-076, DEC-077)
 - ✅ F9 Price wording: merged 2026-11-26 (PR #11, DEC-050, DEC-075)
-- 🔍 F10 Photos (WebP): built on branch section/a-f10-photos, pull request open (DEC-054, DEC-078)
+- ✅ F10 Photos (WebP): merged 2026-11-26 (PR #12, DEC-054, DEC-078)
+- 🔍 F11 Insights / blog: built on branch section/a-f11-insights, pull request open (DEC-058, DEC-079)
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)

@@ -6,7 +6,8 @@ import { SectionHead, usePageTitle } from '../components/Layout'
 import { PropertyCard } from '../components/Widgets'
 import { COMPANY, SERVICES, waLink } from '../data/company'
 import { CATEGORIES, listingOrder, publicProperties } from '../data/properties'
-import { ARTICLES } from '../data/articles'
+import { PUBLISHED } from '../data/articles'
+import ArticleCover from '../components/ArticleCover'
 import { fmtDate } from '../lib/format'
 // Hero image: WebP copies of mgr-0004-3 (Amber Coast Residences, artist's impression), made once for speed (F4)
 import hero800 from '../assets/hero/amber-coast-hero-800.webp'
@@ -246,9 +247,9 @@ export default function Home() {
           <SectionHead eyebrow="Insights" title="Guides for buyers, tenants and owners"
             action={<Link to="/insights" className="btn btn-outline">All insights <Icon name="arrow" /></Link>} />
           <div className="grid-3">
-            {ARTICLES.slice(0, 3).map((a) => (
+            {PUBLISHED.slice(0, 3).map((a) => (
               <Link to={`/insights/${a.slug}`} className="acard" key={a.slug}>
-                <div className="acard-media"><PropertyImage img={a.image} alt="" label={false} /></div>
+                <div className="acard-media"><ArticleCover article={a} /></div>
                 <div className="acard-body">
                   <span className="acard-cat">{a.category}</span>
                   <h3>{a.title}</h3>

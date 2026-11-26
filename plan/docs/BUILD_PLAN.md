@@ -12,7 +12,7 @@ IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (det
 ## Before building (open questions, see DECISIONS.md "Pending")
 - **Legal (DEC-075):** foreign currency regulations GN 198 of 2025 vs USD listing prices. Lawyer's advice needed before F9 wording is final and before B8, F18, F19.
 - PND-003 cPanel: cron, disk/inode limits, PHP extensions. Affects B11, B12.
-- "Fix insights and blog" (DEC-058): Alex to say what is wrong today, or the agent proposes fixes at the start of F11.
+- ~~"Fix insights and blog" (DEC-058)~~ Agent reviewed and proposed fixes; owner approved (DEC-079).
 
 ---
 
@@ -28,8 +28,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F7 **FAQ rewrite** (DEC-048): questions most asked in Tanzania, plus a section for foreign buyers and tenants (e.g. who can own land, leases and derivative rights through TIC, title deeds, paying in USD/TZS, viewing from abroad, residence and work permits as general info only). Draft; Alex reviews; legal points flagged for a lawyer check. Payment currency left out until the lawyer answers (DEC-075).
 - [x] F8 **Privacy Policy and Terms** drafted for Tanzanian law, incl. the Personal Data Protection Act 2022; Cookies page updated (DEC-055). Drafts; lawyer check advised. Legal name Masaki Green Realty Limited (DEC-076); data requests to legal@ (DEC-077); PDPC registration and server location marked PENDING CONFIRMATION.
 - [x] F9 **Price wording**: remove "never converted" text from FAQ, filters, compare and terms (DEC-050). The converted price itself arrives in Phase C. Neutral "shown as listed" wording used while DEC-075 is open.
-- [r] F10 **Photos** (DEC-054): WebP versions in several sizes, lazy loading kept; target well under 8.4 MB total. Method: one-time conversion, scripts/photos_to_webp.py (DEC-078).
-- [ ] F11 **Insights / blog** fixes and modern layout (DEC-058). Sample articles stay labelled until real ones exist.
+- [x] F10 **Photos** (DEC-054): WebP versions in several sizes, lazy loading kept; target well under 8.4 MB total. Method: one-time conversion, scripts/photos_to_webp.py (DEC-078).
+- [r] F11 **Insights / blog** fixes and modern layout (DEC-058). Sample articles stay labelled until real ones exist. Branded covers, scrolling category row, share icons, all-services CTA; currency sample article hidden (DEC-079).
 - [ ] F12 **Code warnings**: fix the 3 lint warnings (DEC-054).
 - [ ] F13 **Newsletter** stays on home and footer (DEC-052); form wired to the backend in Phase D.
 - [ ] F14 **Contact details**: show only info@ (DEC-049); the contact form gets a "What is this about?" choice (Sales, Rentals, Management, Support, General) used for routing in Phase D.
