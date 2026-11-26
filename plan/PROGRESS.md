@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | A — Frontend design and content |
 | Section | F6 Team section |
-| Status | in review (pull request on `section/a-f6-team`) |
+| Status | in review (PR #8 on `section/a-f6-team`) |
 | Next | F7 FAQ rewrite, after F6 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -21,7 +21,7 @@ Status values: planned · in progress · in review · done.
 | A | F3 Remove Google Maps links | done (merged 2026-11-26) | section/a-f3-remove-map-links, PR #4 | DEC-053, DEC-032, DEC-069 (map-like pictures replaced by address cards) |
 | A | F4 Modern hero | done (merged 2026-11-26) | section/a-f4-modern-hero, PR #5 | DEC-058, DEC-070 (same image, new layout, quick links, WebP hero) |
 | A | F5 Services page | done (merged 2026-11-26) | section/a-f5-services, PR #7 | DEC-056, DEC-058, DEC-072 (no Mortgage & Financing). Source: plan/source/ profile (DEC-071) |
-| A | F6 Team section | in review | section/a-f6-team | DEC-043 to DEC-046, DEC-073, DEC-074 |
+| A | F6 Team section | in review | section/a-f6-team, PR #8 | DEC-043 to DEC-046, DEC-073, DEC-074 |
 | A | F7 FAQ rewrite | planned | | Draft for owner review; legal points flagged |
 | A | F8 Privacy, Terms, Cookies | planned | | Drafts; lawyer check advised |
 | A | F9 Price wording | planned | | |
