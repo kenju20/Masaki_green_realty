@@ -335,12 +335,12 @@ export function Article() {
 
 /* ================= FAQ ================= */
 export function FAQ() {
-  usePageTitle('Frequently Asked Questions')
+  usePageTitle('Frequently Asked Questions', 'Answers to common questions about buying, renting and investing in property in Tanzania, including guidance for international buyers and tenants.')
   const [group, setGroup] = useState(0)
   return (
     <>
       <PageHero eyebrow="FAQ" title="Frequently asked questions" crumbs={[['Home', '/'], ['FAQ']]}
-        text="Answers to common questions about our services, properties and this website." />
+        text="Answers to common questions from clients in Tanzania and abroad: buying, renting, investing and using this website." />
       <section className="section-tight">
         <div className="container faq-layout">
           <nav className="faq-nav" aria-label="FAQ topics">
@@ -354,6 +354,7 @@ export function FAQ() {
           </nav>
           <div>
             <h2 className="h-md">{FAQ_GROUPS[group].group}</h2>
+            {FAQ_GROUPS[group].note && <p className="faq-note"><Icon name="info" size={16} /> <span>{FAQ_GROUPS[group].note}</span></p>}
             <Accordion key={group} items={FAQ_GROUPS[group].items} idPrefix={`faq${group}`} />
           </div>
         </div>
