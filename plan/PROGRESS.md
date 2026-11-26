@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
 | Section | B13c Site settings |
-| Status | in review (pull request on `section/e-b13c-site-settings`) |
+| Status | in review (PR #41 on `section/e-b13c-site-settings`) |
 | Next | F26 Articles, FAQ, page text and company details read from the backend, after B13c is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -54,7 +54,7 @@ Status values: planned · in progress · in review · done.
 | D | F24 Newsletter sign-up | done (merged 2026-11-26) | section/d-f24-newsletter, PR #38 | DEC-109. Phase D complete |
 | E | B13a Insights management | done (merged 2026-11-26) | section/e-b13a-insights, PR #39 | DEC-110, DEC-111 |
 | E | B13b FAQ, legal pages and team | done (merged 2026-11-26) | section/e-b13b-faq-legal-team, PR #40 | DEC-112 |
-| E | B13c Site settings | in review | section/e-b13c-site-settings | DEC-113 |
+| E | B13c Site settings | in review | section/e-b13c-site-settings, PR #41 | DEC-113 |
 | E | F25, F26, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
