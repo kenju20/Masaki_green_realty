@@ -108,6 +108,13 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
 - Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
 
+## Languages (B9, DEC-107)
+
+- `config/languages.php`: switched-on languages from `SITE_LANGUAGES` (default `en`), names, `GOOGLE_TRANSLATE_KEY`.
+- API: `?lang=xx` on any endpoint (`SetApiLocale`, `Content-Language` header); listing text falls back to English (`Property::text()`), with `locale` and `machine_translated` in the response. `GET /api/languages` gives the switcher data (`show_switcher` false while English only).
+- Machine translation (`Translator`, Google v2 REST, key in a header): when English listing text is saved, old machine translations are removed and new ones made after the response (`ListingTranslations`); hourly `translations:fill` retries and backfills. Off until a key and a second language are set. Person-written translations are never overwritten.
+- Pages: other languages under `/xx/...` (`SpaController`); English addresses unchanged; a prefix for a language that isn't on is a 404.
+
 ## Scheduled jobs (B12, DEC-106)
 
 - Schedule in `routes/console.php`: heartbeat (`App\Support\CronStatus`), `rates:fetch` 09:00 and `rates:fetch --retry` 12:00 EAT, `applications:clean` 03:00 (rejected > 1 month, DEC-088), weekly `auth:clear-resets` and `queue:prune-failed --hours=720`, and `queue:work --stop-when-empty` last on every run. One cPanel cron line every 5 minutes (DEPLOYMENT.md §2.8).

@@ -24,6 +24,9 @@ Schedule::command('applications:clean')->dailyAt('03:00')->timezone($eat);
 Schedule::command('auth:clear-resets')->weeklyOn(0, '04:00')->timezone($eat);
 Schedule::command('queue:prune-failed --hours=720')->weeklyOn(0, '04:10')->timezone($eat);
 
+// Machine translations missing for switched-on languages (B9, DEC-107); off while English only
+Schedule::command('translations:fill')->hourlyAt(20);
+
 // Send queued emails (last, so the jobs above never wait behind it); failures retry about
 // 1, 5 and 15 minutes later, then show under Super admin > Email > Failed emails
 Schedule::command('queue:work --stop-when-empty --max-time=240 --tries=3')

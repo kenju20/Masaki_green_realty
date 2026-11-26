@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // React (same domain) uses cookie sessions for the API through Sanctum
         $middleware->statefulApi();
+        // API language from ?lang= (B9, DEC-107)
+        $middleware->api(append: [\App\Http\Middleware\SetApiLocale::class]);
         $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
 
         // Not signed in: agents go to /agent/login, everyone else to /admin/login

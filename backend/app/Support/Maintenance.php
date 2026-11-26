@@ -25,6 +25,9 @@ class Maintenance
             return;
         }
         self::sendWaitingEmailsLater();
+        if (Translator::enabled() && Cache::add('mgr.translations.fill_hour', true, now()->addHour())) {
+            self::run('translations:fill', ['--limit' => 10]); // no cron: hourly at most (B9)
+        }
         if (Cache::get(self::CLEANUP_KEY) !== today()->toDateString()) {
             self::run('applications:clean');
             Cache::put(self::CLEANUP_KEY, today()->toDateString(), now()->addDays(2));

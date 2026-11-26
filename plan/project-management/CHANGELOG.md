@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B12 scheduled jobs — in review)
+## 2026-11-26 (B9 multilingual groundwork — in review)
+- B12 merged into main (PR #35).
+- Approved DEC-107 (English keeps today's addresses; Google Translate built but off; React interface text later).
+- Built B9 on branch `section/d-b9-multilingual`: language list from `.env`; API `?lang=` with English fallback and `GET /api/languages`; Google Cloud Translation service (no package; key in a header, never in errors); machine translation of listing text after saving, hourly `translations:fill` for retries and new languages (also from the dashboard without cron); `/sw/...` page addresses when a language is switched on. Nothing visible changes while English only.
+- Tests: 215 Laravel tests passing (7 new); release build and local site checked unchanged (same pages, no switcher, `/sw/...` is 404).
+- Docs: BUILD_PLAN, BACKEND_CHECKLIST §9, PROGRESS (next: F23), MASTER_CHECKLIST, KNOWN_ISSUES (K-024), DEPLOYMENT §7 "Adding a language", `.env.example`, backend README.
+
+## 2026-11-26 (B12 scheduled jobs — merged)
 - B11 merged into main (PR #34).
 - Approved DEC-106 (dashboard clean-up fallback; failed emails listed with "Try again").
 - Built B12 on branch `section/d-b12-scheduled-jobs`: schedule (heartbeat, rate 09:00 + retry 12:00 only after a failure, `applications:clean` daily, weekly tidy-up, queue worker last); cron detection (`CronStatus`); queued emails with 3 tries; fallbacks without cron (`Maintenance`: emails after the page, daily clean-up from the dashboard); password reset and verification through the safe sender; Super admin > Email shows cron status, waiting emails and failed emails with "Try again" (reasons without the password or file paths). Fixes K-005 and K-021; closes T-009.

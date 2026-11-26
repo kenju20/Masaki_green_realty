@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done) |
-| Section | B12 Scheduled jobs |
-| Status | in review (PR #35 on `section/d-b12-scheduled-jobs`) |
-| Next | B9 Multilingual groundwork, after B12 is approved and merged |
+| Section | B9 Multilingual groundwork |
+| Status | in review (pull request on `section/d-b9-multilingual`) |
+| Next | F23 Enquiry and contact forms send to the backend, after B9 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -48,11 +48,12 @@ Status values: planned · in progress · in review · done.
 | C | F22 Agent details on the property page | done (merged 2026-11-26) | section/c-f22-agent-details, PR #32 | DEC-103. Phase C complete |
 | D | B10 Enquiries and leads | done (merged 2026-11-26) | section/d-b10-enquiries, PR #33 | DEC-104 |
 | D | B11 Emails | done (merged 2026-11-26) | section/d-b11-emails, PR #34 | DEC-105 |
-| D | B12 Scheduled jobs | in review | section/d-b12-scheduled-jobs, PR #35 | DEC-106 |
-| D–E | F23–F26, B9, B13–B20 | planned | | See BUILD_PLAN.md |
+| D | B12 Scheduled jobs | done (merged 2026-11-26) | section/d-b12-scheduled-jobs, PR #35 | DEC-106 |
+| D | B9 Multilingual groundwork | in review | section/d-b9-multilingual | DEC-107 |
+| D–E | F23–F26, B13–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B12 (it works with or without cron). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for B9. Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

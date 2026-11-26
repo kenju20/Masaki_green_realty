@@ -21,6 +21,8 @@ class PropertyPresenter
             'slug' => $p->slug,
             'title' => $t?->title ?? $p->reference,
             'short_description' => $t?->short_description,
+            // language of the text above: English when there's no translation yet (B9, DEC-107)
+            'locale' => $t?->locale ?? Property::LOCALE,
             'category' => ['slug' => $p->category?->slug, 'name' => $p->category?->name],
             'transaction' => $p->transaction,
             'rent_term' => $p->rent_term,
@@ -46,6 +48,7 @@ class PropertyPresenter
         return self::card($p) + [
             'description' => $t?->description,
             'highlights' => $t?->highlights ?? [],
+            'machine_translated' => (bool) $t?->is_machine_translated,
             'floors' => $p->floors,
             'amenities' => $p->amenities->sortBy('sort_order')->map(fn ($a) => ['slug' => $a->slug, 'name' => $a->name])->values()->all(),
             'images' => $p->images->map(fn ($i) => self::image($i))->values()->all(),

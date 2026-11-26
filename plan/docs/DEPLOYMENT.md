@@ -166,3 +166,11 @@ Watch disk space on the cPanel home page: videos are stored on the server (DEC-0
 - Automated deployment (needs SSH): manual only (DEC-013).
 - `php artisan` commands from a terminal: replaced by SQL files, cron and admin buttons.
 - Server-side video processing (no FFmpeg): not needed, watermarking dropped (DEC-030).
+
+## 7. Adding a language (later)
+The site launches in English only (DEC-063) but is built for more languages (B9, DEC-107). Adding one, e.g. Swahili, is a developer release plus two `.env` settings:
+1. **Developer release:** the React interface text (menus, buttons, labels) in the new language, category/amenity/area names, the admin screen to check machine translations, and hreflang tags. Planned as its own section when the owner asks for a language.
+2. **Google Cloud Translation key** (DEC-042): a Google Cloud account with billing, the Cloud Translation API switched on, and an API key restricted to that API. Put it in `.env` as `GOOGLE_TRANSLATE_KEY=` on the server only, never in Git or chat.
+3. **Switch the language on:** in `.env`, `SITE_LANGUAGES=en,sw`.
+4. **Result:** Swahili pages live at `/sw/...` (English addresses don't change). Existing listings are translated by the hourly job (`translations:fill`, 50 per run; without cron, when staff open their dashboard). New or edited listings are translated straight after saving. Until a listing is translated, its English text is shown.
+

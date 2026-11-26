@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -51,6 +52,15 @@ class SpaController extends Controller
             abort(404);
         }
 
+        // Other languages live under a prefix, e.g. /sw/properties (B9, DEC-107). English keeps
+        // today's addresses. Until the React pages are translated they get the shell, not the
+        // English pre-rendered page. A prefix for a language that isn't switched on is a 404.
+        $locale = Locales::default();
+        if (preg_match('#^([a-z]{2})(?:/(.*))?$#', $path, $m) && Locales::isActive($m[1]) && $m[1] !== Locales::default()) {
+            $locale = $m[1];
+            $path = $m[2] ?? '';
+        }
+
         $shell = self::shellPath();
         if (! is_file($shell)) {
             abort(503, 'The public site has not been built. Run npm run build:release.');
@@ -67,11 +77,12 @@ class SpaController extends Controller
         // $path only reaches here after matching PAGES (lowercase letters, digits, - and one /)
         // With a query (e.g. /properties?tx=rent) the finished page would show the wrong
         // results, so the shell is sent and React draws the page in the browser.
-        $usePrerendered = $known && $request->getQueryString() === null && is_file(self::prerenderedPath($path));
+        $usePrerendered = $known && $locale === Locales::default() && $request->getQueryString() === null && is_file(self::prerenderedPath($path));
         $page = $usePrerendered ? self::prerenderedPath($path) : $shell;
 
         return response(file_get_contents($page), $known ? 200 : 404)
             ->header('Content-Type', 'text/html; charset=UTF-8')
+            ->header('Content-Language', $locale)
             ->header('Cache-Control', 'no-cache, no-store, must-revalidate');
     }
 }
