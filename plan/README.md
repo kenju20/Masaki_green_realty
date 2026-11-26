@@ -5,7 +5,7 @@ This folder is the full plan for the Masaki Green Realty website: a company-run 
 **AI agents and developers: read [`../AGENTS.md`](../AGENTS.md) first.** Alex is the only person who approves decisions.
 
 ## Status (2026-11-26)
-- Planning: done. Decisions DEC-001 to DEC-079 approved.
+- Planning: done. Decisions DEC-001 to DEC-080 approved.
 - Building: started. Phase A, F1 (logo set) in review. Live status in [PROGRESS.md](PROGRESS.md).
 - Backend: planned, not started.
 

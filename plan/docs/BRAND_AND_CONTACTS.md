@@ -66,3 +66,19 @@ Passwords are **never** written in docs, code, Git or chat logs. On the server t
 | Emails to visitors, clients and agents (confirmations, approvals, password resets) | Sent **from** info@ (reply-to the matching address above) | — |
 
 Admin sees all leads in the dashboard regardless of email routing (DEC-017).
+
+### 5.1 "What is this about?" choices on the contact and service forms (DEC-080)
+The form keeps the 7 visitor-friendly choices; each has a route key in `src/data/company.js` (`ENQUIRY_ROUTES`). The backend maps the key to the mailbox (B10). Addresses are never shown on the website (DEC-049).
+
+| Visitor's choice | Route key | Mailbox |
+| --- | --- | --- |
+| Buying a property | sales | sales@ |
+| Selling a property | sales | sales@ |
+| Renting a property | rentals | rentals@ |
+| Letting my property | rentals | rentals@ |
+| Property management | management | management@ |
+| Investment advice | sales | sales@ |
+| General enquiry (incl. consultation, legal inputs, joint ventures, marketing opportunities) | general | info@ |
+| Property page enquiry, For Sale / For Rent (no choice shown) | sales / rentals (`PROPERTY_ROUTES`) | sales@ / rentals@, copy to the listing's agent |
+
+support@ has no choice yet: adding "Help with this website or my account" is an open question for the owner (PROGRESS.md).

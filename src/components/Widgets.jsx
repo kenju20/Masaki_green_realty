@@ -135,7 +135,7 @@ export function EnquiryForm({ property, defaultType, defaultMessage = '', compac
       </div>
       {!property && (
         <div className="field">
-          <label htmlFor="etype">Enquiry type</label>
+          <label htmlFor="etype">What is this about?</label>
           <select id="etype" value={f.type} onChange={set('type')}>{ENQUIRY_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
         </div>
       )}

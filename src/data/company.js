@@ -87,6 +87,7 @@ export const SERVICES = [
   },
 ]
 
+// "What is this about?" choices on the contact and service enquiry forms (DEC-080).
 export const ENQUIRY_TYPES = [
   'Buying a property',
   'Selling a property',
@@ -96,6 +97,21 @@ export const ENQUIRY_TYPES = [
   'Investment advice',
   'General enquiry',
 ]
+
+// Where each choice is routed when the backend sends enquiries (B10, F23; DEC-049, DEC-080).
+// Only route keys live here: the mailbox addresses are kept in the backend settings and in
+// plan/docs/BRAND_AND_CONTACTS.md §5, and are never shown on the website (only info@ is).
+export const ENQUIRY_ROUTES = {
+  'Buying a property': 'sales',
+  'Selling a property': 'sales',
+  'Renting a property': 'rentals',
+  'Letting my property': 'rentals',
+  'Property management': 'management',
+  'Investment advice': 'sales',
+  'General enquiry': 'general',
+}
+// Property-page enquiries have no choice: they are routed by the listing type
+export const PROPERTY_ROUTES = { sale: 'sales', rent: 'rentals' }
 
 // Advisory and opportunity services from the final company profile
 // (plan/source/Masaki_Green_Realty_profile_Final.pdf, DEC-056, DEC-071). Text is
