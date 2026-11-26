@@ -25,15 +25,17 @@ See **CPANEL_DEPLOYMENT.md** for how to upload to cPanel.
 | `src/data/faqs.js` | FAQ content |
 | `src/assets/brand/` | Header and footer logos from the approved logo set (`plan/assets/brand/logo/`, DEC-060) |
 | `public/` favicons, `site.webmanifest`, `images/brand/` | Browser icons, app icons and the social share image (same logo set) |
-| `src/assets/photos/` | Drop real photos here (see below) |
+| `src/assets/photos/` | Listing photos as WebP (800 and 1600 px), made from `plan/assets/photos-original/` (see below) |
 | `src/components/` | Header, footer, property card, forms, image component, icons |
 | `src/pages/` | All pages |
 | `src/lib/store.jsx` | Saved, compare and recently viewed (browser localStorage) |
 | `src/styles.css` | All styling; the brand tokens are at the top |
 
-## Replacing the illustrations with photos
+## Listing photos
 
-Property images are currently illustrations. To use photos, create `src/assets/photos/` and add files named after the image key, for example `villa.jpg`, `living.jpg`, `kitchen.jpg` or `hero.jpg`. Then rebuild. Any key with a matching photo uses the photo automatically. Use licensed images only, and do not present stock photos as a specific listed property.
+Originals live in `plan/assets/photos-original/`, named after the image key (for example `mgr-0001-1.jpg`). They are not part of the website build. The website uses WebP copies in `src/assets/photos/` (`<key>-800.webp` and `<key>-1600.webp`), and the browser downloads only the size it needs.
+
+To add or replace photos: put the original in `plan/assets/photos-original/`, run `python3 scripts/photos_to_webp.py` (needs Python 3 and Pillow on your computer), then rebuild. A key with no photo shows a drawn illustration. Use licensed images only, and do not present stock photos as a specific listed property. Once the Laravel backend exists, uploaded photos are converted on the server (B6).
 
 ## Rules this prototype follows
 

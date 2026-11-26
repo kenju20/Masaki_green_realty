@@ -6,15 +6,22 @@ import { useId } from 'react'
   Shows a real photograph when one exists, otherwise a styled architectural
   illustration so the prototype still looks complete.
 
-  To use real photos: drop files into src/assets/photos/ named after the image key
-  (e.g. villa.jpg, living.jpg, mgr-0001-1.jpg). They are picked up automatically
-  at build time and replace the illustration with the same key.
+  Photos (F10, DEC-078): WebP copies in src/assets/photos/ named <key>-800.webp and
+  <key>-1600.webp (e.g. mgr-0001-1-800.webp), made by scripts/photos_to_webp.py from
+  the originals in plan/assets/photos-original/. The browser picks the size it needs
+  from srcset + sizes. A key with no photo falls back to the illustration.
 */
-const files = import.meta.glob('../assets/photos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
-const PHOTOS = Object.fromEntries(
-  Object.entries(files).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url])
-)
+const files = import.meta.glob('../assets/photos/*.webp', { eager: true, import: 'default' })
+const PHOTOS = {}
+for (const [path, url] of Object.entries(files)) {
+  const m = path.split('/').pop().match(/^(.+)-(\d+)\.webp$/)
+  if (m) (PHOTOS[m[1]] ||= []).push([Number(m[2]), url])
+}
+for (const list of Object.values(PHOTOS)) list.sort((a, b) => a[0] - b[0])
 export const hasPhoto = (key) => Boolean(PHOTOS[key])
+
+// Default slot: full width on phones, about half the screen on larger screens (cards, sections)
+const DEFAULT_SIZES = '(max-width: 700px) 100vw, 50vw'
 
 const C = {
   navy: '#07274e', navy2: '#163d6e', navy3: '#3a5a86', green: '#238411', green2: '#2e9a1b', greenD: '#175f0a',
@@ -178,11 +185,17 @@ const SCENES = {
       {[160, 240, 320].map((y) => [0, 1, 2].map((i) => <rect key={`${y}${i}`} x={x + 14 + i * 62} y={y - 4} width="50" height="58" fill={C.wood} />))}</g>)}</>),
 }
 
-export default function PropertyImage({ img, alt = '', className = '', eager = false, label = true }) {
+export default function PropertyImage({ img, alt = '', className = '', eager = false, label = true, sizes = DEFAULT_SIZES }) {
   const key = typeof img === 'string' ? img : img?.key
-  const src = typeof img === 'object' && img?.src ? img.src : PHOTOS[key]
   const gid = useId().replace(/[^a-zA-Z0-9]/g, '')
-  if (src) return <img src={src} alt={alt} className={`pimg ${className}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  if (typeof img === 'object' && img?.src) return <img src={img.src} alt={alt} className={`pimg ${className}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  const set = PHOTOS[key]
+  if (set) {
+    return (
+      <img src={set[0][1]} srcSet={set.map(([w, u]) => `${u} ${w}w`).join(', ')} sizes={sizes} alt={alt}
+        className={`pimg ${className}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    )
+  }
   const draw = SCENES[key] || SCENES.house
   return (
     <div className={`pimg pimg-illus ${className}`} role="img" aria-label={alt ? `${alt} (illustration)` : 'Property illustration'}>

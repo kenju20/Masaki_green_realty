@@ -27,8 +27,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F6 **Team section** on About (DEC-043 to 046, DEC-073, DEC-074): Mr. Shabani Mseba Hassani and Ms. Joy Samuel Massawe, original bios from plan/docs/TEAM.md, photos from plan/assets/team/web/.
 - [x] F7 **FAQ rewrite** (DEC-048): questions most asked in Tanzania, plus a section for foreign buyers and tenants (e.g. who can own land, leases and derivative rights through TIC, title deeds, paying in USD/TZS, viewing from abroad, residence and work permits as general info only). Draft; Alex reviews; legal points flagged for a lawyer check. Payment currency left out until the lawyer answers (DEC-075).
 - [x] F8 **Privacy Policy and Terms** drafted for Tanzanian law, incl. the Personal Data Protection Act 2022; Cookies page updated (DEC-055). Drafts; lawyer check advised. Legal name Masaki Green Realty Limited (DEC-076); data requests to legal@ (DEC-077); PDPC registration and server location marked PENDING CONFIRMATION.
-- [r] F9 **Price wording**: remove "never converted" text from FAQ, filters, compare and terms (DEC-050). The converted price itself arrives in Phase C. Neutral "shown as listed" wording used while DEC-075 is open.
-- [ ] F10 **Photos** (DEC-054): WebP versions in several sizes, lazy loading kept; target well under 8.4 MB total.
+- [x] F9 **Price wording**: remove "never converted" text from FAQ, filters, compare and terms (DEC-050). The converted price itself arrives in Phase C. Neutral "shown as listed" wording used while DEC-075 is open.
+- [r] F10 **Photos** (DEC-054): WebP versions in several sizes, lazy loading kept; target well under 8.4 MB total. Method: one-time conversion, scripts/photos_to_webp.py (DEC-078).
 - [ ] F11 **Insights / blog** fixes and modern layout (DEC-058). Sample articles stay labelled until real ones exist.
 - [ ] F12 **Code warnings**: fix the 3 lint warnings (DEC-054).
 - [ ] F13 **Newsletter** stays on home and footer (DEC-052); form wired to the backend in Phase D.
