@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:release": "vite build && node scripts/build-release.mjs",
+    "build:release": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/build-release.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

@@ -1,0 +1,36 @@
+// Pre-rendering entry (F16, DEC-027). Built with `vite build --ssr` and used only by
+// scripts/build-release.mjs at release time; never shipped to visitors.
+import { StrictMode } from 'react'
+import { renderToString } from 'react-dom/server'
+import { StaticRouter } from 'react-router-dom'
+import App from './App'
+import { StoreProvider } from './lib/store'
+import { HeadContext } from './lib/usePageTitle'
+import { PROPERTIES } from './data/properties'
+import { PUBLISHED } from './data/articles'
+
+// Every public address to pre-render. Compare and Saved are left out: they only show
+// the visitor's own lists. Keep in step with src/App.jsx and SpaController::PAGES.
+export const PAGES = [
+  '/', '/properties', '/services', '/about', '/insights', '/faq', '/contact',
+  '/privacy', '/terms', '/cookies',
+  ...PROPERTIES.map((p) => `/property/${p.slug}`),
+  ...PUBLISHED.map((a) => `/insights/${a.slug}`),
+]
+
+export function render(url) {
+  const head = {}
+  const collector = { set: (title, description) => { head.title = title; if (description) head.description = description } }
+  const html = renderToString(
+    <StrictMode>
+      <HeadContext.Provider value={collector}>
+        <StaticRouter location={url}>
+          <StoreProvider>
+            <App />
+          </StoreProvider>
+        </StaticRouter>
+      </HeadContext.Provider>
+    </StrictMode>
+  )
+  return { html, head }
+}

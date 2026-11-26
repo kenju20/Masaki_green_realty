@@ -11,7 +11,7 @@ npm install       # once
 npm run dev       # local development server
 npm run build     # production build -> dist/
 npm run preview   # serve dist/ locally to test it
-npm run build:release  # build and copy into the Laravel app (backend/) for a release
+npm run build:release  # build, pre-render every public page and copy into the Laravel app (backend/)
 ```
 
 Pages use normal addresses (`/properties`, `/property/<slug>`); since F15 the Laravel app in `backend/` serves the site in production. Deploy with **plan/docs/DEPLOYMENT.md** (CPANEL_DEPLOYMENT.md describes the old static prototype).

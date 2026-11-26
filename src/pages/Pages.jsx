@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs, PageHero, SectionHead } from '../components/Layout'
-import { usePageTitle } from '../lib/usePageTitle'
+import { canonicalUrl, usePageTitle } from '../lib/usePageTitle'
 import { Accordion, EnquiryForm, Empty } from '../components/Widgets'
 import { COMPANY, MORE_SERVICES, SERVICES, TEAM, waLink } from '../data/company'
 
@@ -287,6 +287,7 @@ export function Insights() {
 export function Article() {
   const { slug } = useParams()
   const a = findArticle(slug)
+  const shareUrl = canonicalUrl(`/insights/${slug}`)
   usePageTitle(a ? a.title : 'Article not found', a?.summary)
   if (!a) return <div className="container section"><Empty title="Article not found"><Link className="btn btn-green" to="/insights">All insights</Link></Empty></div>
   const related = PUBLISHED.filter((x) => x.slug !== a.slug).sort((x, y) => (y.category === a.category) - (x.category === a.category)).slice(0, 3)
@@ -321,10 +322,10 @@ export function Article() {
           </div>
           <div className="share left">
             <span>Share this article</span>
-            <a href={`https://wa.me/?text=${encodeURIComponent(`${a.title} ${window.location.href}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><Icon name="whatsapp" size={17} /></a>
-            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><Icon name="facebook" size={17} /></a>
-            <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X"><Icon name="xsocial" size={16} /></a>
-            <a href={`mailto:?subject=${encodeURIComponent(a.title)}&body=${encodeURIComponent(window.location.href)}`} aria-label="Share by email"><Icon name="mail" size={17} /></a>
+            <a href={`https://wa.me/?text=${encodeURIComponent(`${a.title} ${shareUrl}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><Icon name="whatsapp" size={17} /></a>
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><Icon name="facebook" size={17} /></a>
+            <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer" aria-label="Share on X"><Icon name="xsocial" size={16} /></a>
+            <a href={`mailto:?subject=${encodeURIComponent(a.title)}&body=${encodeURIComponent(shareUrl)}`} aria-label="Share by email"><Icon name="mail" size={17} /></a>
           </div>
         </div>
       </article>

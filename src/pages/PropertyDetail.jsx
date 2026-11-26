@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs } from '../components/Layout'
-import { usePageTitle } from '../lib/usePageTitle'
+import { canonicalUrl, usePageTitle } from '../lib/usePageTitle'
 import { EnquiryForm, Empty, PropertyCard } from '../components/Widgets'
 import { COMPANY, waLink } from '../data/company'
 import { findProperty, similarProperties, PUBLIC_STATUSES } from '../data/properties'
@@ -62,7 +62,8 @@ function Gallery({ p }) {
 
 function ShareBox({ p }) {
   const { toast } = useStore()
-  const url = window.location.href
+  // The page's real address, so share links also work in the pre-rendered page (F16)
+  const url = canonicalUrl(useLocation().pathname)
   const text = `${p.title} (${p.ref}) — ${COMPANY.name}`
   async function copy() {
     try { await navigator.clipboard.writeText(url); toast('Link copied to clipboard') }

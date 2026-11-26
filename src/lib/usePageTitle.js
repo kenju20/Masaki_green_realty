@@ -1,16 +1,26 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { COMPANY } from '../data/company'
+
+// While pages are pre-rendered at build time (F16), this collects each page's
+// title and description so they can be written into the finished page's <head>.
+// Its value is { set(title, description) }, provided by src/entry-server.jsx.
+export const HeadContext = createContext(null)
+
+export const pageTitle = (title) => (title ? `${title} | ${COMPANY.name}` : `${COMPANY.name} | Buy. Sell. Invest.`)
+export const canonicalUrl = (pathname) => COMPANY.website + (pathname === '/' ? '/' : pathname.replace(/\/+$/, ''))
 
 // Sets the browser tab title, meta description and canonical address for a page.
 // The canonical tag tells search engines the real address of each page (F15).
 export function usePageTitle(title, description) {
   const { pathname } = useLocation()
+  const head = useContext(HeadContext)
+  head?.set(pageTitle(title), description)
   useEffect(() => {
-    document.title = title ? `${title} | ${COMPANY.name}` : `${COMPANY.name} | Buy. Sell. Invest.`
+    document.title = pageTitle(title)
     const m = document.querySelector('meta[name="description"]')
     if (m && description) m.setAttribute('content', description)
     const c = document.querySelector('link[rel="canonical"]')
-    if (c) c.setAttribute('href', COMPANY.website + (pathname === '/' ? '/' : pathname.replace(/\/+$/, '')))
+    if (c) c.setAttribute('href', canonicalUrl(pathname))
   }, [title, description, pathname])
 }
