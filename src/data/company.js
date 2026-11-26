@@ -2,6 +2,8 @@
 // and Website Project Requirements v1.1. Do not add facts that are not in those documents.
 export const COMPANY = {
   name: 'Masaki Green Realty',
+  // Registered legal name, used on the legal pages (DEC-076; final company profile)
+  legalName: 'Masaki Green Realty Limited',
   tagline: 'Buy. Sell. Invest.',
   promise: 'Your Trusted Property Partner in Tanzania.',
   website: 'https://masakigreenrealty.co.tz',
@@ -13,6 +15,8 @@ export const COMPANY = {
   // Only info@ is listed in the company profile. Other proposed addresses
   // (sales@, rentals@, management@, support@) are NOT shown until confirmed active.
   email: 'info@masakigreenrealty.co.tz',
+  // Data protection requests only, shown on the Privacy Policy (DEC-077)
+  legalEmail: 'legal@masakigreenrealty.co.tz',
   address: ['190 Kimweri Road', 'Masaki', 'Dar es Salaam, Tanzania'],
   addressLine: '190 Kimweri Road, Masaki, Dar es Salaam, Tanzania',
   mission: 'To make real estate simple, accessible and rewarding.',

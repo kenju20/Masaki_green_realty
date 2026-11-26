@@ -2,8 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-075). Live build status: plan/PROGRESS.md.
-Updated 2026-11-26: building started. F1–F6 merged; F7 in review.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-077). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: building started. F1–F7 merged; F8 in review.
 
 ---
 
@@ -12,13 +12,14 @@ Updated 2026-11-26: building started. F1–F6 merged; F7 in review.
 1. **cPanel checks** (PND-003): Cron Jobs available? disk and inode limits, PHP extensions.
 2. **Currency display** (PND-010): header switcher, or both prices side by side.
 3. **Agent details** (DEC-019): per agent or site-wide; show the company number when an agent's is hidden?
-4. **Legal name:** "Masaki Green Realty Limited" on legal pages?
+4. ~~Legal name~~ ✅ Masaki Green Realty Limited on legal pages (DEC-076).
 5. **Rule for sold, rented or archived property pages:** keep, redirect or remove.
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F6 merged; F7 in review.
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F7 merged; F8 in review.
 10. **Lawyer's advice on currency** (DEC-075): may listings show USD prices under GN 198 of 2025? Also a lawyer check of the FAQ legal answers (F7) and legal pages (F8).
+11. **Data protection (F8):** PDPC registration number; hosting server country; create the legal@ mailbox.
 
 ---
 
@@ -93,7 +94,8 @@ Updated 2026-11-26: building started. F1–F6 merged; F7 in review.
 - ✅ F4 Modern hero: merged 2026-11-26 (PR #5, DEC-058, DEC-070)
 - ✅ F5 Services page: merged 2026-11-26 (PR #7, DEC-056, DEC-072)
 - ✅ F6 Team section: merged 2026-11-26 (PR #8, DEC-073, DEC-074)
-- 🔍 F7 FAQ rewrite: built on branch section/a-f7-faq, pull request open (DEC-048, DEC-075)
+- ✅ F7 FAQ rewrite: merged 2026-11-26 (PR #9, DEC-048, DEC-075)
+- 🔍 F8 Privacy, Terms and Cookies: built on branch section/a-f8-legal-pages, pull request open (DEC-055, DEC-076, DEC-077)
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)
@@ -129,5 +131,9 @@ All 20 sections ⬜ Not started. Build one section at a time, reporting to Alex 
 
 ## 8. Privacy and legal (DEC-055)
 
-- ⬜ Tanzania Personal Data Protection Act 2022: consent on forms, privacy policy, data access by role
+- 🔍 Privacy Policy drafted under the PDPA 2022 (F8); lawyer check required
+- ⏳ PDPC registration of Masaki Green Realty Limited (mandatory for entities handling personal data); registration number for the Privacy Policy
+- ⏳ Hosting server country; PDPC permit if personal data is stored outside Tanzania
+- ⏳ Create the legal@ mailbox (DEC-077)
+- ⬜ Tanzania Personal Data Protection Act 2022: consent on forms, data access by role (backend, B18)
 - ⬜ Cookie consent before analytics (GA4, Search Console, Bing)
