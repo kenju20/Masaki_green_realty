@@ -6,11 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\AgentApplication;
 use App\Models\User;
 use App\Notifications\AgentApplicationUpdate;
+use App\Notifications\StaffAlert;
 use App\Support\ActivityLog;
 use App\Support\ImageProcessor;
+use App\Support\Mailer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -61,7 +62,8 @@ class AgentApplicationController extends Controller
         $application->save();
 
         ActivityLog::record(null, 'agent_application.submitted', $application);
-        Notification::route('mail', $email)->notify(new AgentApplicationUpdate($application, 'submitted'));
+        Mailer::send($email, new AgentApplicationUpdate($application, 'submitted'));
+        Mailer::send(config('company.admin_email'), new StaffAlert($application, 'application_received'));
 
         return response()->json(['message' => 'Thank you. Your application has been received and we have sent you a confirmation email.'], 201);
     }
@@ -96,7 +98,8 @@ class AgentApplicationController extends Controller
         $application->save(); // changes updated_at, so the link stops working (one use)
 
         ActivityLog::record(null, 'agent_application.updated', $application);
-        Notification::route('mail', $application->email)->notify(new AgentApplicationUpdate($application, 'submitted'));
+        Mailer::send($application->email, new AgentApplicationUpdate($application, 'submitted'));
+        Mailer::send(config('company.admin_email'), new StaffAlert($application, 'application_updated'));
 
         return response()->json(['message' => 'Thank you. Your updated application is back with our team.']);
     }

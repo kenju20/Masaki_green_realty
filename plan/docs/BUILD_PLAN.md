@@ -55,8 +55,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F22 Agent details on the property page, as admin allows (DEC-019, DEC-103). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).
 
 ## Phase D — Enquiries, emails, languages, newsletter
-- [r] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049, DEC-104). API `POST /api/enquiries` for F23; admin Enquiries and agent My leads pages.
-- [ ] B11 Emails (SMTP via info@; templates).
+- [x] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049, DEC-104). API `POST /api/enquiries` for F23; admin Enquiries and agent My leads pages.
+- [r] B11 Emails (SMTP via info@; templates) (DEC-105). Branded emails for leads, agent copies, visitor confirmation, applications, listings; Super admin test-email page.
 - [ ] B12 Scheduled jobs (rate update, email queue, clean-up incl. rejected agent applications after 1 month, DEC-088) + fallbacks.
 - [ ] B9 Multilingual groundwork (DEC-040, DEC-063): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
 - [ ] F23 Enquiry and contact forms send to the backend (DEC-011); WhatsApp stays as click-to-chat (DEC-038).

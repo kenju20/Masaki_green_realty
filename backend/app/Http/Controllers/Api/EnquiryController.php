@@ -5,7 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Enquiry;
 use App\Models\Property;
+use App\Notifications\EnquiryReceived;
+use App\Notifications\LeadForAgent;
+use App\Notifications\NewLead;
 use App\Support\ActivityLog;
+use App\Support\Mailer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -69,6 +73,16 @@ class EnquiryController extends Controller
         }
         $enquiry->save();
         ActivityLog::record(null, 'enquiry.received', $enquiry, ['route' => $enquiry->route]);
+
+        // Emails (B11): the mailbox, the listing's agent (no visitor contact details, DEC-104), the visitor
+        $enquiry->load('property', 'agent');
+        Mailer::send($enquiry->mailbox(), new NewLead($enquiry));
+        if ($enquiry->agent?->isActive()) {
+            Mailer::send($enquiry->agent, new LeadForAgent($enquiry));
+        }
+        if ($enquiry->email) {
+            Mailer::send($enquiry->email, new EnquiryReceived($enquiry));
+        }
 
         return response()->json(['message' => self::OK], 201);
     }

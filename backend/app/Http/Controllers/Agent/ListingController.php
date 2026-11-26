@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Agent;
 
 use App\Http\Controllers\Controller;
 use App\Models\Property;
+use App\Notifications\StaffAlert;
 use App\Support\ActivityLog;
+use App\Support\Mailer;
 use App\Support\ListingForm;
 use App\Support\PropertyInput;
 use Illuminate\Http\RedirectResponse;
@@ -39,6 +41,7 @@ class ListingController extends Controller
         ActivityLog::record($request->user(), 'property.created', $p, ['reference' => $p->reference]);
         if ($submit) {
             ActivityLog::record($request->user(), 'property.submitted', $p);
+            Mailer::send(config('company.admin_email'), new StaffAlert($p, 'listing_submitted'));
         }
 
         return redirect()->route('agent.listings.edit', $p)
@@ -68,6 +71,7 @@ class ListingController extends Controller
             $listing->publication = 'pending_review';
             $listing->save();
             ActivityLog::record($user, 'property.updated', $listing, ['resubmitted' => true]);
+            Mailer::send(config('company.admin_email'), new StaffAlert($listing, 'listing_changed'));
 
             return back()->with('status', 'Changes saved. The listing is hidden until an admin approves them.');
         }
@@ -75,6 +79,7 @@ class ListingController extends Controller
             $listing->publication = 'pending_review';
             $listing->save();
             ActivityLog::record($user, 'property.submitted', $listing);
+            Mailer::send(config('company.admin_email'), new StaffAlert($listing, 'listing_submitted'));
 
             return back()->with('status', 'Listing sent for approval.');
         }
@@ -105,6 +110,7 @@ class ListingController extends Controller
         $listing->publication = 'pending_review';
         $listing->save();
         ActivityLog::record($request->user(), 'property.submitted', $listing);
+        Mailer::send(config('company.admin_email'), new StaffAlert($listing, 'listing_submitted'));
 
         return back()->with('status', 'Listing sent for approval.');
     }

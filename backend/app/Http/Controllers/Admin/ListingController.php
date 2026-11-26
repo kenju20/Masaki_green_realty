@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Property;
 use App\Models\User;
+use App\Notifications\ListingReviewed;
 use App\Support\ActivityLog;
+use App\Support\Mailer;
 use App\Support\ListingForm;
 use App\Support\PropertyInput;
 use Illuminate\Http\RedirectResponse;
@@ -84,6 +86,7 @@ class ListingController extends Controller
         $listing->published_at ??= now(); // the web address is fixed from now on (DEC-047)
         $listing->save();
         ActivityLog::record($request->user(), 'property.approved', $listing, ['from' => $from]);
+        $this->tellAgent($request, $listing, true);
 
         return back()->with('status', "{$listing->reference} is published.");
     }
@@ -96,6 +99,7 @@ class ListingController extends Controller
         $listing->review_comment = $data['comment'];
         $listing->save();
         ActivityLog::record($request->user(), 'property.sent_back', $listing);
+        $this->tellAgent($request, $listing, false);
 
         return back()->with('status', "{$listing->reference} sent back with your comment.");
     }
@@ -124,5 +128,14 @@ class ListingController extends Controller
     {
         abort_unless(in_array($listing->publication, self::ALLOWED[$action], true), 409,
             'This action is not available for a listing that is '.strtolower($listing->publicationLabel()).'.');
+    }
+
+    /** Email the listing's agent about the decision (B11). Not when the admin reviews their own listing. */
+    private function tellAgent(Request $request, Property $listing, bool $approved): void
+    {
+        $agent = $listing->agent;
+        if ($agent && $agent->isActive() && ! $agent->is($request->user())) {
+            Mailer::send($agent, new ListingReviewed($listing, $approved));
+        }
     }
 }

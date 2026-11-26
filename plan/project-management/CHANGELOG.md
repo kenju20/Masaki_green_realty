@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B10 enquiries and leads — in review)
+## 2026-11-26 (B11 emails — in review)
+- B10 merged into main (PR #33).
+- Approved DEC-105 (English only for now, send straight away, visitor confirmation, test-email button).
+- Built B11 on branch `section/d-b11-emails`: branded email layout (PNG logo for email programs, brand colours, company footer); new emails for leads (routed mailbox with Reply-To the visitor), agent copies (no visitor contact details; also on reassign), visitor confirmation, admin@ alerts (agent applications, listings submitted or changed after publishing), listing approved / sent back to the agent; `Mailer::send` logs failures without losing data; Super admin > Email page with test email. Fixes K-011.
+- Tests: 196 Laravel tests passing (12 new); every email rendered and checked on computer and phone; end-to-end enquiry through the local site (emails written to the log).
+- Docs: BUILD_PLAN, BACKEND_CHECKLIST §11, PROGRESS (next: B12), MASTER_CHECKLIST, KNOWN_ISSUES (K-005, K-011, K-020, new K-021, K-022), TASK_TRACKER (T-010), DEPLOYMENT (§2.6 email check, `MAIL_SCHEME` fix, §2.9), backend README.
+
+## 2026-11-26 (B10 enquiries and leads — merged)
 - F22 merged into main (PR #32). Phase C complete.
 - Approved DEC-104 (spam-trap field and rate limit; agents don't see the visitor's phone or email).
 - Built B10 on branch `section/d-b10-enquiries`: `POST /api/enquiries` (validation, consent, spam trap, 5 per 10 minutes, mailbox route by choice or listing, agent linked from the listing); `Enquiry` and `EnquiryNote` models; `EnquiryPolicy`; admin **Enquiries** (filters by status, mailbox, agent, search; detail with contact details, status, notes, reassign; CSV export with formula escaping) and agent **My leads** (own and assigned leads, status and notes, no contact details). Activity log for every change. No database change.
