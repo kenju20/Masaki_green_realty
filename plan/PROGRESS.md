@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F3 Remove Google Maps links |
-| Status | in review (PR #4 on `section/a-f3-remove-map-links`) |
-| Next | F4 Modern hero, after F3 is approved and merged |
+| Section | F4 Modern hero |
+| Status | in review (PR #5 on `section/a-f4-modern-hero`) |
+| Next | F5 Services page, after F4 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -18,8 +18,8 @@ Status values: planned · in progress · in review · done.
 | --- | --- | --- | --- | --- |
 | A | F1 Logo set | done (merged 2026-11-26) | section/a-f1-logo-set, PR #2 | DEC-060, DEC-067 |
 | A | F2 Footer | done (merged 2026-11-26) | section/a-f2-footer, PR #3 | DEC-057. 5 new service links open the Services page top until F5 adds their sections |
-| A | F3 Remove Google Maps links | in review | section/a-f3-remove-map-links, PR #4 | DEC-053, DEC-032, DEC-069 (map-like pictures replaced by address cards) |
-| A | F4 Modern hero | planned | | Needs a hero image (question 2) |
+| A | F3 Remove Google Maps links | done (merged 2026-11-26) | section/a-f3-remove-map-links, PR #4 | DEC-053, DEC-032, DEC-069 (map-like pictures replaced by address cards) |
+| A | F4 Modern hero | in review | section/a-f4-modern-hero, PR #5 | DEC-058, DEC-070 (same image, new layout, quick links, WebP hero) |
 | A | F5 Services page | planned | | |
 | A | F6 Team section | planned | | Question 5 |
 | A | F7 FAQ rewrite | planned | | Draft for owner review; legal points flagged |
@@ -38,8 +38,8 @@ Status values: planned · in progress · in review · done.
 
 ## Questions for the owner (asked when each section comes up)
 1. F5: the 5 new service names in the footer (Property Consultation, Legal Inputs, Joint Ventures, Mortgage & Financing, Sales & Marketing) are short labels; F5 confirms the final wording.
-2. F4: which hero image — a real listing photo, or a new photo from the owner (stock needs a licence)?
-3. F10: convert photos to WebP once on the build machine (no new package), or add a Vite image plugin (new package)?
+2. ~~F4 hero image~~ Answered: keep the Amber Coast image (DEC-070).
+3. F10: convert photos to WebP once on the build machine (no new package), or add a Vite image plugin (new package)? F4 used the one-time method for the hero image only.
 4. F14: replace the 7 enquiry types with Sales, Rentals, Management, Support, General, or keep 7 and map each to a mailbox?
 5. F6: keep Mr. Mseba's bio exactly as written, including typos ("thepast", "an therefore", "United State"), or fix spacing and spelling only?
 6. F11: what is wrong with Insights today?
