@@ -2,6 +2,9 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-26 (final company profile added)
+- Approved DEC-070: added the final company profile PDF at plan/source/Masaki_Green_Realty_profile_Final.pdf (source for About, Team and Services, DEC-024). Referenced from plan/README.md. No other PDFs added.
+
 ## 2026-11-26 (F3 remove Google Maps links — in review)
 - F2 merged into main (PR #3).
 - Approved DEC-069: map-like pictures removed along with the map links.
