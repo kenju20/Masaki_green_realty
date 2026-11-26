@@ -8,6 +8,17 @@ import { COMPANY, SERVICES, waLink } from '../data/company'
 import { CATEGORIES, listingOrder, publicProperties } from '../data/properties'
 import { ARTICLES } from '../data/articles'
 import { fmtDate } from '../lib/format'
+// Hero image: WebP copies of mgr-0004-3 (Amber Coast Residences, artist's impression), made once for speed (F4)
+import hero800 from '../assets/hero/amber-coast-hero-800.webp'
+import hero1600 from '../assets/hero/amber-coast-hero-1600.webp'
+
+// Shortcuts to existing listing filters (no new content)
+const QUICK = [
+  ['For Sale', '/properties?tx=sale'],
+  ['For Rent', '/properties?tx=rent'],
+  ['Land', '/properties?cat=Land'],
+  ['Commercial', '/properties?cat=Commercial'],
+]
 
 function HeroSearch() {
   const nav = useNavigate()
@@ -78,7 +89,9 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="hero">
-        <div className="hero-media"><PropertyImage img="mgr-0004-3" alt="" label={false} eager /></div>
+        <div className="hero-media">
+          <img src={hero1600} srcSet={`${hero800} 800w, ${hero1600} 1600w`} sizes="100vw" width="1600" height="1181" alt="" fetchPriority="high" decoding="async" />
+        </div>
         <div className="hero-shade" />
         <Link to="/property/amber-coast-residences-masaki" className="hero-caption">Amber Coast Residences, Masaki · artist’s impression</Link>
         <div className="container hero-in">
@@ -89,6 +102,9 @@ export default function Home() {
             <Link to="/properties" className="btn btn-green btn-lg">Browse properties <Icon name="arrow" /></Link>
             <Link to="/contact" className="btn btn-ghost-light btn-lg">Talk to our team</Link>
           </div>
+          <nav className="hero-quick" aria-label="Quick links to listings">
+            {QUICK.map(([label, to]) => <Link key={label} to={to}>{label}</Link>)}
+          </nav>
         </div>
       </section>
       <div className="container hero-search-wrap"><HeroSearch /></div>

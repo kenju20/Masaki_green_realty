@@ -3,9 +3,16 @@
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
 ## 2026-11-26 (final company profile added)
-- Approved DEC-070: added the final company profile PDF at plan/source/Masaki_Green_Realty_profile_Final.pdf (source for About, Team and Services, DEC-024). Referenced from plan/README.md. No other PDFs added.
+- Approved DEC-071: added the final company profile PDF at plan/source/Masaki_Green_Realty_profile_Final.pdf (source for About, Team and Services, DEC-024). Referenced from plan/README.md. No other PDFs added.
 
-## 2026-11-26 (F3 remove Google Maps links — in review)
+## 2026-11-26 (F4 modern hero — in review)
+- F3 merged into main (PR #4).
+- Approved DEC-070: keep the hero image, modernise the layout.
+- Built F4 on branch `section/a-f4-modern-hero`: hero height up to 720 px (78% of the screen), lighter shading that shows more of the building, tighter headline, quick links (For Sale, For Rent, Land, Commercial) to existing filters, tab-style All/Buy/Rent in the search box, single-column search on phones, stronger shading on tablets for readability. Text, buttons, search fields and the artist's-impression caption unchanged.
+- Hero image: WebP copies `src/assets/hero/amber-coast-hero-800.webp` (85 KB) and `-1600.webp` (218 KB) replace the 371 KB JPG in the hero, loaded first (`fetchpriority=high`). The JPG stays in the listing gallery.
+- Before/after screenshots in plan/docs/build-evidence/f4/.
+
+## 2026-11-26 (F3 remove Google Maps links — merged)
 - F2 merged into main (PR #3).
 - Approved DEC-069: map-like pictures removed along with the map links.
 - Built F3 on branch `section/a-f3-remove-map-links` (DEC-053, DEC-032, DEC-069): removed the "View area on Google Maps" link and the map-like picture on property pages, replaced by an address card (area as text, exact address shared on enquiry). Removed the "Open in Google Maps" link and map-like picture on the contact page; the Office address card stays. Terms page no longer mentions map services. Removed the unused map CSS.
