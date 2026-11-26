@@ -2,7 +2,12 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F8 legal pages — in review)
+## 2026-11-26 (F9 price wording — in review)
+- F8 merged into main (PR #10).
+- Built F9 on branch `section/a-f9-price-wording` (DEC-050): removed all "never converted" / "not converted" wording. Properties filter hint and price-sort note now say "Prices are shown as listed"; the compare warning says mixed TZS/USD amounts "can't be compared directly"; the "We do not convert prices" section removed from the sample article; code comments in format.js and properties.js and the README rule updated. No converted price added (F19, pending DEC-075). No new decisions.
+- Screenshots in plan/docs/build-evidence/f9/.
+
+## 2026-11-26 (F8 legal pages — merged)
 - F7 merged into main (PR #9).
 - Approved DEC-076 (legal name Masaki Green Realty Limited on legal pages) and DEC-077 (data requests to legal@, shown on the Privacy Policy only; adds to DEC-036). Updated BRAND_AND_CONTACTS.
 - Built F8 on branch `section/a-f8-legal-pages` (DEC-055): Privacy Policy rewritten for the Personal Data Protection Act 2022 (controller, data collected today, purposes and basis, sharing incl. approved agents, transfers abroad, retention, security, rights, complaints to the PDPC, browser storage). Terms rewritten (operator, approved agents and listing approval, property information, prices as listed with no "not converted" wording per DEC-075, images, enquiries, use, IP, liability, Tanzanian law). Cookies page updated (no analytics; consent before any analytics). Each page shows "Draft, last updated" and a lawyer-review note. PDPC registration and server location marked PENDING CONFIRMATION. `COMPANY.legalName` and `COMPANY.legalEmail` added.

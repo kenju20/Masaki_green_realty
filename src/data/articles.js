@@ -89,8 +89,6 @@ export const ARTICLES = [
     summary: 'Why some properties are priced in Tanzanian Shillings and others in US Dollars, and how to compare them sensibly.',
     body: [
       { p: 'When browsing property in Tanzania you will see some prices in Tanzanian Shillings (TZS) and others in US Dollars (USD). On our website, each property is shown in the currency its price was set in.' },
-      { h: 'We do not convert prices' },
-      { p: 'Exchange rates move, so an automatically converted figure could be out of date or misleading. We show the original listed price and currency, and our comparison tool keeps the two currencies clearly separate.' },
       { h: 'Comparing across currencies' },
       { p: 'If you are comparing a TZS-priced property with a USD-priced one, use a current exchange rate from a reliable source at the time you compare, and confirm the payment currency with us before making a decision.' },
       { h: 'Ask us' },

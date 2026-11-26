@@ -38,7 +38,7 @@ Property images are currently illustrations. To use photos, create `src/assets/p
 ## Rules this prototype follows
 
 - **Brand colours:** navy `#07274e`, green `#238411` and white, plus neutral greys only.
-- **Prices:** shown in each property's own currency (TZS or USD), never converted. The compare page warns when currencies are mixed.
+- **Prices:** shown as listed, in each property's own currency (DEC-050, DEC-075). The compare page warns when currencies are mixed.
 - **Availability:** Sold, Rented and Unavailable properties are hidden from listings.
 - **Content:** no invented company history, statistics, awards or testimonials. Sample content is labelled as sample.
 - **Email:** only `info@masakigreenrealty.co.tz` is shown. The other proposed addresses wait for confirmation.

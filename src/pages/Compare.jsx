@@ -51,7 +51,7 @@ export default function Compare() {
               </div>
               {currencies.length > 1 && (
                 <div className="notice-inline warn"><Icon name="info" size={18} />
-                  <span><strong>Different currencies.</strong> These properties are priced in {currencies.join(' and ')}. Prices are shown exactly as listed and are <strong>not converted</strong>, so they should not be compared as equal amounts.</span>
+                  <span><strong>Different currencies.</strong> These properties are priced in {currencies.join(' and ')}, as listed, so the amounts can’t be compared directly.</span>
                 </div>
               )}
               {txs.length > 1 && (

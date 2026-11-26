@@ -26,7 +26,8 @@ const photos = (ref, n) => Array.from({ length: n }, (_, i) => `${ref.toLowerCas
 
 /*
   Field notes
-  - price: stored in the ORIGINAL currency. Never converted.
+  - price: stored in the listed currency and shown as listed (DEC-050). An approx.
+    converted price is planned in F19, pending the lawyer's advice (DEC-075).
   - priceDisplay: 'exact' | 'from' (developments) | 'request'
   - rentTerm: 'month' | 'year' (rentals only)
   - beds/baths/size/land: null when not stated or not applicable
