@@ -77,18 +77,19 @@ Status: done, merged 2026-11-26 (PR #24, DEC-093, DEC-094).
 - [x] The 8 real listings imported with their 61 photos (DEC-091): `php artisan listings:import-real --export=…` → `real-listings.sql` + `uploads/properties/`
 
 ## 7. Search and discovery API
-Status: built, in review (branch `section/c-b7-search-api`).
-- [r] Filters: sale/rent, category, region, city, neighbourhood, min/max price (within one currency), currency, bedrooms, bathrooms, size, amenities, availability, text search (Req §7) — `GET /api/properties`, same parameter names as the React Properties page
-- [r] Sorting (featured, newest, price both ways with each currency kept together and "on request" last, size), pagination with exact counts, empty results
-- [r] Similar properties (category 3, sale/rent 2, region 1, as the current site); comparison data for up to 4 listings, each price in its own currency (DEC-009) — `GET /api/properties/{slug}`, `/api/properties/compare`
-- [r] Only published, approved listings visible to the public (`Property::public()`); search lists Available and Reserved; a Sold/Rented/Unavailable listing still opens by its address
-- [r] Filter options with counts — `GET /api/property-filters`; 120 requests per minute per visitor
+Status: done, merged 2026-11-26 (PR #25).
+- [x] Filters: sale/rent, category, region, city, neighbourhood, min/max price (within one currency), currency, bedrooms, bathrooms, size, amenities, availability, text search (Req §7) — `GET /api/properties`, same parameter names as the React Properties page
+- [x] Sorting (featured, newest, price both ways with each currency kept together and "on request" last, size), pagination with exact counts, empty results
+- [x] Similar properties (category 3, sale/rent 2, region 1, as the current site); comparison data for up to 4 listings, each price in its own currency (DEC-009) — `GET /api/properties/{slug}`, `/api/properties/compare`
+- [x] Only published, approved listings visible to the public (`Property::public()`); search lists Available and Reserved; a Sold/Rented/Unavailable listing still opens by its address
+- [x] Filter options with counts — `GET /api/property-filters`; 120 requests per minute per visitor
 
 ## 8. Currency
-- [ ] `exchange_rates` table (rate, source, fetched time)
-- [ ] Fetch TZS/USD from the Bank of Tanzania (DEC-021); verify their feed format first
-- [ ] Converted price shown as "approx." with the rate date; agent's price stays official
-- [ ] Fallbacks: "Update exchange rate now" button and manual rate entry for Super admin
+Status: built, in review (branch `section/c-b8-currency`, DEC-095, DEC-096).
+- [r] `exchange_rates` table (rate, source, rate date, fetched time, who entered it) — from B2
+- [r] Fetch TZS/USD from the Bank of Tanzania (DEC-021): feed checked — there is none, so the USD average is read from the Exchange Rates page table (DEC-096); `php artisan rates:fetch` (scheduled daily in B12)
+- [r] Converted price as "approx." with the rate date; agent's price stays official — API `price.approx` and `GET /api/exchange-rate`; shown on the site in F19
+- [r] Fallbacks: "Update now" button and manual rate entry for Super admin (`/admin/exchange-rate`); failed fetch keeps the last good rate
 
 ## 9. Multilingual (DEC-040)
 - [ ] Interface text in language files (English at launch; ready for more, DEC-063)

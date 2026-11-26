@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
-| Section | B7 Search and discovery API |
-| Status | in review (PR #25 on `section/c-b7-search-api`) |
-| Next | B8 Currency, after B7 is approved and merged |
+| Section | B8 Currency |
+| Status | in review (PR #26 on `section/c-b8-currency`) |
+| Next | F17 Frontend reads listings from the API, after B8 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -38,12 +38,13 @@ Status values: planned · in progress · in review · done.
 | C | B4 Agents | done (merged 2026-11-26) | section/c-b4-agents, PR #22 | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
 | C | B5 Properties and approval | done (merged 2026-11-26) | section/c-b5-properties, PR #23 | DEC-089 to DEC-092. Agent and admin listing pages, approval, lists |
 | C | B6 Photos and videos | done (merged 2026-11-26) | section/c-b6-media, PR #24 | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
-| C | B7 Search and discovery API | in review | section/c-b7-search-api, PR #25 | Read-only public API for F17; no decisions needed |
-| C–E | F17–F25, B8–B20 | planned | | See BUILD_PLAN.md |
+| C | B7 Search and discovery API | done (merged 2026-11-26) | section/c-b7-search-api, PR #25 | Read-only public API for F17; no decisions needed |
+| C | B8 Currency | in review | section/c-b8-currency, PR #26 | DEC-095 (lawyer go-ahead), DEC-096 (BoT rate, manual fallback) |
+| C–E | F17–F25, B9–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B7. B8 (currency) needs the lawyer's answer on USD prices (DEC-075) for its wording; the rate mechanics can be built meanwhile.
-- **Legal (DEC-075):** Tanzania's foreign currency regulations (GN 198 of 2025) require prices in TZS; the plan allows USD. Owner to get a lawyer's advice. Blocks final wording in F9 and backend B8, F18, F19.
+- None for B8.
+- ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
 ## Questions for the owner (asked when each section comes up)
@@ -61,4 +62,5 @@ Status values: planned · in progress · in review · done.
 14. ~~Super admin email / extra areas~~ Confirmed by merging B2 (DEC-082).
 13. Add an 8th enquiry choice "Help with this website or my account" routed to support@? (DEC-080 left it open; useful once client login exists, F20.)
 15. ~~Rejected agent applications retention~~ Answered: 1 month (DEC-088).
+16. ~~Lawyer's conditions~~ Answered: always show both TZS and USD prices (DEC-097). Written advice still welcome for the file (T-003).
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

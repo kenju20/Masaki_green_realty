@@ -104,7 +104,7 @@ What the schedule runs (set in the code):
 | Clean old temporary files and logs | Weekly |
 
 **If Cron Jobs is not available on the plan (fallback, built into the admin panel):**
-- Super admin > Settings > Currency: **"Update exchange rate now"** button, which fetches the Bank of Tanzania rate on demand.
+- Super admin > **Exchange rate** (`/admin/exchange-rate`): **"Update now from the Bank of Tanzania"** button, which fetches the rate on demand (B8). Command for the cron job: `php artisan rates:fetch` (set up in B12).
 - A field to type the rate by hand if the Bank of Tanzania source is unreachable; the site shows the date of the rate in use.
 - Emails are sent immediately when the enquiry or status change happens instead of being queued (slightly slower page response).
 
@@ -121,7 +121,7 @@ What the schedule runs (set in the code):
    - [ ] Agent application, admin approval, agent listing, admin listing approval all work
    - [ ] Client register / login / logout / password reset work (DEC-033)
    - [ ] Photo and video upload work; files appear under `public_html/uploads/properties/<reference>/` (photos as `-800.webp` and `-1600.webp`)
-   - [ ] Exchange rate shows a date; converted prices show "approx."
+   - [ ] **Before launch a rate must exist** (both TZS and USD are always shown, DEC-097). Super admin > Exchange rate > "Update now" reads the Bank of Tanzania rate (if it fails, enter a rate by hand and report the error); the rate shows its date; the API's `price.approx` has values
    - [ ] `https://masakigreenrealty.co.tz/sitemap.xml` and `/robots.txt` load
    - [ ] `APP_DEBUG` is false (an error page shows no code details)
 

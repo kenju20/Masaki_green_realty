@@ -57,8 +57,9 @@ class PropertyPresenter
     }
 
     /**
-     * Price exactly as entered: amount and currency are official (DEC-021) and never converted
-     * here (DEC-009). `amount` is null when the display option hides it (Price on request).
+     * Price exactly as entered: amount and currency are official (DEC-021). `amount` is null
+     * when the display option hides it (Price on request). `approx` is the other currency at
+     * the current rate, with its date (B8, DEC-050); listings are never compared on it (DEC-009).
      */
     public static function price(Property $p): array
     {
@@ -69,6 +70,7 @@ class PropertyPresenter
             'currency' => $p->currency,
             'display' => ['code' => $p->priceOption?->code, 'label' => $p->priceOption?->label],
             'on_request' => ! $shows || $p->price === null,
+            'approx' => ExchangeRates::approx($p),
         ];
     }
 

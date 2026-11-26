@@ -39,4 +39,5 @@ Route::middleware('throttle:120,1')->group(function () {
     Route::get('properties/compare', [PropertyController::class, 'compare']);
     Route::get('properties/{slug}', [PropertyController::class, 'show'])->where('slug', '[a-z0-9-]+');
     Route::get('property-filters', [PropertyController::class, 'filters']);
+    Route::get('exchange-rate', [PropertyController::class, 'exchangeRate']);
 });

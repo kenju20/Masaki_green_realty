@@ -2,6 +2,12 @@
 
 return [
 
+    // Bank of Tanzania exchange rates page, read for the TZS/USD rate (B8, DEC-021, DEC-096)
+    'bot_rates' => [
+        'url' => env('BOT_RATES_URL', 'https://www.bot.go.tz/ExchangeRate/excRates'),
+        'timeout' => 20,
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

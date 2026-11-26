@@ -57,7 +57,7 @@ Nothing listed under "Undecided" or "Suggested, not approved" is in scope until 
 | Bank of Tanzania rate feed | Not yet verified that BoT offers a machine-readable feed | Check during build; fallback: read BoT's published rate, or admin enters the rate manually |
 | PHP extensions (unknown) | Laravel and PDF brochures need e.g. pdo_mysql, mbstring, openssl, fileinfo, gd | Check cPanel > Select PHP Version |
 | Disk space and file limits (Basic plan) | Videos are stored on the server (DEC-034) and may exceed limits | Compress images on upload, cap video size, watch disk usage |
-| Foreign currency regulations (legal) | GN 198 of 2025 requires prices in Tanzania to be quoted, advertised and paid in TZS unless exempt; the plan allows USD listing prices | Interim: keep the plan (DEC-075). Owner to get a Tanzanian lawyer's advice before Phase C (B8, F18, F19) and before launch |
+| Foreign currency regulations (legal) | GN 198 of 2025 requires prices in Tanzania to be quoted, advertised and paid in TZS unless exempt; the plan allows USD listing prices | Interim: keep the plan (DEC-075). Owner to get a Tanzanian lawyer's advice before Phase C (B8, F18, F19) and before launch Resolved 2026-11-26: the lawyer gave the go-ahead (DEC-095). |
 | No artisan from a terminal | Migrations, storage link and cache commands can't be typed in | Ship .sql files, uploads saved in public_html/uploads, admin "Clear cache" button; scheduled jobs run through cPanel cron (docs/DEPLOYMENT.md) |
 
 ## 4. Undecided (Alex to confirm)

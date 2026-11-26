@@ -94,6 +94,12 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Search lists Available and Reserved listings, as the current site does. Prices are returned exactly as entered; "Price on request" hides the amount. No conversion here (B8).
 - Code: `App\Support\PublicListings` (filters, sorting, similar), `App\Support\PropertyPresenter` (JSON shapes).
 
+## Exchange rate (B8, DEC-020, DEC-021, DEC-095, DEC-096)
+
+- `App\Support\ExchangeRates`: reads the USD average from the Bank of Tanzania Exchange Rates page (`BOT_RATES_URL`; no data feed exists), one row per trading date; refuses misreads (outside 1,000–10,000 TZS/USD, bad date) and keeps the last good rate. `php artisan rates:fetch` (daily via cron in B12).
+- Super admin page `/admin/exchange-rate`: rate in use, history, "Update now", manual entry. Newest date wins; same date: the latest entry.
+- API: every `price` has `approx` (other currency, TZS rounded to 1,000, USD to 1, with `rate`, `rate_date`, `source`) or null; `GET /api/exchange-rate`. The listing's own price and currency stay official.
+
 ## Public site (F15, DEC-047)
 
 The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `robots.txt`, `site.webmanifest`. These copies are git-ignored.

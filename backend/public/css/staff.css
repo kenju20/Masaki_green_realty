@@ -103,3 +103,6 @@ button.icon { background: #fff; border: 1px solid var(--line); border-radius: 6p
 .usage { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
 .usage div { background: var(--soft); border-radius: 8px; padding: 10px 12px; } .usage strong { display: block; font-size: 1.15rem; color: var(--navy); }
 .photo-card { min-width: 0; } .photo-text input { width: 100%; min-width: 0; }
+/* Exchange rate (B8) */
+.big-rate { font-size: 1.6rem; font-weight: 700; color: var(--navy); margin: 4px 0; }
+input.field { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }

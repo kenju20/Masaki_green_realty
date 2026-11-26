@@ -20,7 +20,8 @@
             @if ($area === 'admin')
                 <p><a href="{{ route('admin.listings.index') }}">Listings</a>
                 @can('manage-agents') · <a href="{{ route('admin.agents.applications') }}">Agent applications</a> · <a href="{{ route('admin.agents.index') }}">Agents</a>@endcan
-                @can('manage-content') · <a href="{{ route('admin.lists.index', 'categories') }}">Lists</a>@endcan</p>
+                @can('manage-content') · <a href="{{ route('admin.lists.index', 'categories') }}">Lists</a>@endcan
+                @can('manage-settings') · <a href="{{ route('admin.exchange-rate.index') }}">Exchange rate</a>@endcan</p>
             @else
                 <p><a href="{{ route('agent.listings.index') }}">My listings</a> · <a href="{{ route('agent.listings.create') }}">Add a listing</a></p>
             @endif

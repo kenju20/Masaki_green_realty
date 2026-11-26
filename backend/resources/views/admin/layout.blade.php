@@ -24,6 +24,9 @@
         @can('manage-content')
             <a href="{{ route('admin.lists.index', 'categories') }}" @class(['on' => request()->routeIs('admin.lists.*')])>Lists</a>
         @endcan
+        @can('manage-settings')
+            <a href="{{ route('admin.exchange-rate.index') }}" @class(['on' => request()->routeIs('admin.exchange-rate.*')])>Exchange rate</a>
+        @endcan
     </nav>
     <main class="page wide">
         @if (session('status'))<div class="alert alert-ok" role="status">{{ session('status') }}</div>@endif

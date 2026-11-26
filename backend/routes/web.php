@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AgentApplicationController;
 use App\Http\Controllers\Admin\AgentController;
+use App\Http\Controllers\Admin\ExchangeRateController;
 use App\Http\Controllers\Admin\ListingController as AdminListingController;
 use App\Http\Controllers\Admin\ListsController;
 use App\Http\Controllers\Agent\ListingController as AgentListingController;
@@ -76,6 +77,13 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         });
         Route::delete('{listing}', [AdminListingController::class, 'destroy'])->whereNumber('listing')
             ->middleware('can:delete-permanently')->name('destroy');
+    });
+
+    // Exchange rate (B8): Super admin only (site settings, DEC-028)
+    Route::prefix('exchange-rate')->name('admin.exchange-rate.')->middleware('can:manage-settings')->group(function () {
+        Route::get('/', [ExchangeRateController::class, 'index'])->name('index');
+        Route::post('fetch', [ExchangeRateController::class, 'fetch'])->middleware('throttle:10,1')->name('fetch');
+        Route::post('/', [ExchangeRateController::class, 'store'])->name('store');
     });
 
     Route::prefix('lists/{list}')->name('admin.lists.')->middleware('can:manage-content')
