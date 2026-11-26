@@ -894,3 +894,9 @@ a.cinfo:hover { border-color: var(--green); }
 .agent-card-contact { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .4rem; }
 .agent-card-contact a { display: inline-flex; gap: .4rem; align-items: center; color: var(--green-dk); font-weight: 600; font-size: .92rem; word-break: break-all; }
 .agent-card-note { font-size: .78rem; color: var(--muted); margin: .8rem 0 0; }
+
+/* Enquiry form sending (F23) */
+.form-error { background: #fdecea; color: #8a1f11; border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; margin: 0 0 .8rem; }
+.form-done .muted { color: var(--muted); font-size: .92rem; }
+.done-icon.warn { background: #fff4d6; color: #7a5300; }
+.form-failed .link-btn { display: block; margin: .9rem auto 0; }

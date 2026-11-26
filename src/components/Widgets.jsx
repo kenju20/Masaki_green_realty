@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { COMPANY, ENQUIRY_TYPES, waLink } from '../data/company'
+import { apiSend } from '../lib/api'
 import { approxPrice, bedsText, formatPrice, location, priceTag, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import Icon from './Icon'
@@ -56,11 +57,12 @@ export function PropertyCard({ p, layout = 'grid' }) {
   )
 }
 
-/* ---------------- Enquiry form (frontend demonstration) ---------------- */
+/* ---------------- Enquiry form (F23: sends to the backend, DEC-011, DEC-108) ---------------- */
 const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 const phoneOk = (v) => /^\+?[0-9\s()-]{9,}$/.test(v)
+const FIELDS = ['name', 'phone', 'email', 'type', 'message', 'consent']
 
-export function EnquiryForm({ property, defaultType, defaultMessage = '', compact = false, title = 'Send an enquiry' }) {
+export function EnquiryForm({ property, defaultType, defaultMessage = '', compact = false, title = 'Send an enquiry', source = 'contact_form' }) {
   const [f, setF] = useState({
     name: '', email: '', phone: '',
     type: defaultType || (property ? (property.tx === 'sale' ? 'Buying a property' : 'Renting a property') : 'General enquiry'),
@@ -68,7 +70,10 @@ export function EnquiryForm({ property, defaultType, defaultMessage = '', compac
     consent: false, website: '',
   })
   const [errors, setErrors] = useState({})
-  const [state, setState] = useState('idle') // idle | sending | done
+  const [state, setState] = useState('idle') // idle | sending | done | failed
+  const [problem, setProblem] = useState('') // why sending failed (failed state)
+  const [formError, setFormError] = useState('') // a backend message that isn't about one field
+  const formRef = useRef(null)
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
 
   function validate() {
@@ -81,40 +86,84 @@ export function EnquiryForm({ property, defaultType, defaultMessage = '', compac
     if (!f.consent) e.consent = 'Please confirm you agree to be contacted about your enquiry.'
     return e
   }
+  const focusFirstError = () => setTimeout(() => formRef.current?.querySelector('[aria-invalid="true"]')?.focus(), 0)
+
+  async function send() {
+    setState('sending')
+    setFormError('')
+    const body = {
+      name: f.name.trim(), email: f.email.trim() || null, phone: f.phone.trim() || null,
+      message: f.message.trim(), consent: f.consent, website: f.website,
+      ...(property ? { property: property.ref } : { type: f.type, source }),
+    }
+    try {
+      await apiSend('POST', '/enquiries', body)
+      setState('done')
+    } catch (e) {
+      if (e.status === 422 && e.errors) {
+        // the backend checks again; show its messages next to the right fields
+        const fe = {}
+        for (const k of FIELDS) if (e.errors[k]?.[0]) fe[k] = e.errors[k][0]
+        setErrors(fe)
+        const other = Object.keys(e.errors).find((k) => !FIELDS.includes(k))
+        setFormError(other ? e.errors[other][0] : '')
+        setState('idle')
+        focusFirstError()
+        return
+      }
+      setProblem(e.status === 429
+        ? 'You have sent several enquiries in the last few minutes. Please wait a little and try again.'
+        : 'Please check your internet connection and try again. Nothing you typed has been lost.')
+      setState('failed')
+    }
+  }
   function submit(ev) {
     ev.preventDefault()
-    if (f.website) return // honeypot: bots fill hidden fields
     const e = validate()
     setErrors(e)
     if (Object.keys(e).length) {
-      const first = ev.currentTarget.querySelector('[aria-invalid="true"]')
-      first?.focus()
+      focusFirstError()
       return
     }
-    setState('sending')
-    setTimeout(() => setState('done'), 900)
+    send()
   }
-  const waText = `Hello Masaki Green Realty,\n\nName: ${f.name}\nPhone: ${f.phone || '-'}\nEmail: ${f.email || '-'}\nEnquiry: ${f.type}${property ? `\nProperty: ${property.title} (${property.ref})` : ''}\n\n${f.message}`
+  const waText = `Hello Masaki Green Realty,\n\nName: ${f.name}\nPhone: ${f.phone || '-'}\nEmail: ${f.email || '-'}\nEnquiry: ${property ? `${property.title} (${property.ref})` : f.type}\n\n${f.message}`
 
   if (state === 'done') {
     return (
       <div className="form-card form-done" role="status">
         <div className="done-icon"><Icon name="check" size={28} /></div>
-        <h3>Your enquiry is ready</h3>
-        <p className="demo-note"><Icon name="info" size={16} /> <span><strong>One more step:</strong> online form delivery is not switched on yet, so this enquiry has <strong>not</strong> been sent. Tap “Send on WhatsApp” below to send it to our team with your details filled in.</span></p>
-        <p>Or call us on {COMPANY.phoneDisplay}.</p>
+        <h3>Thank you, your enquiry has been received</h3>
+        <p>Our team will contact you soon.{f.email.trim() && <> We've sent a confirmation to <strong>{f.email.trim()}</strong>.</>}</p>
+        <p className="muted">Need us sooner? Call {COMPANY.phoneDisplay} or chat with us on WhatsApp.</p>
         <div className="btn-row">
-          <a className="btn btn-green" href={waLink(waText)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> Send on WhatsApp</a>
-          <button className="btn btn-outline" onClick={() => setState('idle')}>Edit enquiry</button>
+          <a className="btn btn-outline" href={waLink(property ? `Hello Masaki Green Realty, I just sent an enquiry about ${property.title} (Ref ${property.ref}).` : 'Hello Masaki Green Realty, I just sent an enquiry on your website.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> WhatsApp us</a>
         </div>
+      </div>
+    )
+  }
+
+  if (state === 'failed') {
+    return (
+      <div className="form-card form-done form-failed" role="alert">
+        <div className="done-icon warn"><Icon name="info" size={28} /></div>
+        <h3>We couldn't send your enquiry</h3>
+        <p>{problem}</p>
+        <p className="muted">Or send it on WhatsApp instead: your details are filled in for you.</p>
+        <div className="btn-row">
+          <button className="btn btn-green" onClick={send}>Try again</button>
+          <a className="btn btn-outline" href={waLink(waText)} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> Send on WhatsApp instead</a>
+        </div>
+        <button className="link-btn" onClick={() => setState('idle')}>Edit enquiry</button>
       </div>
     )
   }
 
   const err = (k) => errors[k] && <span className="field-err" id={`${k}-err`}>{errors[k]}</span>
   return (
-    <form className={`form-card ${compact ? 'compact' : ''}`} onSubmit={submit} noValidate>
+    <form ref={formRef} className={`form-card ${compact ? 'compact' : ''}`} onSubmit={submit} noValidate>
       <h3>{title}</h3>
+      {formError && <p className="form-error" role="alert">{formError}</p>}
       {property && <p className="form-about">Enquiring about <strong>{property.title}</strong> · Ref {property.ref}</p>}
       <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label></div>
       <div className="field">
@@ -137,7 +186,8 @@ export function EnquiryForm({ property, defaultType, defaultMessage = '', compac
       {!property && (
         <div className="field">
           <label htmlFor="etype">What is this about?</label>
-          <select id="etype" value={f.type} onChange={set('type')}>{ENQUIRY_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
+          <select id="etype" value={f.type} onChange={set('type')} aria-invalid={!!errors.type}>{ENQUIRY_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
+          {err('type')}
         </div>
       )}
       <div className="field">
@@ -151,9 +201,9 @@ export function EnquiryForm({ property, defaultType, defaultMessage = '', compac
       </label>
       {err('consent')}
       <button className="btn btn-green btn-block" type="submit" disabled={state === 'sending'}>
-        {state === 'sending' ? <><span className="spinner" /> Preparing…</> : 'Send enquiry'}
+        {state === 'sending' ? <><span className="spinner" /> Sending…</> : 'Send enquiry'}
       </button>
-      <p className="form-fine">Your enquiry is sent through WhatsApp after you submit.</p>
+      <p className="form-fine">Prefer to chat? <a href={waLink(property ? `Hello Masaki Green Realty, I'm interested in ${property.title} (Ref ${property.ref}).` : 'Hello Masaki Green Realty,')} target="_blank" rel="noopener noreferrer">WhatsApp us</a> or call {COMPANY.phoneDisplay}.</p>
     </form>
   )
 }

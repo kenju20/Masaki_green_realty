@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done) |
-| Section | B9 Multilingual groundwork |
-| Status | in review (PR #36 on `section/d-b9-multilingual`) |
-| Next | F23 Enquiry and contact forms send to the backend, after B9 is approved and merged |
+| Section | F23 Enquiry forms send to the backend |
+| Status | in review (pull request on `section/d-f23-enquiry-forms`) |
+| Next | F24 Newsletter sign-up, after F23 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -49,11 +49,12 @@ Status values: planned · in progress · in review · done.
 | D | B10 Enquiries and leads | done (merged 2026-11-26) | section/d-b10-enquiries, PR #33 | DEC-104 |
 | D | B11 Emails | done (merged 2026-11-26) | section/d-b11-emails, PR #34 | DEC-105 |
 | D | B12 Scheduled jobs | done (merged 2026-11-26) | section/d-b12-scheduled-jobs, PR #35 | DEC-106 |
-| D | B9 Multilingual groundwork | in review | section/d-b9-multilingual, PR #36 | DEC-107 |
-| D–E | F23–F26, B13–B20 | planned | | See BUILD_PLAN.md |
+| D | B9 Multilingual groundwork | done (merged 2026-11-26) | section/d-b9-multilingual, PR #36 | DEC-107 |
+| D | F23 Enquiry forms send to the backend | in review | section/d-f23-enquiry-forms | DEC-108 |
+| D–E | F24–F26, B13–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B9. Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for F23. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
@@ -70,7 +71,7 @@ Status values: planned · in progress · in review · done.
 11. Hosting server country: if outside Tanzania, a PDPC permit may be needed for transfers abroad.
 12. Confirm the legal@ mailbox exists (DEC-077).
 14. ~~Super admin email / extra areas~~ Confirmed by merging B2 (DEC-082).
-13. Add an 8th enquiry choice "Help with this website or my account" routed to support@? (DEC-080 left it open; useful once client login exists, F20.)
+13. ~~support@ enquiry choice~~ Answered: added (DEC-108).
 15. ~~Rejected agent applications retention~~ Answered: 1 month (DEC-088).
 16. ~~Lawyer's conditions~~ Answered: always show both TZS and USD prices (DEC-097). Written advice still welcome for the file (T-003).
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

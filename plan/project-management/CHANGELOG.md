@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B9 multilingual groundwork — in review)
+## 2026-11-26 (F23 enquiry forms — in review)
+- B9 merged into main (PR #36).
+- Approved DEC-108 (support@ choice added; failure screen with Try again and WhatsApp).
+- Built F23 on branch `section/d-f23-enquiry-forms`: the enquiry form (property, contact and services pages) posts to `/api/enquiries` with the listing reference or the visitor's choice and the page it came from; backend messages shown next to fields; "Thank you" screen (mentions the confirmation email); "too many" and "couldn't send" screens with Try again and Send on WhatsApp instead (pre-filled); 8th choice for support@. WhatsApp click-to-chat unchanged. Fixes K-020, closes T-005.
+- Tests: lint 0 warnings; 215 Laravel tests passing; release build; browser check against the local site (each form → right mailbox, source and agent, emails in the log; listing withdrawn after loading; server unreachable then Try again; 6th enquiry in 10 minutes; phone view).
+- Docs: BUILD_PLAN, BRAND_AND_CONTACTS §5.1, PROGRESS (next: F24), MASTER_CHECKLIST, KNOWN_ISSUES (K-020), TASK_TRACKER (T-005).
+
+## 2026-11-26 (B9 multilingual groundwork — merged)
 - B12 merged into main (PR #35).
 - Approved DEC-107 (English keeps today's addresses; Google Translate built but off; React interface text later).
 - Built B9 on branch `section/d-b9-multilingual`: language list from `.env`; API `?lang=` with English fallback and `GET /api/languages`; Google Cloud Translation service (no package; key in a header, never in errors); machine translation of listing text after saving, hourly `translations:fill` for retries and new languages (also from the dashboard without cron); `/sw/...` page addresses when a language is switched on. Nothing visible changes while English only.
