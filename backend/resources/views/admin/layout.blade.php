@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title') | Admin | Masaki Green Realty</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="stylesheet" href="{{ asset('css/staff.css') }}">
+</head>
+<body>
+    {{-- Simple admin pages until the full dashboard (B15) --}}
+    <header class="topbar">
+        <strong>Masaki Green Realty · Admin</strong>
+        <form method="POST" action="{{ route('admin.logout') }}">@csrf<button type="submit">Sign out</button></form>
+    </header>
+    <nav class="subnav" aria-label="Admin">
+        <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>Dashboard</a>
+        @can('manage-agents')
+            <a href="{{ route('admin.agents.applications') }}" @class(['on' => request()->routeIs('admin.agents.application*', 'admin.agents.review')])>Agent applications</a>
+            <a href="{{ route('admin.agents.index') }}" @class(['on' => request()->routeIs('admin.agents.index', 'admin.agents.show')])>Agents</a>
+        @endcan
+    </nav>
+    <main class="page wide">
+        @if (session('status'))<div class="alert alert-ok" role="status">{{ session('status') }}</div>@endif
+        @if ($errors->any())
+            <div class="alert alert-err" role="alert">@foreach ($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
+        @endif
+        @yield('content')
+    </main>
+</body>
+</html>

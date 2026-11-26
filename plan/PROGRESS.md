@@ -7,10 +7,10 @@ Status values: planned · in progress · in review · done.
 ## Now
 | Item | Value |
 | --- | --- |
-| Phase | B — Backend foundation + indexable addresses (Phase A done) |
-| Section | F16 Pre-rendering |
-| Status | in review (PR #21 on `section/b-f16-prerendering`) |
-| Next | B4 Agents (Phase C), after F16 is approved and merged |
+| Phase | C — Listings, agents and clients (Phases A and B done) |
+| Section | B4 Agents |
+| Status | in review (pull request on `section/c-b4-agents`) |
+| Next | B5 Properties and approval, after B4 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -34,11 +34,12 @@ Status values: planned · in progress · in review · done.
 | B | B2 Database and SQL files | done (merged 2026-11-26) | section/b-b2-database, PR #18 | DEC-022, DEC-082. 32 tables; schema.sql + seed.sql tested on MariaDB 10.11 |
 | B | B3 Login, roles and permissions | done (merged 2026-11-26) | section/b-b3-auth-roles, PR #19 | DEC-083. /admin/login, /agent/login, client API, Sanctum |
 | B | F15 Real page addresses | done (merged 2026-11-26) | section/b-f15-real-addresses, PR #20 | DEC-047, DEC-084. Laravel serves React; canonical per page; old # links not redirected |
-| B | F16 Pre-rendering | in review | section/b-f16-prerendering, PR #21 | DEC-027, DEC-085. 29 finished pages; no new packages |
-| C–E | F17–F25, B4–B20 | planned | | See BUILD_PLAN.md |
+| B | F16 Pre-rendering | done (merged 2026-11-26) | section/b-f16-prerendering, PR #21 | DEC-027, DEC-085. 29 finished pages; no new packages |
+| C | B4 Agents | in review | section/c-b4-agents | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
+| C–E | F17–F25, B5–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for F16.
+- None for B4.
 - **Legal (DEC-075):** Tanzania's foreign currency regulations (GN 198 of 2025) require prices in TZS; the plan allows USD. Owner to get a lawyer's advice. Blocks final wording in F9 and backend B8, F18, F19.
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
@@ -56,4 +57,5 @@ Status values: planned · in progress · in review · done.
 12. Confirm the legal@ mailbox exists (DEC-077).
 14. ~~Super admin email / extra areas~~ Confirmed by merging B2 (DEC-082).
 13. Add an 8th enquiry choice "Help with this website or my account" routed to support@? (DEC-080 left it open; useful once client login exists, F20.)
+15. How long should rejected agent applications (and their photos) be kept before deletion? (K-010; goes into the Privacy Policy.)
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

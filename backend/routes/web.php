@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\AgentApplicationController;
+use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Auth\StaffAuthController;
 use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +26,23 @@ foreach (['admin' => 'role:super_admin,admin', 'agent' => 'role:agent'] as $area
         });
     });
 }
+
+// Agents (B4): applications review and agent management, Super admins and Admins
+Route::prefix('admin/agents')->name('admin.agents.')
+    ->middleware(['auth', 'role:super_admin,admin', 'can:manage-agents'])->group(function () {
+        Route::get('applications', [AgentApplicationController::class, 'index'])->name('applications');
+        Route::get('applications/{application}', [AgentApplicationController::class, 'show'])->whereNumber('application')->name('application');
+        Route::post('applications/{application}/review', [AgentApplicationController::class, 'review'])->whereNumber('application')->name('review');
+        Route::post('applications/{application}/request-info', [AgentApplicationController::class, 'requestInfo'])->whereNumber('application')->name('request-info');
+        Route::post('applications/{application}/reject', [AgentApplicationController::class, 'reject'])->whereNumber('application')->name('reject');
+        Route::post('applications/{application}/approve', [AgentApplicationController::class, 'approve'])->whereNumber('application')->name('approve');
+
+        Route::get('/', [AgentController::class, 'index'])->name('index');
+        Route::get('{agent}', [AgentController::class, 'show'])->whereNumber('agent')->name('show');
+        Route::post('{agent}/display', [AgentController::class, 'updateDisplay'])->whereNumber('agent')->name('display');
+        Route::post('{agent}/suspend', [AgentController::class, 'suspend'])->whereNumber('agent')->name('suspend');
+        Route::post('{agent}/reactivate', [AgentController::class, 'reactivate'])->whereNumber('agent')->name('reactivate');
+    });
 
 // Staff password reset page (the link in the reset email). Clients reset on the React site (F20).
 Route::middleware('guest')->group(function () {

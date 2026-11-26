@@ -17,6 +17,11 @@
             <h1>Welcome, {{ auth()->user()->name }}</h1>
             <p>You are signed in as <strong>{{ str_replace('_', ' ', auth()->user()->role) }}</strong>.</p>
             <p>The {{ $area === 'agent' ? 'agent' : 'admin' }} dashboard is built in a later section (B15).</p>
+            @if ($area === 'admin')
+                @can('manage-agents')
+                    <p><a href="{{ route('admin.agents.applications') }}">Agent applications</a> · <a href="{{ route('admin.agents.index') }}">Agents</a></p>
+                @endcan
+            @endif
         </div>
     </main>
 </body>

@@ -2,8 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-085). Live build status: plan/PROGRESS.md.
-Updated 2026-11-26: Phase A (F1–F14) merged. Phase B: B1–B3 and F15 merged; F16 in review.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-087). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: Phase A (F1–F14) merged. Phase B (B1–B3, F15, F16) merged. Phase C: B4 in review.
 
 ---
 
@@ -17,7 +17,7 @@ Updated 2026-11-26: Phase A (F1–F14) merged. Phase B: B1–B3 and F15 merged; 
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). Phase A, B1–B3 and F15 merged; F16 in review.
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). Phases A and B merged; B4 in review.
 10. **Lawyer's advice on currency** (DEC-075): may listings show USD prices under GN 198 of 2025? Also a lawyer check of the FAQ legal answers (F7) and legal pages (F8).
 11. **Data protection (F8):** PDPC registration number; hosting server country; create the legal@ mailbox.
 
@@ -103,14 +103,14 @@ Updated 2026-11-26: Phase A (F1–F14) merged. Phase B: B1–B3 and F15 merged; 
 - ✅ F13 Newsletter on home page: merged 2026-11-26 (PR #15, DEC-052)
 - ✅ F14 Contact details and enquiry type: merged 2026-11-26 (PR #16, DEC-049, DEC-080). Phase A complete
 - ✅ F15 Real page addresses: merged 2026-11-26 (PR #20, DEC-047, DEC-084)
-- 🔍 F16 Pre-rendering: pull request open (DEC-027, DEC-085)
+- ✅ F16 Pre-rendering: merged 2026-11-26 (PR #21, DEC-027, DEC-085). Phase B complete
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)
 
 ## 6. Backend (Laravel): see docs/BACKEND_CHECKLIST.md
 
-✅ B1 Project setup: merged (PR #17, DEC-081). ✅ B2 Database and SQL files: merged (PR #18, DEC-082). ✅ B3 Login, roles and permissions: merged (PR #19, DEC-083). Other 17 sections ⬜ Not started. Build one section at a time, reporting to the owner after each.
+✅ B1 Project setup: merged (PR #17, DEC-081). ✅ B2 Database and SQL files: merged (PR #18, DEC-082). ✅ B3 Login, roles and permissions: merged (PR #19, DEC-083). 🔍 B4 Agents: pull request open (DEC-086, DEC-087). Other 16 sections ⬜ Not started. Build one section at a time, reporting to the owner after each.
 1 Setup · 2 Database and SQL files · 3 Login and roles · 4 Agents · 5 Properties and approval · 6 Photos and videos · 7 Search API · 8 Currency · 9 Multilingual (Google Translate) · 10 Enquiries · 11 Emails · 12 Scheduled jobs · 13 Content · 14 SEO · 15 Dashboards (Laravel pages, DEC-065) · 16 PDF brochures · 17 API for React · 18 Security and privacy · 19 Testing · 20 Release
 
 ## 7. Project documents

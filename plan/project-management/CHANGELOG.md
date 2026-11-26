@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F16 pre-rendering — in review)
+## 2026-11-26 (B4 agents — in review)
+- F16 merged into main (PR #21). Phase B complete.
+- Approved DEC-086 (agent website details set per agent; name, photo, bio shown by default) and DEC-087 (private update link for "More info needed"). DEC-019 note updated.
+- Built B4 on branch `section/c-b4-agents`: models AgentApplication, AgentProfile, AgentDisplaySetting; API to apply (validation, photo rules, duplicate check, 5 per hour), private update link (signed, one use, 14 days) and public profile (allowed details only, active agents only); admin pages for the application queue (status tabs), application review (under review, approve, reject with reason, ask for more info) and agents (website details, suspend, reactivate); applicant email at each change; activity log for every action. Approval creates the agent account, profile and display settings and emails a set-password link. No database changes.
+- Tests: 102 passing (adds 8 applicant and 15 admin/profile tests, including set-password → agent sign-in and suspension). Browser check of the admin flow on a local MariaDB.
+- Docs: backend README (agents), DATABASE_SCHEMA (DEC-086), BACKEND_CHECKLIST §4, BUILD_PLAN (F21, F22 notes), PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-008 to K-010).
+
+## 2026-11-26 (F16 pre-rendering — merged)
 - F15 merged into main (PR #20).
 - Approved DEC-085 (pre-rendering with React's own server rendering; no new packages).
 - Built F16 on branch `section/b-f16-prerendering`: `src/entry-server.jsx` lists and renders every public page (10 pages, 14 properties, 5 articles = 29) with its title, description and canonical; `npm run build:release` now also builds it (`vite build --ssr`) and writes finished pages to `backend/resources/spa/pages/`, checking each has a heading and title. `SpaController` sends the finished page (shell when the address has a query or no finished page exists). `src/main.jsx` takes over finished pages (`hydrateRoot`). Saved/compare/recent lists and the closed preview bar are read from the device right after load (`useHydrated`), so the first draw matches; share links use the page's real address.
