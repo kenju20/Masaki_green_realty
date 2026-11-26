@@ -9,14 +9,14 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | A — Frontend design and content |
 | Section | F1 Logo set |
-| Status | in review (pull request open on `section/a-f1-logo-set`) |
+| Status | in review (PR #2 on `section/a-f1-logo-set`) |
 | Next | F2 Footer, after F1 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
 | Phase | Section | Status | Branch / PR | Notes |
 | --- | --- | --- | --- | --- |
-| A | F1 Logo set | in review | section/a-f1-logo-set | DEC-060, DEC-067 |
+| A | F1 Logo set | in review | section/a-f1-logo-set, PR #2 | DEC-060, DEC-067 |
 | A | F2 Footer | planned | | Needs the full service list first (see question 1) |
 | A | F3 Remove Google Maps links | planned | | |
 | A | F4 Modern hero | planned | | Needs a hero image (question 2) |
