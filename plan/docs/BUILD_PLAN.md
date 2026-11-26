@@ -19,8 +19,8 @@ IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (det
 Safe to do first; the site stays a static build until Phase B.
 
 - [x] F1 **Logo set** (DEC-060, DEC-067): header logo (transparent/SVG), white footer logo, favicons and app icons, web manifest, social share image. Source: plan/assets/brand/logo/.
-- [r] F2 **Footer** (DEC-057): remove the Properties column; one Company column with About, all services (incl. Property Consultation, Joint Ventures), Insights, FAQ, Contact. Social media icons shown with **no links** for now.
-- [ ] F3 **Remove Google Maps links** on property and contact pages (DEC-053). Address stays as text.
+- [x] F2 **Footer** (DEC-057): remove the Properties column; one Company column with About, all services (incl. Property Consultation, Joint Ventures), Insights, FAQ, Contact. Social media icons shown with **no links** for now.
+- [r] F3 **Remove Google Maps links** on property and contact pages (DEC-053). Address stays as text. The map-like pictures are replaced by plain address cards (DEC-069).
 - [ ] F4 **Modern hero** on the home page (DEC-058): new image and layout, brand colours, fast on mobile.
 - [ ] F5 **Services page** modernised (DEC-056, DEC-058). Services: Property Sales, Rentals, Management, Investment & Advisory, plus from the final profile: Property Consultation, Legal Inputs, Joint Ventures, Mortgage & Financing, Sales & Marketing opportunities. Text drafted from the profile only; Alex reviews.
 - [ ] F6 **Team section** on About (DEC-043 to 046): Mr. Shabani Mseba Hassani and Ms. Joy Samuel Massawe, original bios from plan/docs/TEAM.md, photos from plan/assets/team/web/.

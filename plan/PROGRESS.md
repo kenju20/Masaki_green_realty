@@ -8,17 +8,17 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F2 Footer |
-| Status | in review (PR #3 on `section/a-f2-footer`) |
-| Next | F3 Remove Google Maps links, after F2 is approved and merged |
+| Section | F3 Remove Google Maps links |
+| Status | in review (PR #4 on `section/a-f3-remove-map-links`) |
+| Next | F4 Modern hero, after F3 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
 | Phase | Section | Status | Branch / PR | Notes |
 | --- | --- | --- | --- | --- |
 | A | F1 Logo set | done (merged 2026-11-26) | section/a-f1-logo-set, PR #2 | DEC-060, DEC-067 |
-| A | F2 Footer | in review | section/a-f2-footer, PR #3 | DEC-057. 5 new service links open the Services page top until F5 adds their sections |
-| A | F3 Remove Google Maps links | planned | | |
+| A | F2 Footer | done (merged 2026-11-26) | section/a-f2-footer, PR #3 | DEC-057. 5 new service links open the Services page top until F5 adds their sections |
+| A | F3 Remove Google Maps links | in review | section/a-f3-remove-map-links, PR #4 | DEC-053, DEC-032, DEC-069 (map-like pictures replaced by address cards) |
 | A | F4 Modern hero | planned | | Needs a hero image (question 2) |
 | A | F5 Services page | planned | | |
 | A | F6 Team section | planned | | Question 5 |
