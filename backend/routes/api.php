@@ -1,0 +1,25 @@
+<?php
+
+use App\Http\Controllers\Api\ClientAuthController;
+use Illuminate\Support\Facades\Route;
+
+// Client accounts for the React site (DEC-033). Cookie sessions via Sanctum (same domain).
+// Listing, search and enquiry endpoints come in B7, B10 and B17.
+Route::prefix('auth')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::post('register', [ClientAuthController::class, 'register'])->middleware('throttle:6,1');
+        Route::post('login', [ClientAuthController::class, 'login']);
+        Route::post('forgot-password', [ClientAuthController::class, 'forgotPassword'])->middleware('throttle:6,1');
+        Route::post('reset-password', [ClientAuthController::class, 'resetPassword'])->middleware('throttle:6,1');
+    });
+    Route::post('email/resend', [ClientAuthController::class, 'resendVerification'])->middleware('throttle:6,1');
+    Route::get('email/verify/{id}/{hash}', [ClientAuthController::class, 'verifyEmail'])
+        ->middleware(['signed', 'throttle:6,1'])->whereNumber('id')->name('verification.verify');
+
+    Route::middleware(['auth:sanctum', 'role:client'])->group(function () {
+        Route::get('me', [ClientAuthController::class, 'me']);
+        Route::put('profile', [ClientAuthController::class, 'updateProfile']);
+        Route::put('password', [ClientAuthController::class, 'updatePassword']);
+        Route::post('logout', [ClientAuthController::class, 'logout']);
+    });
+});

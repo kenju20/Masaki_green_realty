@@ -29,19 +29,21 @@ Status: done, merged 2026-11-26 (PR #17, DEC-081).
 - [x] Docs created: backend/README.md, DATABASE_SCHEMA.md (placeholder until B2), TASK_TRACKER.md, KNOWN_ISSUES.md
 
 ## 2. Database and SQL files
-Status: built, in review (branch `section/b-b2-database`, DEC-082).
-- [r] Migrations for every table: 32 tables (docs/DATABASE_SCHEMA.md). Uses Laravel's `password_reset_tokens`; adds `property_amenity`, `post_tag`, `job_batches`, `failed_jobs`, `newsletter_subscribers`. No `sessions`/`cache` tables (files, DEC-081)
-- [r] Seed data: 9 categories, 16 amenities, 11 locations, 5 price display options, 11 site settings, first Super admin (no password). Availability, publication, application and enquiry statuses are fixed lists (enums) in the tables
-- [r] `schema.sql` + `seed.sql` for MariaDB 10.11 in `backend/database/sql/`, built by `build-sql.sh`; tested by importing into a fresh MariaDB 10.11 database
-- [r] Process for `upgrade-<version>.sql`: `backend/database/sql/README.md`
-- [r] DATABASE_SCHEMA.md written
+Status: done, merged 2026-11-26 (PR #18, DEC-082).
+- [x] Migrations for every table: 32 tables (docs/DATABASE_SCHEMA.md). Uses Laravel's `password_reset_tokens`; adds `property_amenity`, `post_tag`, `job_batches`, `failed_jobs`, `newsletter_subscribers`. No `sessions`/`cache` tables (files, DEC-081)
+- [x] Seed data: 9 categories, 16 amenities, 11 locations, 5 price display options, 11 site settings, first Super admin (no password). Availability, publication, application and enquiry statuses are fixed lists (enums) in the tables
+- [x] `schema.sql` + `seed.sql` for MariaDB 10.11 in `backend/database/sql/`, built by `build-sql.sh`; tested by importing into a fresh MariaDB 10.11 database
+- [x] Process for `upgrade-<version>.sql`: `backend/database/sql/README.md`
+- [x] DATABASE_SCHEMA.md written
 
 ## 3. Login, roles and permissions
-- [ ] Roles: Super admin, Admin, Agent, Client (DEC-015, DEC-016)
-- [ ] Super admin only: admin users, site settings, permanent deletions (DEC-028)
-- [ ] Register / log in / log out / reset password / edit profile for clients (DEC-033)
-- [ ] Email verification; login attempt limits; secure sessions
-- [ ] Permission checks on every protected action (policies), tested per role
+Status: built, in review (branch `section/b-b3-auth-roles`, DEC-083).
+- [r] Roles: Super admin, Admin, Agent, Client (DEC-015, DEC-016); role and status never mass-assigned
+- [r] Super admin only: admin users, site settings, permanent deletions (DEC-028) — abilities `manage-admin-users`, `manage-settings`, `delete-permanently`
+- [r] Staff sign-in pages: /admin/login (Super admin, Admin) and /agent/login (agents), logout, forgot/reset password; placeholder dashboards until B15
+- [r] Client register / log in / log out / reset password / edit profile as JSON for React (DEC-033), cookie sessions via Laravel Sanctum
+- [r] Email verification for clients; 5 attempts per minute then lockout; session renewed at sign-in; secure HttpOnly cookies
+- [r] Permission checks through abilities and the `role:` middleware, tested per role (record-level policies for listings and leads arrive with their models in B5, B10)
 
 ## 4. Agents
 - [ ] Application form, basic details only (DEC-041): name, email, phone, photo, short bio, areas, specialty, agree to terms
@@ -129,7 +131,7 @@ Status: built, in review (branch `section/b-b2-database`, DEC-082).
 ## 17. API for the React frontend
 - [ ] Endpoint list matched to the existing frontend (after repo access)
 - [ ] Consistent JSON errors and validation messages (both languages)
-- [ ] Login sessions for the frontend (Laravel Sanctum, same domain)
+- [x] Login sessions for the frontend (Laravel Sanctum, same domain) — installed and approved in B3 (DEC-083)
 - [ ] API notes in docs for the frontend
 
 ## 18. Security and privacy

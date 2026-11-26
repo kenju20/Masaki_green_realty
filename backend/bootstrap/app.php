@@ -8,11 +8,30 @@ use Illuminate\Http\Request;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // React (same domain) uses cookie sessions for the API through Sanctum
+        $middleware->statefulApi();
+        $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
+
+        // Not signed in: agents go to /agent/login, everyone else to /admin/login
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('agent', 'agent/*')
+            ? route('agent.login')
+            : route('admin.login'));
+
+        // Already signed in and opening a sign-in page: go to your own dashboard
+        $middleware->redirectUsersTo(function (Request $request) {
+            $user = $request->user();
+
+            return match (true) {
+                $user?->isAdmin() => route('admin.dashboard'),
+                $user?->isAgent() => route('agent.dashboard'),
+                default => rtrim(config('app.url'), '/').'/account',
+            };
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

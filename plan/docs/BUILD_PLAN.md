@@ -36,8 +36,8 @@ Safe to do first; the site stays a static build until Phase B.
 
 ## Phase B — Backend foundation + indexable addresses
 - [x] B1 Project setup (Laravel 13 in `backend/`, `.env.example`, public_html layout, logging, README; DEC-081).
-- [r] B2 Database and SQL files (32 tables incl. `newsletter_subscribers`; `price_display_options` incl. From and Price on request; schema.sql + seed.sql; DEC-082).
-- [ ] B3 Login, roles and permissions (Super admin, Admin, Agent, Client).
+- [x] B2 Database and SQL files (32 tables incl. `newsletter_subscribers`; `price_display_options` incl. From and Price on request; schema.sql + seed.sql; DEC-082).
+- [r] B3 Login, roles and permissions (Super admin, Admin, Agent, Client; /admin/login and /agent/login; client API; DEC-083).
 - [ ] F15 **Real page addresses** (DEC-047): replace `#` routes with normal URLs; Apache rewrite to the app; Laravel serves the React app.
 - [ ] F16 **Pre-rendering** of public React pages (DEC-027) in the release build.
 
@@ -50,7 +50,7 @@ Safe to do first; the site stays a static build until Phase B.
 - [ ] F17 Frontend reads listings, articles, FAQ and pages from the API (DEC-025). Sample listings and the preview banner hidden.
 - [ ] F18 **Price display per listing** (DEC-051): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin.
 - [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061).
-- [ ] F20 **Client register and login** pages (DEC-033).
+- [ ] F20 **Client register and login** pages (DEC-033). Backend endpoints ready since B3 (`/api/auth/*`).
 - [ ] F21 **Become an agent** application page (DEC-014, DEC-041).
 - [ ] F22 Agent details on the property page, as admin allows (DEC-019).
 
