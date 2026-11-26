@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F20 client accounts — in review)
+## 2026-11-26 (F21 become an agent — in review)
+- F20 merged into main (PR #30).
+- Approved DEC-102 (footer link; agree to the site's Terms and Privacy Policy).
+- Built F21 on branch `section/c-f21-become-agent`: `src/pages/BecomeAgent.jsx` — "how it works", application form (basic details, photo preview with type/size checks, terms agreement), thank-you; private update page from the "more info" email (admin note, filled-in form, used/expired link message, noindex); `apiSendForm` for forms with files; footer link; Privacy Policy line on deleting unsuccessful applications after one month; page pre-rendered (17 pages). Backend: the two addresses served (K-008 fixed).
+- Tests: 165 passing (2 new addresses). Browser run: empty-form messages, apply with photo, duplicate refused, admin sees the photo and asks for more information, the emailed link opens the update page, update sent, back to Submitted, used link refused, Privacy line, phone.
+- Docs: BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-008 fixed, K-018), TASK_TRACKER (T-009).
+
+## 2026-11-26 (F20 client accounts — merged)
 - F19 merged into main (PR #29); DEC-100 and the wording confirmed.
 - Approved DEC-101 (account pages, header sign-in icon).
 - Built F20 on branch `section/c-f20-client-accounts`: `src/pages/Account.jsx` (register with privacy consent and "check your email" + resend, sign in with unconfirmed/lockout messages, forgot and reset password, account page with details, email change, password change, sign out, "email confirmed"); `AuthProvider` / `useAuth`; `apiSend` with the Sanctum security cookie (retry on expiry); header person icon and phone-menu link; noindex on account pages. Backend: `GET /api/auth/session`; account addresses in `SpaController::PAGES` (K-006 fixed); **rate limits now each have their own counter** (they shared one per visitor; K-019).

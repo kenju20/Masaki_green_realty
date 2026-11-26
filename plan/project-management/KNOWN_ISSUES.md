@@ -11,7 +11,7 @@ Started 2026-11-26 (B1). Problems that are known and accepted for now, with the 
 | K-005 | Password-reset and verification emails are sent while the visitor waits; if the mail server is unreachable the request fails with an error page | Low before launch | B11 (SMTP) and B12 (queue with immediate-send fallback) handle sending and failures | B3 |
 | K-006 | ~~Client reset link and /account showed "Page not found"~~ Fixed in F20: the account pages exist | — | Done | F15 |
 | K-007 | Old preview links with `#/…` open the home page, not the page they pointed to | Low: only preview links shared before launch | Owner chose not to redirect them (DEC-084) | F15 |
-| K-008 | The "update my application" link (`/become-an-agent/update/…`) opens "Page not found" until the React page exists | None yet: emails are not sent until B11 | F21 builds the page and adds the address to `SpaController::PAGES` | B4 |
+| K-008 | ~~The "update my application" link opened "Page not found"~~ Fixed in F21: the update page exists | — | Done | B4 |
 | K-009 | ~~Agent photos are stored as uploaded~~ Fixed in B6: resized to WebP 400 + 800 px at upload | — | Done | B4 |
 | K-010 | Rejected agent applications must be deleted after 1 month (DEC-088), but the automatic clean-up doesn't exist yet | Privacy: data kept longer than decided until then (no live site yet) | Clean-up job in B12; Privacy Policy wording in F21 (T-009) | B4 |
 | K-011 | Agents and admins aren't emailed when a listing is submitted, approved or sent back; they see it on their listing pages | Slower reactions to reviews | Email notifications with B11 (SMTP) | B5 |
@@ -21,5 +21,5 @@ Started 2026-11-26 (B1). Problems that are known and accepted for now, with the 
 | K-015 | The Bank of Tanzania has no data feed, so the rate is read from its web page; a page redesign would stop the automatic update | The last good rate stays in use (shown with its date); Super admin sees the error | Manual entry and "Update now"; parser updated if the page changes. The admin page flags a rate older than 7 days | B8 |
 | K-016 | The first real fetch from the Bank of Tanzania hasn't run yet (the development workspace can't reach bot.go.tz) | Unknown until tried from the server | "Update now" on the test subdomain in B20 (DEPLOYMENT.md checklist); manual entry meanwhile | B8 |
 | K-017 | Removing a property from Compare or Saved reloads the list (brief loading cards) | Cosmetic | Polish later if wanted | F17 |
-| K-018 | The new payment-currency FAQ answer and the updated Terms "Prices" clause are drafts | Legal wording | Include them in the lawyer's check of the FAQ and legal pages before launch | F19 |
+| K-018 | The payment-currency FAQ answer, the updated Terms "Prices" clause and the Privacy Policy line on agent applications (F21) are drafts | Legal wording | Include them in the lawyer's check of the FAQ and legal pages before launch | F19, F21 |
 | K-019 | ~~All rate limits written as "throttle:N,M" shared one counter per visitor~~ Fixed in F20 (found in the browser test: register + resend + confirm could hit "Too many attempts"); each limit now has its own counter, with a test | — | Done | B3 |
