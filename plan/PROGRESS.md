@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F8 Privacy, Terms and Cookies |
-| Status | in review (PR #10 on `section/a-f8-legal-pages`) |
-| Next | F9 Price wording, after F8 is approved and merged |
+| Section | F9 Price wording |
+| Status | in review (PR #11 on `section/a-f9-price-wording`) |
+| Next | F10 Photos (WebP), after F9 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -23,10 +23,10 @@ Status values: planned · in progress · in review · done.
 | A | F5 Services page | done (merged 2026-11-26) | section/a-f5-services, PR #7 | DEC-056, DEC-058, DEC-072 (no Mortgage & Financing). Source: plan/source/ profile (DEC-071) |
 | A | F6 Team section | done (merged 2026-11-26) | section/a-f6-team, PR #8 | DEC-043 to DEC-046, DEC-073, DEC-074 |
 | A | F7 FAQ rewrite | done (merged 2026-11-26) | section/a-f7-faq, PR #9 | DEC-048, DEC-061. Legal answers are drafts for a lawyer; payment currency left out (DEC-075) |
-| A | F8 Privacy, Terms, Cookies | in review | section/a-f8-legal-pages, PR #10 | DEC-055, DEC-076, DEC-077. Drafts; lawyer check required; 2 PENDING CONFIRMATION items |
-| A | F9 Price wording | planned | | Depends on the lawyer's answer on currency (DEC-075) |
+| A | F8 Privacy, Terms, Cookies | done (merged 2026-11-26) | section/a-f8-legal-pages, PR #10 | DEC-055, DEC-076, DEC-077. Drafts; lawyer check required; 2 PENDING CONFIRMATION items |
+| A | F9 Price wording | in review | section/a-f9-price-wording, PR #11 | DEC-050; neutral "shown as listed" wording while DEC-075 is open. The converted price itself is F19 |
 | A | F10 Photos (WebP) | planned | | Question 3 |
-| A | F11 Insights / blog | planned | | Question 6 |
+| A | F11 Insights / blog | planned | | Question 6. Sample article "TZS or USD?" explains USD pricing, the topic of DEC-075; sample, removed in F25 |
 | A | F12 Code warnings | planned | | Lint now shows 5 warnings, not 3 (newer oxlint) |
 | A | F13 Newsletter placement | planned | | |
 | A | F14 Contact details + enquiry type | planned | | Question 4 |

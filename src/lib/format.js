@@ -1,4 +1,5 @@
-// Formatting helpers. Prices are always shown in their ORIGINAL currency — never converted.
+// Formatting helpers. Prices are shown as listed (DEC-050). An approx. converted price
+// is planned in F19, pending the lawyer's advice on currency (DEC-075).
 
 export function formatPrice(p, { short = false } = {}) {
   if (p.priceDisplay === 'request' || p.price == null) return 'Price on request'
