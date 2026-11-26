@@ -17,8 +17,9 @@ The backend for masakigreenrealty.co.tz. **Read the repo-root [AGENTS.md](../AGE
 cd backend
 composer install                  # needs PHP 8.3+ and Composer on your computer
 cp .env.example .env              # then edit for local use:
-#   APP_ENV=local, APP_DEBUG=true (local only), DB_CONNECTION=sqlite,
-#   UPLOADS_PATH= and UPLOADS_URL= left empty (uploads go to public/uploads)
+#   APP_ENV=local, APP_DEBUG=true (local only), DB_CONNECTION=sqlite (or a local MariaDB),
+#   APP_URL=http://127.0.0.1:8000, SESSION_SECURE_COOKIE=false (no HTTPS locally),
+#   MAIL_MAILER=log, UPLOADS_PATH= and UPLOADS_URL= left empty (uploads go to public/uploads)
 php artisan key:generate
 php artisan serve                 # http://127.0.0.1:8000/up should say OK
 php artisan test                  # run the tests
@@ -30,6 +31,18 @@ php artisan test                  # run the tests
 - **Uploads without `storage:link`.** Photos, videos and brochures use the `uploads` disk (`config/filesystems.php`), which writes to `UPLOADS_PATH` (`public_html/uploads` on the server) or `public/uploads` locally.
 - **No `artisan` on the server.** Database changes ship as `.sql` files (B2); scheduled jobs run from one cPanel cron line (B12); caches are cleared with an admin button (B15).
 - **Errors** are written to `storage/logs/laravel-YYYY-MM-DD.log` (14 days) and never shown to visitors (`APP_DEBUG=false`).
+
+## Sign-in and permissions (B3, DEC-083)
+
+| Who | Where | How |
+| --- | --- | --- |
+| Super admin, Admin | `/admin/login` → `/admin` | Laravel pages (DEC-065) |
+| Agent | `/agent/login` → `/agent` | Laravel pages; agents can't use the admin page and vice versa |
+| Client | `/api/auth/*` (register, login, logout, me, profile, password, forgot/reset, verify email) | JSON for the React account pages (F20); cookie sessions through Laravel Sanctum |
+
+- Abilities are defined once in `app/Providers/AppServiceProvider.php` (`manage-admin-users`, `manage-settings`, `delete-permanently` for Super admin; `manage-agents`, `approve-listings`, `view-all-leads`, `manage-content` for Admin too; `manage-own-listings` for agents too; `edit-own-profile` for everyone). Suspended accounts have none. Areas are closed with the `role:` middleware.
+- Sign-in locks for a minute after 5 failed attempts (per email and IP). Passwords need at least 10 characters. Clients must verify their email before signing in.
+- Staff sign-ins and password resets are written to `activity_log`.
 
 ## Releases
 

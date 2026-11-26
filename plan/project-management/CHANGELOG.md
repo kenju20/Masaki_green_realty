@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B2 database — in review)
+## 2026-11-26 (B3 sign-in and permissions — in review)
+- B2 merged into main (PR #18); DEC-082 confirmed.
+- Approved DEC-083 (admins at /admin/login, agents at /agent/login; Laravel Sanctum approved; client API).
+- Built B3 on branch `section/b-b3-auth-roles`: Laravel Sanctum 4.5 (no new tables: cookie sessions, not tokens). Role helpers on User; abilities defined once (Super admin only; Admin; own listings; own profile), suspended accounts have none; `role:` middleware. Staff sign-in pages (branded, noindex) with logout, forgot/reset password, 5-attempt lockout, session renewal, last sign-in time and activity log; placeholder dashboards. Client JSON API under /api/auth (register with privacy consent, verify email, sign in/out, me, profile, password, forgot/reset) with reset links pointing to the React page. Password minimum 10 characters.
+- Tests: 57 passing (adds staff sign-in, client API and the full role × ability table). Browser check of the sign-in pages on a local MariaDB.
+- Docs: backend README (sign-in and permissions, local settings), `.env.example` (SANCTUM_STATEFUL_DOMAINS), DEPLOYMENT.md §2.6 and §2.9, BACKEND_CHECKLIST §2 done / §3 in review / §17 Sanctum, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, TASK_TRACKER, KNOWN_ISSUES (K-005).
+
+## 2026-11-26 (B2 database — merged)
 - B1 merged into main (PR #17).
 - DEC-082 recorded as a default to confirm at merge (Super admin seeded with no password as admin@; 11 search areas).
 - Built B2 on branch `section/b-b2-database` (DEC-022): 6 new migrations plus the adjusted users migration (role, status, phone, last login, nullable password; sessions and cache tables removed per DEC-081) — 32 tables, 283 columns, foreign keys and indexes. Seeders for categories (9), amenities (16), locations (11), price display options (5), settings (11), first Super admin; safe to run twice. User model: role never mass-assigned.

@@ -72,7 +72,7 @@ There is no SSH, so `php artisan storage:link` can't be run. Instead, the app sa
    - Mail: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.masakigreenrealty.co.tz`, `MAIL_PORT=465`, `MAIL_ENCRYPTION=ssl`, `MAIL_USERNAME=info@masakigreenrealty.co.tz`, `MAIL_PASSWORD=` (type the mailbox password here on the server only), `MAIL_FROM_ADDRESS=info@masakigreenrealty.co.tz`, `MAIL_FROM_NAME="Masaki Green Realty"`. Check host and port in cPanel > Email Accounts > Connect Devices. Routing addresses are in docs/BRAND_AND_CONTACTS.md §5
    - `QUEUE_CONNECTION=database`
    - `UPLOADS_PATH=/home/CPUSER/public_html/uploads` and `UPLOADS_URL=https://masakigreenrealty.co.tz/uploads` (§2.4)
-   - Keep `APP_TIMEZONE=Africa/Dar_es_Salaam`, `LOG_CHANNEL=daily`, `LOG_LEVEL=warning`, `SESSION_SECURE_COOKIE=true` from the template
+   - Keep `APP_TIMEZONE=Africa/Dar_es_Salaam`, `LOG_CHANNEL=daily`, `LOG_LEVEL=warning`, `SESSION_SECURE_COOKIE=true` and `SANCTUM_STATEFUL_DOMAINS=masakigreenrealty.co.tz,www.masakigreenrealty.co.tz` from the template (sign-in needs HTTPS, §2.7)
    - Every setting, with comments, is in `backend/.env.example`
 2. Set `.env` permission to **640**.
 
@@ -108,7 +108,7 @@ What the schedule runs (set in the code):
 1. **Give the Super admin a password (DEC-082).** The seeded account `admin@masakigreenrealty.co.tz` has no password, because the repository is public.
    - Once emails work (B11): open the login page, choose **Forgot password**, and follow the email sent to admin@.
    - Before emails work: the developer sends the installer a one-time password **privately** (never in Git, chat logs or release notes) together with its hash. In phpMyAdmin > `users` > edit the Super admin row, paste the hash into `password`, save. Log in and **change the password immediately**.
-2. Open `https://masakigreenrealty.co.tz/admin` and log in as the Super admin.
+2. Open `https://masakigreenrealty.co.tz/admin/login` and sign in as the Super admin. Agents sign in at `/agent/login` (DEC-083).
 3. Run this checklist:
    - [ ] Home, listings, a property page, blog, contact, FAQ and legal pages load over https
    - [ ] View page source of a property page: title, description and price are in the HTML (DEC-031)
