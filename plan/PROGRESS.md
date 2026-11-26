@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
-| Section | F21 Become an agent page |
-| Status | in review (PR #31 on `section/c-f21-become-agent`) |
-| Next | F22 Agent details on the property page, after F21 is approved and merged |
+| Section | F22 Agent details on the property page |
+| Status | in review (pull request on `section/c-f22-agent-details`) |
+| Next | Phase D: B10 Enquiries and leads, after F22 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -44,11 +44,12 @@ Status values: planned · in progress · in review · done.
 | C | F18 Price display per listing | done (merged 2026-11-26) | section/c-f18-price-display, PR #28 | DEC-099 (recommended options applied: no Fixed tag on cards; admin list) |
 | C | F19 Both prices: TZS and USD | done (merged 2026-11-26) | section/c-f19-both-prices, PR #29 | DEC-100 (full amounts on cards applied); FAQ, Terms and article wording drafts |
 | C | F20 Client register and login pages | done (merged 2026-11-26) | section/c-f20-client-accounts, PR #30 | DEC-101; also fixes shared rate-limit counters (B3) |
-| C | F21 Become an agent page | in review | section/c-f21-become-agent, PR #31 | DEC-102 |
-| C–E | F22–F26, B9–B20 | planned | | See BUILD_PLAN.md |
+| C | F21 Become an agent page | done (merged 2026-11-26) | section/c-f21-become-agent, PR #31 | DEC-102 |
+| C | F22 Agent details on the property page | in review | section/c-f22-agent-details | DEC-103. Last item of Phase C |
+| D–E | F23–F26, B9–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for F21.
+- None for F22. Before B11 (emails): cPanel checks (cron, disk, PHP extensions; PND-003) and the SMTP details for info@.
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

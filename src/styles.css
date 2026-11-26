@@ -879,3 +879,18 @@ a.cinfo:hover { border-color: var(--green); }
 .agent-note { margin-bottom: 1rem; }
 .photo-pick { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .photo-pick img, .photo-empty { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; background: var(--soft, #f4f7fa); display: grid; place-items: center; color: var(--muted); }
+
+/* Agent details on the property page (F22) */
+.agent-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg, 12px); padding: 1.1rem 1.2rem; margin-top: 1rem; }
+.agent-card-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .7rem; }
+.agent-card-head { display: flex; gap: .85rem; align-items: center; }
+.agent-card-head strong { display: block; color: var(--navy); font-size: 1.02rem; }
+.agent-card-head small { display: flex; gap: .3rem; align-items: center; color: var(--muted); font-size: .85rem; margin-top: 2px; }
+.agent-card-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; background: var(--soft, #f4f7fa); }
+.agent-card-photo.empty { display: grid; place-items: center; color: var(--muted); }
+.agent-card-logo { width: 72px; height: auto; flex: none; }
+.agent-card-line { display: flex; gap: .35rem; align-items: center; font-size: .9rem; color: var(--ink, #1f2a37); margin: .8rem 0 0; }
+.agent-card-bio { font-size: .9rem; color: var(--ink, #1f2a37); margin: .6rem 0 0; line-height: 1.55; }
+.agent-card-contact { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .4rem; }
+.agent-card-contact a { display: inline-flex; gap: .4rem; align-items: center; color: var(--green-dk); font-weight: 600; font-size: .92rem; word-break: break-all; }
+.agent-card-note { font-size: .78rem; color: var(--muted); margin: .8rem 0 0; }

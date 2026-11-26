@@ -51,8 +51,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F18 **Price display per listing** (DEC-051, DEC-099): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin; admin-managed list (Lists > Price display).
 - [x] F19 **Approx. converted price** shown with the rate date (DEC-100) (DEC-050); USD shown clearly for international visitors (DEC-061). Data ready since B8 (`price.approx`, `/api/exchange-rate`). Also: payment-currency FAQ answer, unhide the currency article (DEC-079), final price wording (DEC-095). **Both TZS and USD always shown** (DEC-097).
 - [x] F20 **Client register and login** pages (DEC-033, DEC-101): /account pages, header sign-in icon.
-- [r] F21 **Become an agent** application page (DEC-014, DEC-041, DEC-102). Backend ready since B4 (`/api/agent-applications`, update page `/become-an-agent/update/{id}`, DEC-087).
-- [ ] F22 Agent details on the property page, as admin allows (DEC-019). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).
+- [x] F21 **Become an agent** application page (DEC-014, DEC-041, DEC-102). Backend ready since B4 (`/api/agent-applications`, update page `/become-an-agent/update/{id}`, DEC-087).
+- [r] F22 Agent details on the property page, as admin allows (DEC-019, DEC-103). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).
 
 ## Phase D — Enquiries, emails, languages, newsletter
 - [ ] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049).
