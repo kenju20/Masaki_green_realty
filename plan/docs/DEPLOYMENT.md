@@ -83,7 +83,8 @@ There is no SSH, so `php artisan storage:link` can't be run. Instead, the app sa
    - Keep `APP_TIMEZONE=Africa/Dar_es_Salaam`, `LOG_CHANNEL=daily`, `LOG_LEVEL=warning`, `SESSION_SECURE_COOKIE=true` and `SANCTUM_STATEFUL_DOMAINS=masakigreenrealty.co.tz,www.masakigreenrealty.co.tz` from the template (sign-in needs HTTPS, §2.7)
    - Every setting, with comments, is in `backend/.env.example`
 2. Set `.env` permission to **640**.
-3. **Check emails (B11, DEC-105).** After the first login (§2.9), go to Super admin > **Email** (`/admin/email`). It shows the mail settings in use (never the password); click **Send test email**. If it fails, the page shows the mail server's reason: fix the `MAIL_` lines in `.env` and try again. If the email arrives in spam, open cPanel > Email > **Email Deliverability** and repair SPF and DKIM for the domain.
+3. **Company details (B13c, DEC-113):** after the first login, check Super admin > **Settings** (phone, WhatsApp number, emails, address) and add the company's social media page addresses, if any.
+4. **Check emails (B11, DEC-105).** After the first login (§2.9), go to Super admin > **Email** (`/admin/email`). It shows the mail settings in use (never the password); click **Send test email**. If it fails, the page shows the mail server's reason: fix the `MAIL_` lines in `.env` and try again. If the email arrives in spam, open cPanel > Email > **Email Deliverability** and repair SPF and DKIM for the domain.
 
 ### 2.7 SSL
 cPanel > Security > **SSL/TLS Status**: run AutoSSL for the domain and `www`. Then confirm the site forces `https://` (handled in `.htaccess` shipped with the release).
@@ -146,7 +147,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 4. In phpMyAdmin, import **only** `upgrade-<version>.sql`. A database installed before F24 also needs `upgrade-f24-newsletter.sql` once (newsletter double opt-in), one installed before B13a needs `upgrade-b13a-insights.sql` once (then `insights-drafts.sql`), and one installed before B13b needs `upgrade-b13b-content.sql` once (then `content.sql` and the team photos), in that order; a first installation from the current `schema.sql` doesn't.
 5. Rename `masaki-app` to `masaki-app-old`, then `masaki-app-new` to `masaki-app`.
 6. Copy the new `public` contents into `public_html`, **without** touching `public_html/uploads`, and redo the two `index.php` path edits if `index.php` was replaced.
-7. Clear caches: Super admin > Settings > **"Clear cache"** button (replaces `php artisan optimize:clear`, which needs SSH).
+7. Clear caches: Super admin > Settings > **"Clear cache"** button (replaces `php artisan optimize:clear`, which needs SSH; built in B13c). Data and uploads are not touched.
 8. Run the checklist in 2.9.
 
 ## 4. Rolling back

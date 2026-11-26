@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | B13b FAQ, legal pages and team |
-| Status | in review (PR #40 on `section/e-b13b-faq-legal-team`) |
-| Next | B13c Site settings, after B13b is approved and merged |
+| Section | B13c Site settings |
+| Status | in review (PR #41 on `section/e-b13c-site-settings`) |
+| Next | F26 Articles, FAQ, page text and company details read from the backend, after B13c is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -53,11 +53,12 @@ Status values: planned · in progress · in review · done.
 | D | F23 Enquiry forms send to the backend | done (merged 2026-11-26) | section/d-f23-enquiry-forms, PR #37 | DEC-108 |
 | D | F24 Newsletter sign-up | done (merged 2026-11-26) | section/d-f24-newsletter, PR #38 | DEC-109. Phase D complete |
 | E | B13a Insights management | done (merged 2026-11-26) | section/e-b13a-insights, PR #39 | DEC-110, DEC-111 |
-| E | B13b FAQ, legal pages and team | in review | section/e-b13b-faq-legal-team, PR #40 | DEC-112 |
-| E | B13c, F25, F26, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
+| E | B13b FAQ, legal pages and team | done (merged 2026-11-26) | section/e-b13b-faq-legal-team, PR #40 | DEC-112 |
+| E | B13c Site settings | in review | section/e-b13c-site-settings, PR #41 | DEC-113 |
+| E | F25, F26, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B13b. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for B13c. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
@@ -78,4 +79,4 @@ Status values: planned · in progress · in review · done.
 15. ~~Rejected agent applications retention~~ Answered: 1 month (DEC-088).
 16. ~~Lawyer's conditions~~ Answered: always show both TZS and USD prices (DEC-097). Written advice still welcome for the file (T-003).
 17. Newsletter sign-ups that are never confirmed: keep them (they're never emailed) or delete them after, say, 30 days? Not decided; nothing is deleted until you choose (asked in PR #38).
-7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.
+7. ~~Footer social icons~~ Answered: only icons with a link are shown; the Super admin adds the addresses in Settings (DEC-113).

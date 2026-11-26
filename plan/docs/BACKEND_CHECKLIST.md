@@ -119,7 +119,7 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] Pages: Home sections, About, Services, FAQ, Privacy, Terms, Cookies — FAQ and legal pages done in B13b (DEC-112); Home, About and Services text stays in the code (DEC-110)
 - [x] Team members with bios (DEC-024); testimonials (genuine only) — team done in B13b (DEC-112); testimonials wait for genuine ones (DEC-110)
 - [x] Insights/Blog: drafts, publish, schedule, archive, categories, tags, images, SEO fields, preview — B13a (DEC-111); the website reads them in F26
-- [ ] Site settings: contacts, social links, analytics IDs (Super admin) — B13c (analytics only if the owner decides to use it)
+- [x] Site settings: contacts, social links, analytics IDs (Super admin) — B13c (DEC-113): contacts and social links, Clear cache; no analytics IDs (the site uses no analytics)
 
 ## 14. SEO
 - [ ] Server-rendered HTML for property pages: title, meta, main details, price, structured data (DEC-031)

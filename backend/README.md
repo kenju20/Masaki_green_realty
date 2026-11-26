@@ -108,6 +108,12 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
 - Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
 
+## Site settings (B13c, DEC-113)
+
+- Super admin `/admin/settings` (`manage-settings`): company details and social links in the `settings` table (`App\Models\Setting`, cached, cleared on save). At start-up `Setting::applyToConfig()` copies them over `config('company.*')`, so emails follow them; `config/company.php` stays the fallback.
+- `POST /admin/settings/clear-cache`: `optimize:clear` plus the settings cache (DEPLOYMENT.md §3).
+- API `GET /api/settings`: public company details only; `social` lists only networks with a link.
+
 ## FAQ, legal pages and team (B13b, DEC-112)
 
 - Admin `/admin/faq` and `/admin/team` (`manage-content`); `/admin/legal` (`manage-settings`: Super admin only). Team permanent delete needs `delete-permanently`.

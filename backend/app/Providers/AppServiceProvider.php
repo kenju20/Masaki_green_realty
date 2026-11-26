@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -20,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->definePermissions();
+
+        // Company details from Super admin > Settings (B13c, DEC-113)
+        Setting::applyToConfig();
 
         // Passwords: at least 10 characters (B3)
         Password::defaults(fn () => Password::min(10));
