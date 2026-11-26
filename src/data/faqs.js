@@ -3,8 +3,8 @@
 // - Legal answers are general information about Mainland Tanzania, checked against
 //   official and law-firm sources (listed in the F7 pull request), and are DRAFTS
 //   for a lawyer's review before launch (DEC-055).
-// - Payment currency is not answered here until a lawyer advises on the 2025
-//   foreign currency regulations (DEC-075).
+// - Payment currency: answered after the lawyer's go-ahead (DEC-095); both TZS and USD
+//   are always shown (DEC-097). Wording approved with F19.
 const LEGAL_NOTE = 'General information about Mainland Tanzania, not legal advice. Laws change, so please confirm the current position with a lawyer before you commit. Zanzibar has its own land laws.'
 
 export const FAQ_GROUPS = [
@@ -16,6 +16,7 @@ export const FAQ_GROUPS = [
       { q: 'Do you only deal with luxury properties?', a: 'No. We serve both the general and the premium real estate market, from apartments and family homes to commercial premises, land and investment property.' },
       { q: 'Who lists the properties on this website?', a: 'Properties are listed by Masaki Green Realty and by estate agents we have approved. Every listing is checked and approved by our team before it is published.' },
       { q: 'How do I contact you?', a: 'You can call or WhatsApp us on +255 657 633 698, email info@masakigreenrealty.co.tz, use the enquiry form on any property page, or visit our office in Masaki.' },
+      { q: 'Which currency do I pay in?', a: 'Every listing shows its price in Tanzanian Shillings (TZS) and US Dollars (USD). The listed price is the official one; the other amount is an approximate conversion at the exchange rate shown. The currency and method of payment are set out in your sale or lease agreement, so please ask us before you commit.' },
     ],
   },
   {
@@ -64,7 +65,7 @@ export const FAQ_GROUPS = [
     items: [
       { q: 'What does the reference number on a listing mean?', a: 'Every property has a unique reference number. Quoting it when you contact us helps us identify the exact property you are asking about.' },
       { q: 'How do saved properties work?', a: 'Tap the heart on any property to save it. Saved properties are kept in your browser on this device, so you do not need an account.' },
-      { q: 'How does property comparison work?', a: 'Select “Compare” on up to four properties, then open the comparison page to view them side by side. Each price is shown as listed for that property.' },
+      { q: 'How does property comparison work?', a: 'Select “Compare” on up to four properties, then open the comparison page to view them side by side. Each price is shown in its listed currency and, approximately, in the other currency.' },
     ],
   },
 ]

@@ -219,7 +219,7 @@ export default function Home() {
           <div className="why-points">
             <div><Icon name="layers" /><span><strong>One partner for every need</strong>Sales, rentals, management and investment advice under one roof.</span></div>
             <div><Icon name="users" /><span><strong>General and premium markets</strong>Options for individuals, families, businesses and investors.</span></div>
-            <div><Icon name="shield" /><span><strong>Clear, honest pricing</strong>Every property shown in its listed currency, with no hidden conversions.</span></div>
+            <div><Icon name="shield" /><span><strong>Clear, honest pricing</strong>Every price shown in TZS and USD: the listed price, plus an approximate conversion with its date.</span></div>
           </div>
         </div>
       </section>

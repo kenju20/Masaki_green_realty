@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F18 price display — in review)
+## 2026-11-26 (F19 both prices — in review)
+- F18 merged into main (PR #28); DEC-099 confirmed.
+- DEC-100 (owner said "go" without choosing; full amounts on cards applied and flagged).
+- Built F19 on branch `section/c-f19-both-prices`: `approxPrice` and `rateNote` helpers; cards show "≈ <other currency> <amount> (approx.)"; the property page price box, specifications, brochure and Compare show the other currency with the rate, source and date; "Converted price on request" without a rate. Wording: filter hint, price-sort note, Compare intro and currency note, home "Clear, honest pricing", Terms "Prices" clause, FAQ comparison answer and new "Which currency do I pay in?", currency article shown again with updated text. 16 pages pre-rendered (the article is back).
+- Tests: Laravel suite unchanged and passing; lint 0 warnings; browser check of every price place, "Price on request", the no-rate case, FAQ, Terms, article, phone.
+- Docs: BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-018).
+
+## 2026-11-26 (F18 price display — merged)
 - F17 merged into main (PR #27).
 - DEC-099 (owner said "go" without choosing; recommended options applied and flagged): no tag for Fixed on cards; "Price terms" row; admin-managed price display list.
 - Built F18 on branch `section/c-f18-price-display`: `priceTag` / `priceTerms` helpers; cards and the property price box show the option's label as a tag (Negotiable, Slightly negotiable, or any new option); "Price terms" row on the property page, brochure and Compare (replaces "Negotiable: Yes/No"); admin Lists > Price display (rename, switch off, add with "show the price"; codes fixed; last active option protected).

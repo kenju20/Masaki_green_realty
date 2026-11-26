@@ -7,7 +7,7 @@ import { Empty, PropertyCard } from '../components/Widgets'
 import { useApi } from '../lib/useApi'
 import { toListing } from '../lib/listings'
 import { CardSkeletons, LoadError } from '../components/ApiState'
-import { bedsText, formatPrice, fullLocation, priceTerms, rentSuffix, txLabel } from '../lib/format'
+import { approxPrice, bedsText, formatPrice, fullLocation, priceTerms, rateNote, rentSuffix, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 
 export default function Compare() {
@@ -23,6 +23,7 @@ export default function Compare() {
   const rows = [
     ['Reference', (p) => p.ref],
     ['Price', (p) => <><strong className="cmp-price">{formatPrice(p)}</strong>{rentSuffix(p) && <small>{rentSuffix(p)}</small>}</>],
+    ['Approx. other currency', (p) => (approxPrice(p) ? <>{approxPrice(p)}{p.approx && <small>{rentSuffix(p)}</small>}</> : dash)],
     ['Price terms', (p) => priceTerms(p)],
     ['Currency', (p) => <span className={`cur-tag cur-${p.currency.toLowerCase()}`}>{p.currency}</span>],
     ['Transaction', (p) => txLabel(p.tx)],
@@ -38,7 +39,7 @@ export default function Compare() {
   return (
     <>
       <PageHero eyebrow="Compare" title="Compare properties" crumbs={[['Home', '/'], ['Properties', '/properties'], ['Compare']]}
-        text="View up to four properties side by side. Each price is shown in its own listed currency." />
+        text="View up to four properties side by side. Each price is shown in its listed currency and, approximately, in the other." />
       <section className="section-tight">
         <div className="container">
           {res.error ? (
@@ -60,7 +61,7 @@ export default function Compare() {
               </div>
               {currencies.length > 1 && (
                 <div className="notice-inline warn"><Icon name="info" size={18} />
-                  <span><strong>Different currencies.</strong> These properties are priced in {currencies.join(' and ')}, as listed, so the amounts can’t be compared directly.</span>
+                  <span><strong>Different currencies.</strong> These properties are priced in {currencies.join(' and ')}. The converted amounts are approximate, so use them as a guide only.{rateNote(items.find((x) => x.approx)?.approx) ? ` ${rateNote(items.find((x) => x.approx).approx)}` : ''}</span>
                 </div>
               )}
               {txs.length > 1 && (

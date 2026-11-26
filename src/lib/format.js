@@ -1,5 +1,5 @@
-// Formatting helpers. Prices are shown as listed (DEC-050). The approx. converted price
-// and both currencies come in F19 (DEC-097).
+// Formatting helpers. The listed price is official (DEC-021); every priced listing also
+// shows the other currency, approximately, with the rate date (F19, DEC-050, DEC-097).
 
 export function formatPrice(p, { short = false } = {}) {
   if (p.priceDisplay === 'request' || p.price == null) return 'Price on request'
@@ -21,6 +21,23 @@ export function priceTag(p) {
 export function priceTerms(p) {
   if (p.priceDisplay === 'request' || p.price == null) return 'Price on request'
   return p.priceLabel || (p.priceDisplay === 'from' ? 'From' : p.negotiable ? 'Negotiable' : 'Fixed')
+}
+
+// The other currency, e.g. "≈ TZS 183,519,000" (F19). null for "Price on request".
+// Without a saved rate (shouldn't happen on the live site, DEC-097) it says so instead.
+export function approxPrice(p) {
+  if (p.priceDisplay === 'request' || p.price == null) return null
+  if (!p.approx) return 'Converted price on request'
+  return `≈ ${p.priceDisplay === 'from' ? 'from ' : ''}${p.approx.currency} ${Number(p.approx.amount).toLocaleString('en-US')}`
+}
+
+const fmtShortDate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+
+// Where the conversion comes from, e.g. "Approximate, at the Bank of Tanzania rate of TZS 2,678.17 per USD on 26 Nov 2026."
+export function rateNote(approx) {
+  if (!approx) return null
+  const who = approx.source === 'bot' ? 'the Bank of Tanzania' : 'the Masaki Green Realty'
+  return `Approximate, at ${who} rate of TZS ${Number(approx.rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} per USD on ${fmtShortDate(approx.rate_date)}. The listed price is the official one.`
 }
 
 export function rentSuffix(p) {

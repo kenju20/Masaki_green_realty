@@ -80,19 +80,18 @@ export const ARTICLES = [
   },
   {
     slug: 'why-property-prices-are-shown-in-tzs-or-usd',
-    // Hidden until a lawyer advises on the 2025 foreign currency regulations (DEC-075, F11)
-    hidden: true,
+    // Shown again in F19 after the lawyer's go-ahead (DEC-095, DEC-097); text updated to match the site
     title: 'Understanding property prices listed in TZS and USD',
     category: 'Property Investment',
     date: '2026-10-20',
     readMins: 3,
     image: 'tower',
     tags: ['Pricing', 'Currency'],
-    summary: 'Why some properties are priced in Tanzanian Shillings and others in US Dollars, and how to compare them sensibly.',
+    summary: 'Why some properties are listed in Tanzanian Shillings and others in US Dollars, and how to read the two prices on our website.',
     body: [
-      { p: 'When browsing property in Tanzania you will see some prices in Tanzanian Shillings (TZS) and others in US Dollars (USD). On our website, each property is shown in the currency its price was set in.' },
-      { h: 'Comparing across currencies' },
-      { p: 'If you are comparing a TZS-priced property with a USD-priced one, use a current exchange rate from a reliable source at the time you compare, and confirm the payment currency with us before making a decision.' },
+      { p: 'When browsing property in Tanzania you will see some prices set in Tanzanian Shillings (TZS) and others in US Dollars (USD). On our website, every listing shows both: the price in the currency it was listed in, which is the official price, and an approximate amount in the other currency.' },
+      { h: 'How the converted amount works' },
+      { p: 'The converted amount uses the exchange rate shown with it, normally the Bank of Tanzania rate, and the date of that rate. Exchange rates move, so treat it as a guide when comparing a TZS-priced property with a USD-priced one, and confirm the price and the payment currency with us before making a decision.' },
       { h: 'Ask us' },
       { p: 'If you have questions about how a particular price is quoted or paid, contact us and we will explain.' },
     ],

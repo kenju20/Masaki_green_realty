@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { COMPANY, ENQUIRY_TYPES, waLink } from '../data/company'
-import { bedsText, formatPrice, location, priceTag, rentSuffix, sizeLabel, txLabel } from '../lib/format'
+import { approxPrice, bedsText, formatPrice, location, priceTag, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import Icon from './Icon'
 import PropertyImage from './PropertyImage'
@@ -37,6 +37,7 @@ export function PropertyCard({ p, layout = 'grid' }) {
         <div className="pcard-price">
           <strong>{formatPrice(p)}</strong>{rentSuffix(p) && <small>{rentSuffix(p)}</small>}
           {priceTag(p) && <span className="neg">{priceTag(p)}</span>}
+          {approxPrice(p) && <span className="approx">{approxPrice(p)}{p.approx && <>{rentSuffix(p)} <em>(approx.)</em></>}</span>}
         </div>
         <ul className="pcard-specs">
           {bedsText(p) && <li><Icon name="bed" size={16} /> {bedsText(p)}</li>}
