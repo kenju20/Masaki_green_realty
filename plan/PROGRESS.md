@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | F22 Agent details on the property page |
-| Status | in review (pull request on `section/c-f22-agent-details`) |
+| Status | in review (PR #32 on `section/c-f22-agent-details`) |
 | Next | Phase D: B10 Enquiries and leads, after F22 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -45,7 +45,7 @@ Status values: planned · in progress · in review · done.
 | C | F19 Both prices: TZS and USD | done (merged 2026-11-26) | section/c-f19-both-prices, PR #29 | DEC-100 (full amounts on cards applied); FAQ, Terms and article wording drafts |
 | C | F20 Client register and login pages | done (merged 2026-11-26) | section/c-f20-client-accounts, PR #30 | DEC-101; also fixes shared rate-limit counters (B3) |
 | C | F21 Become an agent page | done (merged 2026-11-26) | section/c-f21-become-agent, PR #31 | DEC-102 |
-| C | F22 Agent details on the property page | in review | section/c-f22-agent-details | DEC-103. Last item of Phase C |
+| C | F22 Agent details on the property page | in review | section/c-f22-agent-details, PR #32 | DEC-103. Last item of Phase C |
 | D–E | F23–F26, B9–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
