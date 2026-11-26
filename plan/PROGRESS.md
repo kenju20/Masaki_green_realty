@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | A — Frontend design and content |
 | Section | F14 Contact details + enquiry type (last section of Phase A) |
-| Status | in review (pull request on `section/a-f14-enquiry-type`) |
+| Status | in review (PR #16 on `section/a-f14-enquiry-type`) |
 | Next | Phase B starts with B1 Project setup (Laravel), after F14 is merged and the owner says go |
 | Last updated | 2026-11-26 |
 
@@ -29,7 +29,7 @@ Status values: planned · in progress · in review · done.
 | A | F11 Insights / blog | done (merged 2026-11-26) | section/a-f11-insights, PR #13 | DEC-058, DEC-079. Currency sample article hidden until the lawyer answers |
 | A | F12 Code warnings | done (merged 2026-11-26) | section/a-f12-lint-warnings, PR #14 | DEC-054. 5 warnings → 0 |
 | A | F13 Newsletter placement | done (merged 2026-11-26) | section/a-f13-newsletter, PR #15 | DEC-052. Home section added; stays "coming soon" until F24 |
-| A | F14 Contact details + enquiry type | in review | section/a-f14-enquiry-type | DEC-049, DEC-080. Only info@ shown (legal@ on Privacy only) |
+| A | F14 Contact details + enquiry type | in review | section/a-f14-enquiry-type, PR #16 | DEC-049, DEC-080. Only info@ shown (legal@ on Privacy only) |
 | B–E | F15–F25, B1–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
