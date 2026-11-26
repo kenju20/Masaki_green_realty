@@ -7,17 +7,16 @@ import App from './App'
 import { StoreProvider } from './lib/store'
 import { AuthProvider } from './lib/auth'
 import { HeadContext } from './lib/usePageTitle'
-import { PUBLISHED } from './data/articles'
 
 // Every public address to pre-render. Compare and Saved are left out: they only show
 // the visitor's own lists. Property pages are left out since F17: listings come from the
 // database, and Laravel makes their search-engine pages in B14 (DEC-031). Listing sections
 // render their loading state here and fill in in the browser.
 // Keep in step with src/App.jsx and SpaController::PAGES.
+// Insights, FAQ and the legal pages read their text from the database (F26a), so they aren't pre-built
+// at release time: Laravel sends them with their content inside (SpaController::initialData).
 export const PAGES = [
-  '/', '/properties', '/services', '/about', '/insights', '/faq', '/contact',
-  '/privacy', '/terms', '/cookies', '/become-an-agent', '/newsletter/confirmed',
-  ...PUBLISHED.map((a) => `/insights/${a.slug}`),
+  '/', '/properties', '/services', '/about', '/contact', '/become-an-agent', '/newsletter/confirmed',
 ]
 
 export function render(url) {

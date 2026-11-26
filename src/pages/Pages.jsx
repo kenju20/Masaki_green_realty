@@ -5,19 +5,15 @@ import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs, PageHero, SectionHead } from '../components/Layout'
 import { canonicalUrl, usePageTitle } from '../lib/usePageTitle'
 import { Accordion, EnquiryForm, Empty } from '../components/Widgets'
-import { COMPANY, MORE_SERVICES, SERVICES, TEAM, waLink } from '../data/company'
+import { COMPANY, MORE_SERVICES, SERVICES, waLink } from '../data/company'
 
 const ALL_SERVICES = [...SERVICES, ...MORE_SERVICES]
-import joy400 from '../assets/team/joy-massawe-400.webp'
-import joy800 from '../assets/team/joy-massawe-800.webp'
-import seb400 from '../assets/team/shabani-mseba-hassani-400.webp'
-import seb800 from '../assets/team/shabani-mseba-hassani-800.webp'
 
-const TEAM_PHOTOS = { 'joy-massawe': [joy400, joy800], 'shabani-mseba-hassani': [seb400, seb800] }
-import { ARTICLE_CATEGORIES, CATEGORY_META, PUBLISHED, findArticle } from '../data/articles'
+import { categoryMeta } from '../data/insights'
+import { toArticle } from '../lib/content'
+import { useApi } from '../lib/useApi'
+import { CardSkeletons, LoadError } from '../components/ApiState'
 import ArticleCover from '../components/ArticleCover'
-import { FAQ_GROUPS } from '../data/faqs'
-import { LEGAL, LEGAL_UPDATED } from '../data/legal'
 import { fmtDate } from '../lib/format'
 
 
@@ -155,22 +151,7 @@ export function About() {
       <section className="section bg-soft" id="team">
         <div className="container">
           <SectionHead eyebrow="Our team" title="The people behind Masaki Green Realty" center />
-          <div className="team-grid">
-            {TEAM.map((m) => {
-              const [sm, lg] = TEAM_PHOTOS[m.slug]
-              return (
-                <article className="team-card" key={m.slug}>
-                  <img className="team-photo" src={sm} srcSet={`${sm} 400w, ${lg} 800w`} sizes="(max-width: 700px) 120px, 160px" width="400" height="400" loading="lazy" decoding="async"
-                    alt={[m.name, m.role, COMPANY.name].filter(Boolean).join(', ')} />
-                  <div>
-                    <h3 className={m.role ? undefined : 'no-role'}>{m.name}</h3>
-                    {m.role && <p className="team-role">{m.role}</p>}
-                    {m.bio.map((t, k) => <p key={k}>{t}</p>)}
-                  </div>
-                </article>
-              )
-            })}
-          </div>
+          <TeamGrid />
         </div>
       </section>
 
@@ -232,12 +213,15 @@ export function Insights() {
   const [cat, setCat] = useState('')
   const [q, setQ] = useState('')
   const [page, setPage] = useState(1)
-  const list = useMemo(() => PUBLISHED.filter((a) => (!cat || a.category === cat) && (!q.trim() || (a.title + a.summary + a.tags.join(' ')).toLowerCase().includes(q.toLowerCase().trim()))), [cat, q])
+  // Published articles from Admin > Insights (F26a, DEC-111); filtered in the browser as before
+  const { data, error, loading, reload } = useApi('/insights', { per_page: 50 })
+  const all = useMemo(() => (data?.data || []).map(toArticle), [data])
+  const list = useMemo(() => all.filter((a) => (!cat || a.category === cat) && (!q.trim() || (a.title + a.summary + a.tags.join(' ')).toLowerCase().includes(q.toLowerCase().trim()))), [all, cat, q])
   const PER = 6
   const pages = Math.max(1, Math.ceil(list.length / PER))
   const shown = list.slice((page - 1) * PER, page * PER)
   const [lead, ...rest] = shown
-  const usedCats = ARTICLE_CATEGORIES.filter((c) => PUBLISHED.some((a) => a.category === c))
+  const usedCats = [...new Set(all.map((a) => a.category))]
   return (
     <>
       <PageHero eyebrow="Insights" title="Property insights and guides" crumbs={[['Home', '/'], ['Insights']]}
@@ -252,8 +236,11 @@ export function Insights() {
             <label className="blog-search"><Icon name="search" size={18} /><span className="sr-only">Search articles</span>
               <input placeholder="Search articles" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} /></label>
           </div>
-          <p className="sample-note left"><Icon name="info" size={15} /> Sample articles prepared for this presentation.</p>
-          {!list.length ? (
+          {loading ? <CardSkeletons n={3} className="grid-3" />
+          : error ? <LoadError error={error} onRetry={reload} title="We could not load the articles" />
+          : !all.length ? (
+            <Empty icon="file" title="Articles coming soon" text="Our team is preparing guides for buyers, tenants, owners and investors. Please check back soon." />
+          ) : !list.length ? (
             <Empty title="No articles found" text="Try a different search or category.">
               <button className="btn btn-green" onClick={() => { setCat(''); setQ('') }}>Show all articles</button>
             </Empty>
@@ -287,12 +274,16 @@ export function Insights() {
 
 export function Article() {
   const { slug } = useParams()
-  const a = findArticle(slug)
+  const one = useApi(`/insights/${slug}`)
+  const others = useApi('/insights', { per_page: 50 })
+  const a = one.data?.article ? toArticle(one.data.article) : null
   const shareUrl = canonicalUrl(`/insights/${slug}`)
-  usePageTitle(a ? a.title : 'Article not found', a?.summary)
+  usePageTitle(a ? (a.seo.title || a.title) : one.loading ? 'Insights' : 'Article not found', a?.seo.description || a?.summary)
+  if (one.loading) return <div className="container section"><CardSkeletons n={1} className="grid-1" /></div>
+  if (one.error && one.error.status !== 404) return <div className="container section"><LoadError error={one.error} onRetry={one.reload} title="We could not load this article" /></div>
   if (!a) return <div className="container section"><Empty title="Article not found"><Link className="btn btn-green" to="/insights">All insights</Link></Empty></div>
-  const related = PUBLISHED.filter((x) => x.slug !== a.slug).sort((x, y) => (y.category === a.category) - (x.category === a.category)).slice(0, 3)
-  const svcSlug = a.service || CATEGORY_META[a.category]?.service || 'sales'
+  const related = (others.data?.data || []).map(toArticle).filter((x) => x.slug !== a.slug).sort((x, y) => (y.category === a.category) - (x.category === a.category)).slice(0, 3)
+  const svcSlug = categoryMeta(a.category).service
   const svc = ALL_SERVICES.find((x) => x.slug === svcSlug) || SERVICES[0]
   return (
     <>
@@ -312,11 +303,11 @@ export function Article() {
         </header>
         <div className="container narrow">
           <div className="article-img"><ArticleCover article={a} large /></div>
-          <p className="notice-inline"><Icon name="info" size={16} /> Sample article for presentation. General information only — not legal or financial advice.</p>
+          <p className="notice-inline"><Icon name="info" size={16} /> General information only, not legal or financial advice.</p>
           <div className="prose">
             {a.body.map((b, i) => b.h ? <h2 key={i}>{b.h}</h2> : b.list ? <ul key={i}>{b.list.map((l) => <li key={l}>{l}</li>)}</ul> : <p key={i}>{b.p}</p>)}
           </div>
-          <div className="article-tags">{a.tags.map((t) => <span key={t}>#{t}</span>)}</div>
+          {a.tags.length > 0 && <div className="article-tags">{a.tags.map((t) => <span key={t}>#{t}</span>)}</div>}
           <div className="article-cta">
             <div><h3>Need help with {svc.name.toLowerCase()}?</h3><p>Our team can guide you through the next step.</p></div>
             <div className="btn-row"><Link to={`/services#${svc.slug}`} className="btn btn-green">{svc.name}</Link><Link to="/properties" className="btn btn-outline">Browse properties</Link></div>
@@ -330,12 +321,14 @@ export function Article() {
           </div>
         </div>
       </article>
-      <section className="section bg-soft">
-        <div className="container">
-          <h2 className="h-md">Related articles</h2>
-          <div className="grid-3">{related.map((r) => <ArticleCard key={r.slug} a={r} />)}</div>
-        </div>
-      </section>
+      {related.length > 0 && (
+        <section className="section bg-soft">
+          <div className="container">
+            <h2 className="h-md">Related articles</h2>
+            <div className="grid-3">{related.map((r) => <ArticleCard key={r.slug} a={r} />)}</div>
+          </div>
+        </section>
+      )}
     </>
   )
 }
@@ -344,6 +337,10 @@ export function Article() {
 export function FAQ() {
   usePageTitle('Frequently Asked Questions', 'Answers to common questions about buying, renting and investing in property in Tanzania, including guidance for international buyers and tenants.')
   const [group, setGroup] = useState(0)
+  // Questions from Admin > FAQ (F26a, DEC-112)
+  const { data, error, loading, reload } = useApi('/faq')
+  const groups = data?.data || []
+  const g = groups[Math.min(group, Math.max(0, groups.length - 1))]
   return (
     <>
       <PageHero eyebrow="FAQ" title="Frequently asked questions" crumbs={[['Home', '/'], ['FAQ']]}
@@ -351,7 +348,7 @@ export function FAQ() {
       <section className="section-tight">
         <div className="container faq-layout">
           <nav className="faq-nav" aria-label="FAQ topics">
-            {FAQ_GROUPS.map((g, i) => <button key={g.group} className={i === group ? 'on' : ''} onClick={() => setGroup(i)}>{g.group}<Icon name="right" size={16} /></button>)}
+            {groups.map((x, i) => <button key={x.group} className={x === g ? 'on' : ''} onClick={() => setGroup(i)}>{x.group}<Icon name="right" size={16} /></button>)}
             <div className="faq-help">
               <h3>Still have a question?</h3>
               <p>Our team is happy to help.</p>
@@ -360,9 +357,16 @@ export function FAQ() {
             </div>
           </nav>
           <div>
-            <h2 className="h-md">{FAQ_GROUPS[group].group}</h2>
-            {FAQ_GROUPS[group].note && <p className="faq-note"><Icon name="info" size={16} /> <span>{FAQ_GROUPS[group].note}</span></p>}
-            <Accordion key={group} items={FAQ_GROUPS[group].items} idPrefix={`faq${group}`} />
+            {loading ? <CardSkeletons n={1} className="grid-1" />
+            : error ? <LoadError error={error} onRetry={reload} title="We could not load the questions" />
+            : !g ? <Empty title="No questions yet" text="Please contact us with your question." />
+            : (
+              <>
+                <h2 className="h-md">{g.group}</h2>
+                {g.note && <p className="faq-note"><Icon name="info" size={16} /> <span>{g.note}</span></p>}
+                <Accordion key={g.group} items={g.items} idPrefix={`faq${groups.indexOf(g)}`} />
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -393,28 +397,69 @@ export function Contact() {
 }
 
 /* ================= LEGAL ================= */
-// Text in src/data/legal.js (moved in B13b so the backend importer can read it; unchanged).
+// Text from Super admin > Legal pages (F26a, DEC-112).
+// Privacy, Terms and Cookies from Super admin > Legal pages (F26a, DEC-112). The review notice shows
+// until the Super admin switches it off for that page.
+const LEGAL_TITLES = { privacy: 'Privacy Policy', terms: 'Terms and Conditions', cookies: 'Cookies and Browser Storage' }
+
 export function Legal({ page }) {
-  const d = LEGAL[page]
-  usePageTitle(d.title)
+  const { data, error, loading, reload } = useApi(`/pages/${page}`)
+  const d = data?.page
+  const title = d?.title || LEGAL_TITLES[page]
+  usePageTitle(title, d?.seo?.description)
   return (
     <>
-      <PageHero eyebrow="Legal" title={d.title} crumbs={[['Home', '/'], [d.title]]} />
+      <PageHero eyebrow="Legal" title={title} crumbs={[['Home', '/'], [title]]} />
       <section className="section-tight">
         <div className="container narrow">
-          <p className="notice-inline warn"><Icon name="info" size={18} /> <span><strong>Draft, last updated {fmtDate(LEGAL_UPDATED)}.</strong> This text is pending review by a qualified Tanzanian legal adviser before the website goes live.</span></p>
-          <div className="prose">
-            {d.intro && <p className="lead">{d.intro}</p>}
-            {d.sections.map(([h, body]) => (
-              <section key={h}>
-                <h2>{h}</h2>
-                {body.map((b, k) => (typeof b === 'string' ? <p key={k}>{b}</p> : <ul key={k}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>))}
-              </section>
-            ))}
-          </div>
+          {loading ? <CardSkeletons n={1} className="grid-1" />
+          : error ? <LoadError error={error} onRetry={reload} title="We could not load this page" />
+          : (
+            <>
+              {d.draft_notice
+                ? <p className="notice-inline warn"><Icon name="info" size={18} /> <span><strong>Draft, last updated {fmtDate(d.updated)}.</strong> This text is pending review by a qualified Tanzanian legal adviser before the website goes live.</span></p>
+                : d.updated && <p className="legal-updated">Last updated {fmtDate(d.updated)}</p>}
+              <div className="prose">
+                {d.intro && <p className="lead">{d.intro}</p>}
+                {d.sections.map((sec) => (
+                  <section key={sec.title}>
+                    <h2>{sec.title}</h2>
+                    <Blocks blocks={sec.body} />
+                  </section>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
     </>
+  )
+}
+
+/** Headings, paragraphs and bullet lists from the simple editor (DEC-110), always shown as text. */
+export function Blocks({ blocks }) {
+  return blocks.map((b, i) => b.h ? <h3 key={i}>{b.h}</h3> : b.list ? <ul key={i}>{b.list.map((li, k) => <li key={k}>{li}</li>)}</ul> : <p key={i}>{b.p}</p>)
+}
+
+/* About page team from Admin > Team (F26a, DEC-112) */
+function TeamGrid() {
+  const { data, error, loading, reload } = useApi('/team')
+  if (loading) return <CardSkeletons n={2} className="team-grid" />
+  if (error) return <LoadError error={error} onRetry={reload} title="We could not load the team" />
+  return (
+    <div className="team-grid">
+      {(data?.data || []).map((m) => (
+        <article className="team-card" key={m.name}>
+          {m.photo && <img className="team-photo" src={m.photo.small} srcSet={`${m.photo.small} 400w, ${m.photo.url} 800w`} sizes="(max-width: 700px) 120px, 160px" width="400" height="400" loading="lazy" decoding="async"
+            alt={[m.name, m.role, COMPANY.name].filter(Boolean).join(', ')} />}
+          <div>
+            <h3 className={m.role ? undefined : 'no-role'}>{m.name}</h3>
+            {m.role && <p className="team-role">{m.role}</p>}
+            {m.bio.map((t, k) => <p key={k}>{t}</p>)}
+          </div>
+        </article>
+      ))}
+    </div>
   )
 }
 

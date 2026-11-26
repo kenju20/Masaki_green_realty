@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B13c site settings — in review)
+## 2026-11-26 (F26a content pages from the database — in review)
+- B13c merged into main (PR #41).
+- Approved DEC-114 (F26 split into F26a/F26b; Insights launch with what the team publishes; F26a approach as defaults, confirmed on merge).
+- Built F26a on branch `section/e-f26a-content-from-backend`: Insights list and articles (photo or branded cover, read time, related, "Articles coming soon"), Home "Latest insights" (hidden when none), FAQ (groups, notes, answers with lists), Privacy/Terms/Cookies (review notice follows its switch; "Last updated" otherwise), About team (photos from uploads), all from the API; Laravel embeds each page's content (`window.__MGR_DATA__`) so pages show at once without extra requests; unpublished article addresses are 404; sample-article notes removed; code copies (`articles.js`, `faqs.js`, `legal.js`, `TEAM`) deleted; pre-rendered pages now 7.
+- Tests: 248 Laravel tests passing (4 new); lint 0 warnings; release build; browser check (coming-soon state, publishing two drafts, article page, Home cards, FAQ, legal notice on and off, team, no extra API calls on load, 404 for a draft, phone).
+- Docs: BUILD_PLAN (F26a/F26b, B14 note), PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-026, new K-028), backend README.
+
+## 2026-11-26 (B13c site settings — merged)
 - B13b merged into main (PR #40).
 - Approved DEC-113 (only social icons with a link are shown; closes PROGRESS question 7).
 - Built B13c on branch `section/e-b13c-site-settings`: Super admin > Settings (company details with checks, social page addresses, activity log with old and new values), emails follow the settings with built-in fallback, public-details API for F26, Clear cache button (DEPLOYMENT.md §3). No database change.

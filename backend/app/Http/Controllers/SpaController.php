@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Api\ContentController;
+use App\Http\Controllers\Api\InsightController;
+use App\Models\BlogPost;
 use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -78,12 +81,60 @@ class SpaController extends Controller
         // $path only reaches here after matching PAGES (lowercase letters, digits, - and one /)
         // With a query (e.g. /properties?tx=rent) the finished page would show the wrong
         // results, so the shell is sent and React draws the page in the browser.
+        // An article that isn't published (or doesn't exist) is "not found" (F26a)
+        if ($known && preg_match('#^insights/([a-z0-9-]+)$#', $path, $m) && ! BlogPost::public()->where('slug', $m[1])->exists()) {
+            $known = false;
+        }
+
         $usePrerendered = $known && $locale === Locales::default() && $request->getQueryString() === null && is_file(self::prerenderedPath($path));
         $page = $usePrerendered ? self::prerenderedPath($path) : $shell;
+        $html = file_get_contents($page);
 
-        return response(file_get_contents($page), $known ? 200 : 404)
+        // Content from the database the page needs, put into the page so it shows at once (F26a)
+        if ($known && ($data = self::initialData($path))) {
+            $json = json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $at = stripos($html, '</head>');
+            $html = $at === false ? $html : substr_replace($html, '<script>window.__MGR_DATA__='.$json.'</script>', $at, 0);
+        }
+
+        return response($html, $known ? 200 : 404)
             ->header('Content-Type', 'text/html; charset=UTF-8')
             ->header('Content-Language', $locale)
             ->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
+
+    /**
+     * The API answers a page asks for first, keyed exactly like the React useApi requests
+     * ('/faq?', '/insights?per_page=50'), so the page needs no request after loading (F26a).
+     *
+     * @return array<string, mixed>
+     */
+    public static function initialData(string $path): array
+    {
+        $insights = fn (int $n) => app(InsightController::class)->index(Request::create('/api/insights', 'GET', ['per_page' => $n]))->getData(true);
+        $content = app(ContentController::class);
+
+        return match (true) {
+            $path === '' => ['/insights?per_page=3' => $insights(3)],
+            $path === 'insights' => ['/insights?per_page=50' => $insights(50)],
+            (bool) preg_match('#^insights/([a-z0-9-]+)$#', $path, $m) => [
+                "/insights/{$m[1]}?" => app(InsightController::class)->show($m[1])->getData(true),
+                '/insights?per_page=50' => $insights(50),
+            ],
+            $path === 'faq' => ['/faq?' => $content->faq()->getData(true)],
+            in_array($path, ['privacy', 'terms', 'cookies'], true) => self::safe(fn () => ["/pages/{$path}?" => $content->page($path)->getData(true)]),
+            $path === 'about' => ['/team?' => $content->team()->getData(true)],
+            default => [],
+        };
+    }
+
+    /** A missing legal page (e.g. before content.sql is imported): no data, React shows its error and Try again. */
+    private static function safe(callable $f): array
+    {
+        try {
+            return $f();
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException) {
+            return [];
+        }
     }
 }

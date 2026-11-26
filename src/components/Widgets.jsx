@@ -263,7 +263,7 @@ export function Accordion({ items, idPrefix = 'faq' }) {
               </button>
             </h3>
             <div id={`${idPrefix}-${i}`} role="region" aria-labelledby={`${idPrefix}-b-${i}`} className="acc-panel" hidden={!on}>
-              <p>{it.a}</p>
+              {it.blocks?.some((b) => b.list || b.h) ? it.blocks.map((b, k) => b.list ? <ul key={k}>{b.list.map((li, j) => <li key={j}>{li}</li>)}</ul> : <p key={k}>{b.p || b.h}</p>) : <p>{it.a}</p>}
             </div>
           </div>
         )
