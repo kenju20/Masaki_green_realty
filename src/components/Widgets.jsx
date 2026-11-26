@@ -175,6 +175,7 @@ export function NewsletterForm({ dark }) {
         <button className="btn btn-green" type="submit">Subscribe</button>
       </div>
       {msg && <p className={`nl-msg ${msg.tone}`} role="status">{msg.text}</p>}
+      <p className="nl-note">We’ll only use your email for these updates. See our <Link to="/privacy">Privacy Policy</Link>.</p>
     </form>
   )
 }

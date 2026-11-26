@@ -2,7 +2,12 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F12 code warnings — in review)
+## 2026-11-26 (F13 newsletter — in review)
+- F12 merged into main (PR #14).
+- Built F13 on branch `section/a-f13-newsletter` (DEC-052): newsletter sign-up section added to the home page (between Insights and Contact), using the footer's existing wording and the same form. Both forms still say sign-up is "coming soon" until the backend stores subscribers (F24). Added a short privacy line with a Privacy Policy link under both forms, and readable message colours on light backgrounds. No new decisions.
+- Screenshots in plan/docs/build-evidence/f13/.
+
+## 2026-11-26 (F12 code warnings — merged)
 - F11 merged into main (PR #13).
 - Built F12 on branch `section/a-f12-lint-warnings` (DEC-054): lint 5 warnings → 0. Removed the unused `hasPhoto` export; moved `usePageTitle` to `src/lib/usePageTitle.js` and `useStore` (with the store context) to `src/lib/useStore.js`, updating imports; footer year worked out once at load; mobile menu now remembers the page it was opened on and closes itself on page change (no setState in an effect). No visible changes. No new decisions.
 
