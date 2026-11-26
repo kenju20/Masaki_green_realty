@@ -6,18 +6,20 @@ use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\PropertyController;
 use Illuminate\Support\Facades\Route;
 
+// Rate limits: the third throttle parameter gives each its own counter (F20 fix).
 // Client accounts for the React site (DEC-033). Cookie sessions via Sanctum (same domain).
 // Listing, search and enquiry endpoints come in B7, B10 and B17.
 Route::prefix('auth')->group(function () {
     Route::middleware('guest')->group(function () {
-        Route::post('register', [ClientAuthController::class, 'register'])->middleware('throttle:6,1');
+        Route::post('register', [ClientAuthController::class, 'register'])->middleware('throttle:6,1,register');
         Route::post('login', [ClientAuthController::class, 'login']);
-        Route::post('forgot-password', [ClientAuthController::class, 'forgotPassword'])->middleware('throttle:6,1');
-        Route::post('reset-password', [ClientAuthController::class, 'resetPassword'])->middleware('throttle:6,1');
+        Route::post('forgot-password', [ClientAuthController::class, 'forgotPassword'])->middleware('throttle:6,1,forgot');
+        Route::post('reset-password', [ClientAuthController::class, 'resetPassword'])->middleware('throttle:6,1,reset');
     });
-    Route::post('email/resend', [ClientAuthController::class, 'resendVerification'])->middleware('throttle:6,1');
+    Route::get('session', [ClientAuthController::class, 'session']);
+    Route::post('email/resend', [ClientAuthController::class, 'resendVerification'])->middleware('throttle:6,1,resend');
     Route::get('email/verify/{id}/{hash}', [ClientAuthController::class, 'verifyEmail'])
-        ->middleware(['signed', 'throttle:6,1'])->whereNumber('id')->name('verification.verify');
+        ->middleware(['signed', 'throttle:20,1,verify'])->whereNumber('id')->name('verification.verify');
 
     Route::middleware(['auth:sanctum', 'role:client'])->group(function () {
         Route::get('me', [ClientAuthController::class, 'me']);
@@ -28,13 +30,13 @@ Route::prefix('auth')->group(function () {
 });
 
 // Agents (B4): applications from the React "Become an agent" page (F21) and public profiles (F22)
-Route::post('agent-applications', [AgentApplicationController::class, 'store'])->middleware('throttle:5,60');
-Route::get('agent-applications/{application}', [AgentApplicationController::class, 'show'])->whereNumber('application')->middleware('throttle:20,1');
-Route::post('agent-applications/{application}', [AgentApplicationController::class, 'update'])->whereNumber('application')->middleware('throttle:5,60');
+Route::post('agent-applications', [AgentApplicationController::class, 'store'])->middleware('throttle:5,60,agent-apply');
+Route::get('agent-applications/{application}', [AgentApplicationController::class, 'show'])->whereNumber('application')->middleware('throttle:20,1,agent-app-view');
+Route::post('agent-applications/{application}', [AgentApplicationController::class, 'update'])->whereNumber('application')->middleware('throttle:5,60,agent-app-update');
 Route::get('agents/{slug}', [AgentProfileController::class, 'show'])->where('slug', '[a-z0-9-]+');
 
 // Public listings (B7): read-only, public listings only (Property::public())
-Route::middleware('throttle:120,1')->group(function () {
+Route::middleware('throttle:120,1,listings')->group(function () {
     Route::get('properties', [PropertyController::class, 'index']);
     Route::get('properties/compare', [PropertyController::class, 'compare']);
     Route::get('properties/by-refs', [PropertyController::class, 'byRefs']);

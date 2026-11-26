@@ -853,3 +853,19 @@ a.cinfo:hover { border-color: var(--green); }
 .price-approx strong { display: block; font-weight: 600; }
 .price-approx small { display: block; margin-top: 3px; font-size: .78rem; color: var(--muted, #5b6676); line-height: 1.4; }
 .br-price .br-approx { display: block; font-size: .8rem; font-weight: 500; color: #5b6676; margin-top: 2px; }
+
+/* Client accounts (F20) */
+.acc-wrap { max-width: 980px; }
+.acc-card { max-width: 480px; margin: 0 auto; }
+.acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 800px) { .acc-grid { grid-template-columns: 1fr; } }
+.acc-note { display: flex; gap: .5rem; align-items: flex-start; padding: .7rem .85rem; border-radius: 8px; font-size: .92rem; margin: 0 0 1rem; }
+.acc-note.err { background: #fdecea; color: #8a1c12; } .acc-note.ok { background: #e8f3e5; color: #1b5e0d; }
+.acc-small { font-size: .9rem; color: var(--muted); margin: .8rem 0 0; text-align: center; }
+.acc-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.acc-foot .acc-small { text-align: left; margin: 0; display: flex; gap: .4rem; align-items: center; }
+.field-hint { display: block; font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+.icon-btn.signed-in { color: var(--green-dk); }
+.icon-btn .dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); border: 2px solid #fff; }
+.nav-account { display: none; }
+@media (max-width: 1000px) { .nav.open .nav-account, .nav .nav-account { display: block; } }

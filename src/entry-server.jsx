@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
 import { StoreProvider } from './lib/store'
+import { AuthProvider } from './lib/auth'
 import { HeadContext } from './lib/usePageTitle'
 import { PUBLISHED } from './data/articles'
 
@@ -26,9 +27,11 @@ export function render(url) {
     <StrictMode>
       <HeadContext.Provider value={collector}>
         <StaticRouter location={url}>
-          <StoreProvider>
-            <App />
-          </StoreProvider>
+          <AuthProvider>
+            <StoreProvider>
+              <App />
+            </StoreProvider>
+          </AuthProvider>
         </StaticRouter>
       </HeadContext.Provider>
     </StrictMode>

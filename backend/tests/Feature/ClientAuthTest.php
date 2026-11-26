@@ -156,4 +156,27 @@ class ClientAuthTest extends TestCase
         $admin->forceFill(['role' => 'admin'])->save();
         $this->actingAs($admin)->getJson('/api/auth/me')->assertForbidden();
     }
+
+    public function test_session_tells_the_site_who_is_signed_in_without_errors(): void
+    {
+        $this->getJson('/api/auth/session')->assertOk()->assertJsonPath('user', null);
+        $client = $this->client();
+        $this->actingAs($client)->getJson('/api/auth/session')->assertOk()->assertJsonPath('user.email', $client->email);
+
+        $agent = $this->client();
+        $agent->forceFill(['role' => 'agent'])->save();
+        $this->flushSession(); // a new visitor (one session per person)
+        $this->actingAs($agent->fresh())->getJson('/api/auth/session')->assertOk()->assertJsonPath('user', null); // staff don't count
+    }
+
+    public function test_each_rate_limit_has_its_own_counter(): void
+    {
+        // 6 "forgot password" requests use up that limit only: resending the confirmation still works
+        for ($i = 0; $i < 6; $i++) {
+            $this->postJson('/api/auth/forgot-password', ['email' => "a{$i}@example.test"])->assertOk();
+        }
+        $this->postJson('/api/auth/forgot-password', ['email' => 'x@example.test'])->assertStatus(429);
+        $this->postJson('/api/auth/email/resend', ['email' => 'x@example.test'])->assertOk();
+        $this->getJson('/api/property-filters')->assertOk();
+    }
 }

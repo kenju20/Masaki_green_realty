@@ -24,3 +24,14 @@ export function usePageTitle(title, description) {
     if (c) c.setAttribute('href', canonicalUrl(pathname))
   }, [title, description, pathname])
 }
+
+// Keeps a page out of search engines while it is open (account pages, F20).
+export function useNoIndex() {
+  useEffect(() => {
+    const m = document.querySelector('meta[name="robots"]')
+    if (!m) return undefined
+    const before = m.getAttribute('content')
+    m.setAttribute('content', 'noindex, nofollow')
+    return () => m.setAttribute('content', before)
+  }, [])
+}

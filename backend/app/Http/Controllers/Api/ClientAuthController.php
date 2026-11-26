@@ -82,6 +82,17 @@ class ClientAuthController extends Controller
         return response()->json(['message' => __('Signed out.')]);
     }
 
+    /**
+     * Who is signed in, for the React header (F20). Always 200 so a visitor who isn't
+     * signed in doesn't cause an error in the browser; only clients count here.
+     */
+    public function session(Request $request): JsonResponse
+    {
+        $user = Auth::guard('web')->user();
+
+        return response()->json(['user' => $user && $user->isClient() && $user->isActive() ? $this->profile($user) : null]);
+    }
+
     public function me(Request $request): JsonResponse
     {
         return response()->json(['user' => $this->profile($request->user())]);

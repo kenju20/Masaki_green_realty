@@ -2,7 +2,7 @@
 
 > **Project plan and AI working rules:** start with [AGENTS.md](AGENTS.md), then [plan/README.md](plan/README.md). Nothing in the plan is built until Alex approves it.
 
-The Masaki Green Realty website: React + Vite (repo root) with a Laravel backend in `backend/`. Since F17 the listings come from the backend's API; articles, FAQ and page text are still built in until F26.
+The Masaki Green Realty website: React + Vite (repo root) with a Laravel backend in `backend/`. Since F17 the listings come from the backend's API, and since F20 clients can register and sign in (`/account`); articles, FAQ and page text are still built in until F26.
 
 ## Commands
 

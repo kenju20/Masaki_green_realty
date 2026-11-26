@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useAuth } from '../lib/useAuth'
 import logoColor from '../assets/brand/masaki-logo-full-color-180w.webp'
 import logoColor2x from '../assets/brand/masaki-logo-full-color-360w.webp'
 import logoWhite from '../assets/brand/masaki-logo-full-white-180w.webp'
@@ -26,6 +27,7 @@ const NAV = [
 
 export function Header() {
   const { saved, compare } = useStore()
+  const { user } = useAuth()
   const [scrolled, setScrolled] = useState(false)
   const loc = useLocation()
   // The menu remembers the page it was opened on, so it closes by itself when the page changes
@@ -60,6 +62,7 @@ export function Header() {
             {NAV.map(([to, label]) => (
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>{label}</NavLink>
             ))}
+            <NavLink to={user ? '/account' : '/account/login'} className={({ isActive }) => `nav-account ${isActive ? 'active' : ''}`}>{user ? 'My account' : 'Sign in'}</NavLink>
             <div className="nav-mobile-extra">
               <a className="btn btn-green btn-block" href={waLink('Hello Masaki Green Realty, I have a property enquiry.')} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> WhatsApp us</a>
               <a className="btn btn-outline btn-block" href={COMPANY.phoneHref}><Icon name="phone" /> {COMPANY.phoneDisplay}</a>
@@ -71,6 +74,10 @@ export function Header() {
             </Link>
             <Link to="/compare" className="icon-btn" aria-label={`Compare properties (${compare.length})`} title="Compare">
               <Icon name="compare" />{compare.length > 0 && <span className="count">{compare.length}</span>}
+            </Link>
+            {/* Client account (F20): "Sign in", or "My account" when signed in */}
+            <Link to={user ? '/account' : '/account/login'} className={`icon-btn ${user ? 'signed-in' : ''}`} aria-label={user ? `My account (${user.name})` : 'Sign in'} title={user ? 'My account' : 'Sign in'}>
+              <Icon name="user" />{user && <span className="dot" aria-hidden="true" />}
             </Link>
             <Link to="/contact" className="btn btn-green btn-sm hide-sm">Enquire</Link>
             <button className="icon-btn burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
