@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\SpaController;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -12,23 +13,19 @@ class SpaTest extends TestCase
 {
     use RefreshDatabase;
 
-    private ?string $backup = null;
-
     protected function setUp(): void
     {
         parent::setUp();
-        $shell = SpaController::shellPath();
-        if (is_file($shell)) {
-            $this->backup = file_get_contents($shell);
-        }
-        @mkdir(dirname($shell), 0755, true);
-        file_put_contents($shell, '<!doctype html><title>Masaki SPA test shell</title><div id="root"></div>');
+        // A temporary built site, so tests never depend on (or touch) a local build
+        SpaController::$base = sys_get_temp_dir().'/mgr-spa-test-'.bin2hex(random_bytes(4));
+        mkdir(SpaController::$base, 0755, true);
+        file_put_contents(SpaController::shellPath(), '<!doctype html><title>Masaki SPA test shell</title><div id="root"></div>');
     }
 
     protected function tearDown(): void
     {
-        $shell = SpaController::shellPath();
-        $this->backup === null ? @unlink($shell) : file_put_contents($shell, $this->backup);
+        File::deleteDirectory(SpaController::$base);
+        SpaController::$base = null;
         parent::tearDown();
     }
 
@@ -80,5 +77,45 @@ class SpaTest extends TestCase
     {
         unlink(SpaController::shellPath());
         $this->get('/about')->assertStatus(503);
+    }
+
+    private function prerender(string $path, string $html): void
+    {
+        $file = SpaController::prerenderedPath($path);
+        @mkdir(dirname($file), 0755, true);
+        file_put_contents($file, $html);
+    }
+
+    public function test_a_pre_rendered_page_is_served_when_it_exists(): void
+    {
+        $this->prerender('', '<h1>Prerendered home</h1>');
+        $this->prerender('about', '<h1>Prerendered about</h1>');
+        $this->prerender('property/sample-villa', '<h1>Prerendered villa</h1>');
+
+        $this->get('/')->assertOk()->assertSee('Prerendered home', false);
+        $this->get('/about')->assertOk()->assertSee('Prerendered about', false)->assertDontSee('Masaki SPA test shell', false);
+        $this->get('/property/sample-villa')->assertOk()->assertSee('Prerendered villa', false);
+        $this->assertStringContainsString('no-store', $this->get('/about')->headers->get('Cache-Control'));
+    }
+
+    public function test_addresses_with_filters_get_the_shell_so_results_are_right(): void
+    {
+        $this->prerender('properties', '<h1>Prerendered properties</h1>');
+        $this->get('/properties')->assertSee('Prerendered properties', false);
+        $this->get('/properties?tx=rent')->assertOk()->assertSee('Masaki SPA test shell', false)->assertDontSee('Prerendered properties', false);
+    }
+
+    public function test_pages_without_a_pre_rendered_file_fall_back_to_the_shell(): void
+    {
+        $file = SpaController::prerenderedPath('property/not-prerendered-yet');
+        $this->assertFileDoesNotExist($file);
+        $this->get('/property/not-prerendered-yet')->assertOk()->assertSee('Masaki SPA test shell', false);
+    }
+
+    public function test_unknown_addresses_never_use_a_pre_rendered_file(): void
+    {
+        $this->prerender('about', '<h1>Prerendered about</h1>');
+        $this->get('/about/extra')->assertNotFound()->assertSee('Masaki SPA test shell', false);
+        $this->get('/../about')->assertNotFound();
     }
 }

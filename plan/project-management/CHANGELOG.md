@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F15 real page addresses — in review)
+## 2026-11-26 (F16 pre-rendering — in review)
+- F15 merged into main (PR #20).
+- Approved DEC-085 (pre-rendering with React's own server rendering; no new packages).
+- Built F16 on branch `section/b-f16-prerendering`: `src/entry-server.jsx` lists and renders every public page (10 pages, 14 properties, 5 articles = 29) with its title, description and canonical; `npm run build:release` now also builds it (`vite build --ssr`) and writes finished pages to `backend/resources/spa/pages/`, checking each has a heading and title. `SpaController` sends the finished page (shell when the address has a query or no finished page exists). `src/main.jsx` takes over finished pages (`hydrateRoot`). Saved/compare/recent lists and the closed preview bar are read from the device right after load (`useHydrated`), so the first draw matches; share links use the page's real address.
+- Tests: 79 passing (adds finished page served, filtered addresses get the shell, fallback to shell, unknown addresses never use a finished page). Browser check with JavaScript off (content, titles, links present) and on (no console errors on 13 pages incl. a filtered one; saved, compare, recently viewed kept across reloads; gallery; filters; preview bar; form validation; share link; menus; phone).
+- Docs: DEPLOYMENT.md build step 2, README, backend README, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-003 narrowed to B14).
+
+## 2026-11-26 (F15 real page addresses — merged)
 - B3 merged into main (PR #19).
 - Approved DEC-084 (Laravel serves the React site; canonical per page; old `#/` links not redirected).
 - Built F15 on branch `section/b-f15-real-addresses`: React uses normal addresses (BrowserRouter, assets from `/`); Services jump links updated; each page sets its canonical address. Laravel `SpaController` fallback serves the page shell (200 for known pages, 404 otherwise; never cached; 503 if not built); `/admin`, `/agent`, `/api`, `/up` unaffected. Caching and security rules moved from the old frontend `.htaccess` into Laravel's (`assets/` cached a year, icons a week). New `npm run build:release` (scripts/build-release.mjs, no new packages); copied build files git-ignored. Laravel's robots.txt now matches the site's.

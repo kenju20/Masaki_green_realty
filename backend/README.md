@@ -51,6 +51,7 @@ The React site (repo root) is served by Laravel for every public address. `npm r
 - `app/Http/Controllers/SpaController.php` is the last route (`Route::fallback`). Known page addresses (listed in `SpaController::PAGES`, matching `src/App.jsx`) return 200; anything else returns the same page with 404, so React shows "Page not found". Keep the list in step when React pages are added (e.g. `/account` in F20).
 - `/admin`, `/agent`, `/api`, `/up` and `/reset-password` are never the React site.
 - Without a build, public addresses answer 503 with "run npm run build:release".
+- **Pre-rendered pages (F16, DEC-027):** the release build also writes a finished page per public address to `resources/spa/pages/<address>.html` (home: `index.html`), listed in `src/entry-server.jsx`. Laravel sends the finished page when one exists and the address has no query; otherwise the shell. React then takes over the finished page in the browser.
 
 ## Releases
 
