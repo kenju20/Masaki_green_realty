@@ -904,3 +904,8 @@ a.cinfo:hover { border-color: var(--green); }
 /* Newsletter consent (F24) */
 .nl-consent { margin-top: .6rem; font-size: .86rem; align-items: flex-start; }
 .newsletter.dark .nl-consent { color: rgba(255,255,255,.85); }
+
+/* Server-made content for search engines, shown only until React starts (B14) */
+.seo-content h1 { font-family: var(--font-display, Georgia, serif); color: var(--navy); }
+.seo-content img { max-width: 100%; height: auto; }
+.similar-gone { margin-top: 2.5rem; }

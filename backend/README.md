@@ -112,7 +112,7 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 
 - `SpaController::initialData()` puts the API answers a page needs into the HTML it sends (`window.__MGR_DATA__`, keyed like the React `useApi` requests, e.g. `/faq?`, `/insights?per_page=50`), safely escaped. Home, Insights, each article, FAQ, the legal pages and About.
 - Unpublished or unknown articles (`/insights/{slug}`) get status 404.
-- Insights, FAQ and the legal pages aren't pre-rendered any more (they change in the admin); search-engine HTML for them comes in B14.
+- Insights, FAQ and the legal pages aren't pre-rendered any more (they change in the admin); since B14 they arrive with readable search-engine HTML instead.
 - Every page also carries `/settings?` (company details, F26b); the React `CompanyProvider` (`src/lib/company.jsx`) applies them after loading. The `<noscript>` message is filled in from Settings.
 
 ## Site settings (B13c, DEC-113)
@@ -166,7 +166,7 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 
 ## Public site (F15, DEC-047)
 
-The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `robots.txt`, `site.webmanifest`. These copies are git-ignored.
+The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `site.webmanifest`. These copies are git-ignored. `robots.txt` and `sitemap.xml` are Laravel routes (B14).
 
 - `app/Http/Controllers/SpaController.php` is the last route (`Route::fallback`). Known page addresses (listed in `SpaController::PAGES`, matching `src/App.jsx`) return 200; anything else returns the same page with 404, so React shows "Page not found". Keep the list in step when React pages are added (e.g. `/account` in F20).
 - `/admin`, `/agent`, `/api`, `/up` and `/reset-password` are never the React site.
@@ -180,3 +180,13 @@ A release zip is the contents of this folder **with** `vendor/` (built with `com
 ## Secrets
 
 The repository is public. Passwords and keys go only into `.env` on the server. `.env` is git-ignored; `.env.example` must keep every secret empty (checked by `tests/Unit/ReleaseSafetyTest.php`).
+
+## SEO (B14, DEC-116)
+
+- `app/Support/Seo/Seo.php` builds a `SeoPage` per address (`Seo::for($path)`): title, description, canonical, share image and alt, robots, JSON-LD and readable HTML. Property pages (RealEstateListing + breadcrumbs), Insights and articles (Article), FAQ (FAQPage), legal pages. Every page gets the company (RealEstateAgent) from Settings.
+- `SpaController::applySeo()` writes it into the page head; on the shell it also fills `<div id="root" data-server="seo">` with the readable HTML, which React replaces on load (`src/main.jsx`).
+- Listings: sold, rented and unavailable are `noindex` and out of the sitemap; archived or deleted after being published answer 410 with similar listings (page and `GET /api/properties/{slug}` with `gone: true, similar: [...]`); drafts and unknown slugs 404.
+- `SeoController`: `/sitemap.xml` and `/robots.txt`. Robots allows search engines only when `APP_ENV=production`.
+- `app/Support/Seo/SeoCheck.php`: the advisory checklist and score on `/admin/listings/{id}/edit` and `/admin/insights/{id}/edit` (based on the saved version; never blocks).
+- Tests: `tests/Feature/SeoTest.php`.
+

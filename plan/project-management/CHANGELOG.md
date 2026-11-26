@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F26b company details from Settings — in review)
+## 2026-11-27 (B14 SEO — in review)
+- F26b merged into main (PR #43).
+- Recorded DEC-116 (SEO tags and structured data, readable pages, sold/rented/archived rule, sitemap, robots by environment, advisory checklist; approved with "BOTH CHOICES A" and "GO").
+- Built B14 on branch `section/e-b14-seo`: `App\Support\Seo\Seo` and `SeoPage` (tags, JSON-LD and readable HTML for property pages, Insights, articles, FAQ and legal pages); `SpaController::applySeo()`; `SeoController` for `/sitemap.xml` and `/robots.txt` (the static `robots.txt` files removed); the listings API answers 410 with similar listings for archived/deleted listings and the property page shows "This property is no longer listed"; `SeoCheck` checklist on the admin listing and article pages; React replaces the readable page on load (`src/main.jsx`); the GET helper keeps error details (`src/lib/api.js`).
+- Tests: 259 Laravel tests passing (10 new in `SeoTest`; 5 older tests updated for the new 404/410 statuses); lint 0 warnings; release build; browser check with page code off (listing, article, FAQ), share tags, a gone listing on desktop and phone, and both admin checklists. Screenshots: `plan/docs/build-evidence/b14/`.
+- Docs: DECISIONS, BUILD_PLAN, BACKEND_CHECKLIST §14, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-003 and K-028 fixed), DEPLOYMENT (§1 build, §2.9 checks, Search Console), TASK_TRACKER (T-011), backend README.
+
+## 2026-11-26 (F26b company details from Settings — merged)
 - F26a merged into main (PR #42).
 - Recorded DEC-115 (company details from Settings on every page; approved with "GO").
 - Built F26b on branch `section/e-f26b-company-details`: `CompanyProvider`/`useCompany` give every component the Settings values (14 components; header strip, footer, contact, property page, agent card, Home, become-an-agent, page titles, Contact search description); all WhatsApp buttons use the Settings number; footer social icons only for networks with an address; Laravel embeds the details on every page and fills in the "needs JavaScript" message; hard-coded address on Home fixed.

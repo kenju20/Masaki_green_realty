@@ -51,6 +51,7 @@
                     <p class="muted small">Super admin only.</p>
                 </form>
             @endcan
+            @include('admin._seo-check', ['seo' => \App\Support\Seo\SeoCheck::property($listing)])
         </aside>
     @endif
 </div>

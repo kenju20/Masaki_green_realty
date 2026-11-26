@@ -90,6 +90,7 @@
                 <button class="btn btn-danger" type="submit">Delete permanently</button>
             </form>
         @endcan
+        @include('admin._seo-check', ['seo' => \App\Support\Seo\SeoCheck::article($post)])
     </div>
     @endif
 </div>

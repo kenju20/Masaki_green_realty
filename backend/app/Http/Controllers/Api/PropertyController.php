@@ -50,7 +50,18 @@ class PropertyController extends Controller
     {
         $p = Property::public()->where('slug', $slug)
             ->with([...PropertyPresenter::CARD_WITH, 'amenities', 'videos', 'agent.agentProfile.user.agentDisplay'])->first();
-        abort_unless($p, 404, 'This property is not available.');
+        if (! $p) {
+            // Archived or deleted after being published: "gone", with similar listings (B14, DEC-116)
+            $old = Property::withTrashed()->where('slug', $slug)->whereNotNull('published_at')
+                ->where(fn ($q) => $q->where('publication', 'archived')->orWhereNotNull('deleted_at'))->first();
+            abort_unless($old, 404, 'This property is not available.');
+
+            return response()->json([
+                'message' => 'This property is no longer listed.',
+                'gone' => true,
+                'similar' => PublicListings::similar($old)->map(fn ($x) => PropertyPresenter::card($x))->all(),
+            ], 410);
+        }
 
         return response()->json([
             'property' => PropertyPresenter::detail($p),

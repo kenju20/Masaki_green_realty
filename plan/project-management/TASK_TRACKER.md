@@ -15,3 +15,4 @@ Status: open · in progress · done · blocked.
 | T-009 | Delete rejected agent applications and photos 1 month after rejection (job), and add this to the Privacy Policy | B12, F21 | Developer | done: Privacy Policy line in F21; `applications:clean` daily in B12 (DEC-106) | DEC-088 |
 | T-008 | Send the installer a one-time Super admin password hash privately, if go-live happens before emails work | B20 | Developer | open | DEPLOYMENT.md §2.9 |
 | T-010 | Put the info@ mailbox password into `.env` on the server, then Super admin > Email > Send test email; in cPanel > Email Deliverability, make sure SPF and DKIM show as valid | B20 | Kennedy / installer | open | DEC-105; DEPLOYMENT.md §2.6 |
+| T-011 | After go-live: add the site to Google Search Console, submit `https://masakigreenrealty.co.tz/sitemap.xml`, and check that `/robots.txt` allows search engines (it only does when `APP_ENV=production`) | B20 | Kennedy / installer | open | DEC-116; DEPLOYMENT.md §2.9 |

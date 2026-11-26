@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Api\ContentController;
 use App\Http\Controllers\Api\InsightController;
 use App\Http\Controllers\Api\SettingsController as ApiSettingsController;
-use App\Models\BlogPost;
 use App\Support\Locales;
+use App\Support\Seo\Seo;
+use App\Support\Seo\SeoPage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -82,9 +83,15 @@ class SpaController extends Controller
         // $path only reaches here after matching PAGES (lowercase letters, digits, - and one /)
         // With a query (e.g. /properties?tx=rent) the finished page would show the wrong
         // results, so the shell is sent and React draws the page in the browser.
-        // An article that isn't published (or doesn't exist) is "not found" (F26a)
-        if ($known && preg_match('#^insights/([a-z0-9-]+)$#', $path, $m) && ! BlogPost::public()->where('slug', $m[1])->exists()) {
+        // Server-made SEO for database pages (B14, DEC-116): unknown articles and listings are 404,
+        // listings that were archived or deleted are 410 "gone"
+        $seo = $known && $locale === Locales::default() ? Seo::for($path) : null;
+        $status = 200;
+        if ($seo && $seo->status === 404) {
             $known = false;
+            $seo = null;
+        } elseif ($seo) {
+            $status = $seo->status;
         }
 
         $usePrerendered = $known && $locale === Locales::default() && $request->getQueryString() === null && is_file(self::prerenderedPath($path));
@@ -105,7 +112,11 @@ class SpaController extends Controller
             $html = $at === false ? $html : substr_replace($html, '<script>window.__MGR_DATA__='.$json.'</script>', $at, 0);
         }
 
-        return response($html, $known ? 200 : 404)
+        if ($known) {
+            $html = self::applySeo($html, $seo, ! $usePrerendered);
+        }
+
+        return response($html, $known ? $status : 404)
             ->header('Content-Type', 'text/html; charset=UTF-8')
             ->header('Content-Language', $locale)
             ->header('Cache-Control', 'no-cache, no-store, must-revalidate');
@@ -147,5 +158,52 @@ class SpaController extends Controller
         } catch (\Symfony\Component\HttpKernel\Exception\HttpException) {
             return [];
         }
+    }
+
+    /**
+     * Title, description, canonical, share tags, robots and structured data in the head; readable
+     * content in #root for shell pages (React replaces it on start, see src/main.jsx). B14, DEC-031.
+     */
+    public static function applySeo(string $html, ?SeoPage $seo, bool $isShell): string
+    {
+        $json = fn ($d) => json_encode($d, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $ld = array_merge([Seo::organization()], $seo?->jsonLd ?? []);
+        $scripts = implode('', array_map(fn ($d) => '<script type="application/ld+json">'.$json($d).'</script>', $ld));
+
+        if ($seo) {
+            $title = e($seo->title);
+            $desc = e((string) $seo->description);
+            $set = function (string $pattern, string $tag) use (&$html) {
+                $html = preg_match($pattern, $html) ? preg_replace_callback($pattern, fn () => $tag, $html, 1) : $html;
+            };
+            $set('#<title>.*?</title>#s', "<title>{$title}</title>");
+            $set('#<meta property="og:title"[^>]*>#', "<meta property=\"og:title\" content=\"{$title}\" />");
+            $set('#<meta property="og:type"[^>]*>#', '<meta property="og:type" content="'.e($seo->type === 'product' ? 'website' : $seo->type).'" />');
+            if ($seo->description) {
+                $set('#<meta name="description"[^>]*>#', "<meta name=\"description\" content=\"{$desc}\" />");
+                $set('#<meta property="og:description"[^>]*>#', "<meta property=\"og:description\" content=\"{$desc}\" />");
+            }
+            if ($seo->image) {
+                $img = e($seo->image);
+                $set('#<meta property="og:image" [^>]*>#', "<meta property=\"og:image\" content=\"{$img}\" />");
+                $set('#<meta name="twitter:image"[^>]*>#', "<meta name=\"twitter:image\" content=\"{$img}\" />");
+                $set('#<meta property="og:image:alt"[^>]*>#', '<meta property="og:image:alt" content="'.e((string) $seo->imageAlt).'" />');
+                if ($seo->image !== Seo::defaultImage()) { // the real size isn't known: leave it out
+                    $html = preg_replace('#\s*<meta property="og:image:(width|height)"[^>]*>#', '', $html);
+                }
+            }
+            if ($seo->canonical) {
+                $set('#<link rel="canonical"[^>]*>#', '<link rel="canonical" href="'.e($seo->canonical).'" /><meta property="og:url" content="'.e($seo->canonical).'" />');
+            }
+            $set('#<meta name="robots"[^>]*>#', '<meta name="robots" content="'.($seo->index ? 'index, follow' : 'noindex, follow').'" />');
+        }
+        $at = stripos($html, '</head>');
+        $html = $at === false ? $html : substr_replace($html, $scripts, $at, 0);
+
+        if ($seo?->html && $isShell) {
+            $html = preg_replace_callback('#<div id="root"></div>#', fn () => '<div id="root" data-server="seo"><main class="container section seo-content">'.$seo->html.'</main></div>', $html, 1);
+        }
+
+        return $html;
     }
 }

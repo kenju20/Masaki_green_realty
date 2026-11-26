@@ -77,7 +77,9 @@ class PublicListingsApiTest extends TestCase
         $this->getJson('/api/properties')->assertJsonPath('meta.total', 2);
         // a sold listing still opens by its address, marked not available
         $this->getJson("/api/properties/{$sold->slug}")->assertOk()->assertJsonPath('property.available', false)->assertJsonPath('property.availability', 'sold');
-        foreach ([$deleted, $suspendedAgents, Property::where('publication', 'draft')->first()] as $hidden) {
+        // deleted after being listed: "gone" with similar listings (B14, DEC-116)
+        $this->getJson("/api/properties/{$deleted->slug}")->assertStatus(410)->assertJsonPath('gone', true)->assertJsonStructure(['similar']);
+        foreach ([$suspendedAgents, Property::where('publication', 'draft')->first()] as $hidden) {
             $this->getJson("/api/properties/{$hidden->slug}")->assertNotFound();
         }
     }

@@ -24,7 +24,12 @@ const app = (
 )
 
 const root = document.getElementById('root')
-if (root.hasChildNodes()) {
+if (root.dataset.server === 'seo') {
+  // Laravel's readable version of a database page for search engines (B14): drawn fresh by React.
+  root.replaceChildren()
+  delete root.dataset.server
+  createRoot(root).render(app)
+} else if (root.hasChildNodes()) {
   // A pre-rendered page (F16): take over the finished HTML instead of drawing it again.
   // If it ever differs from what the browser would draw (e.g. a "New" badge that expired
   // since the release was built), React quietly draws the page fresh, the same as
