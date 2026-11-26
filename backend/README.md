@@ -44,6 +44,21 @@ php artisan test                  # run the tests
 - Sign-in locks for a minute after 5 failed attempts (per email and IP). Passwords need at least 10 characters. Clients must verify their email before signing in.
 - Staff sign-ins and password resets are written to `activity_log`.
 
+## Agents (B4, DEC-014, DEC-041, DEC-086, DEC-087)
+
+| What | Where |
+| --- | --- |
+| Apply (React page in F21) | `POST /api/agent-applications` (multipart: name, email, phone, photo, bio, areas, specialty, accept_terms) |
+| "More info needed" update (private link) | `GET`/`POST /api/agent-applications/{id}?expires=…&signature=…`; link `/become-an-agent/update/{id}` |
+| Public profile (React in F22) | `GET /api/agents/{slug}`: only the details the admin allows |
+| Admin review | `/admin/agents/applications` (Super admin, Admin) |
+| Admin agents | `/admin/agents`: website details per agent, suspend, reactivate |
+
+- Every status change emails the applicant (`App\Notifications\AgentApplicationUpdate`) and is written to `activity_log`.
+- Approval creates the `agent` user (no password), `agent_profiles` and `agent_display_settings`, then emails a set-password link (normal reset expiry; "Forgot password" on `/agent/login` works too).
+- Photos go to the `uploads` disk under `agents/applications/`.
+- Locally `LOG_LEVEL=warning` hides logged emails; use `LOG_LEVEL=debug` to see them in `storage/logs`.
+
 ## Public site (F15, DEC-047)
 
 The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `robots.txt`, `site.webmanifest`. These copies are git-ignored.

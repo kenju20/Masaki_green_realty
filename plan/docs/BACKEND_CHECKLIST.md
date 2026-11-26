@@ -46,12 +46,13 @@ Status: done, merged 2026-11-26 (PR #19, DEC-083).
 - [x] Permission checks through abilities and the `role:` middleware, tested per role (record-level policies for listings and leads arrive with their models in B5, B10)
 
 ## 4. Agents
-- [ ] Application form, basic details only (DEC-041): name, email, phone, photo, short bio, areas, specialty, agree to terms
-- [ ] Application statuses: Submitted, Under review, More info needed, Approved, Rejected; email at each change
-- [ ] Admin review queue: approve, reject with reason, request more info
-- [ ] Approval creates the agent account and sends a set-password email
-- [ ] Suspend / reactivate agent (listings hidden, not deleted)
-- [ ] Agent public profile; admin chooses which agent details show (DEC-019)
+Status: built, in review (branch `section/c-b4-agents`, DEC-086, DEC-087).
+- [r] Application form, basic details only (DEC-041): name, email, phone, photo, short bio, areas, specialty, agree to terms — JSON `POST /api/agent-applications` for the React page (F21). Required: name, email, phone, terms. Photo JPG/PNG/WebP ≤ 5 MB, stored as uploaded until B6. 5 per hour per visitor; no second open application or existing account
+- [r] Application statuses: Submitted, Under review, More info needed, Approved, Rejected; email at each change (sent for real from B11)
+- [r] Admin review queue: approve, reject with reason, request more info (private update link, DEC-087) — `/admin/agents/applications`
+- [r] Approval creates the agent account and sends a set-password email
+- [r] Suspend / reactivate agent (listings hidden, not deleted — the hiding is enforced with listings in B5)
+- [r] Agent public profile; admin chooses which agent details show, per agent (DEC-019, DEC-086) — `GET /api/agents/{slug}`; admin pages `/admin/agents`
 
 ## 5. Properties and approval
 - [ ] Property fields per Requirements §6.3 (8 groups), category-aware validation (no bedrooms on Land)

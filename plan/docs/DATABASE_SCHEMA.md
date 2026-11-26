@@ -31,7 +31,7 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 | Roles Super admin, Admin, Agent, Client; role never mass-assigned | `users.role` (enum), User model | DEC-015, DEC-016, DEC-028 |
 | First Super admin seeded with no password | `users.password` nullable; `SuperAdminSeeder` | DEC-082 |
 | Agents apply with basic details only; admin approves | `agent_applications` | DEC-014, DEC-041 |
-| Admin chooses which agent details show | `agent_display_settings` (per agent; site-wide default still open) | DEC-019 |
+| Admin chooses which agent details show | `agent_display_settings` (per agent; new agents: name, photo, bio shown) | DEC-019, DEC-086 |
 | Every listing approved before going live | `properties.publication`, `approved_by`, `approved_at`, `review_comment` | DEC-023 |
 | Address from details at upload, stable | `properties.slug` (unique) | DEC-047 |
 | Agent's price and currency are official; TZS or USD for now | `properties.price`, `currency` | DEC-021, DEC-075 (lawyer pending) |

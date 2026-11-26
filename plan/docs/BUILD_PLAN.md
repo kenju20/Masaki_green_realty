@@ -39,10 +39,10 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B2 Database and SQL files (32 tables incl. `newsletter_subscribers`; `price_display_options` incl. From and Price on request; schema.sql + seed.sql; DEC-082).
 - [x] B3 Login, roles and permissions (Super admin, Admin, Agent, Client; /admin/login and /agent/login; client API; DEC-083).
 - [x] F15 **Real page addresses** (DEC-047): replace `#` routes with normal URLs; Apache rewrite to the app; Laravel serves the React app. Per-page canonical; unknown addresses 404; `npm run build:release` (DEC-084).
-- [r] F16 **Pre-rendering** of public React pages (DEC-027) in the release build. All public pages, properties and articles; React server rendering, no new packages (DEC-085).
+- [x] F16 **Pre-rendering** of public React pages (DEC-027) in the release build. All public pages, properties and articles; React server rendering, no new packages (DEC-085).
 
 ## Phase C — Listings, agents and clients
-- [ ] B4 Agents (application, review, approval, suspend, public profile).
+- [r] B4 Agents (application, review, approval, suspend, public profile; DEC-086, DEC-087).
 - [ ] B5 Properties and approval. **Slug and URL created from the property details at upload** (category, bedrooms, area, reference), kept stable after publishing (DEC-047).
 - [ ] B6 Photos and videos (GD resize, WebP, size caps).
 - [ ] B7 Search and discovery API.
@@ -51,13 +51,13 @@ Safe to do first; the site stays a static build until Phase B.
 - [ ] F18 **Price display per listing** (DEC-051): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin.
 - [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061).
 - [ ] F20 **Client register and login** pages (DEC-033). Backend endpoints ready since B3 (`/api/auth/*`).
-- [ ] F21 **Become an agent** application page (DEC-014, DEC-041).
-- [ ] F22 Agent details on the property page, as admin allows (DEC-019).
+- [ ] F21 **Become an agent** application page (DEC-014, DEC-041). Backend ready since B4 (`/api/agent-applications`, update page `/become-an-agent/update/{id}`, DEC-087).
+- [ ] F22 Agent details on the property page, as admin allows (DEC-019). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).
 
 ## Phase D — Enquiries, emails, languages, newsletter
 - [ ] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049).
 - [ ] B11 Emails (SMTP via info@; templates).
-- [ ] B12 Scheduled jobs (rate update, email queue, clean-up) + fallbacks.
+- [ ] B12 Scheduled jobs (rate update, email queue, clean-up incl. rejected agent applications after 1 month, DEC-088) + fallbacks.
 - [ ] B9 Multilingual groundwork (DEC-040, DEC-063): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
 - [ ] F23 Enquiry and contact forms send to the backend (DEC-011); WhatsApp stays as click-to-chat (DEC-038).
 - [ ] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052).

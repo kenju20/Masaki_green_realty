@@ -36,3 +36,5 @@ Thumbs.db
 /public/mstile-150x150.png
 /public/site.webmanifest
 /public/images/brand/og-image-*
+# Local uploads (on the server: public_html/uploads, backed up separately)
+/public/uploads

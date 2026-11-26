@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\AgentApplicationController;
+use App\Http\Controllers\Api\AgentProfileController;
 use App\Http\Controllers\Api\ClientAuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,3 +25,9 @@ Route::prefix('auth')->group(function () {
         Route::post('logout', [ClientAuthController::class, 'logout']);
     });
 });
+
+// Agents (B4): applications from the React "Become an agent" page (F21) and public profiles (F22)
+Route::post('agent-applications', [AgentApplicationController::class, 'store'])->middleware('throttle:5,60');
+Route::get('agent-applications/{application}', [AgentApplicationController::class, 'show'])->whereNumber('application')->middleware('throttle:20,1');
+Route::post('agent-applications/{application}', [AgentApplicationController::class, 'update'])->whereNumber('application')->middleware('throttle:5,60');
+Route::get('agents/{slug}', [AgentProfileController::class, 'show'])->where('slug', '[a-z0-9-]+');
