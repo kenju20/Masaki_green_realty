@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done) |
 | Section | B11 Emails |
-| Status | in review (pull request on `section/d-b11-emails`) |
+| Status | in review (PR #34 on `section/d-b11-emails`) |
 | Next | B12 Scheduled jobs, after B11 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -47,7 +47,7 @@ Status values: planned · in progress · in review · done.
 | C | F21 Become an agent page | done (merged 2026-11-26) | section/c-f21-become-agent, PR #31 | DEC-102 |
 | C | F22 Agent details on the property page | done (merged 2026-11-26) | section/c-f22-agent-details, PR #32 | DEC-103. Phase C complete |
 | D | B10 Enquiries and leads | done (merged 2026-11-26) | section/d-b10-enquiries, PR #33 | DEC-104 |
-| D | B11 Emails | in review | section/d-b11-emails | DEC-105 |
+| D | B11 Emails | in review | section/d-b11-emails, PR #34 | DEC-105 |
 | D–E | F23–F26, B9, B12–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
