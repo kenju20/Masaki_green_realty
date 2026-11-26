@@ -20,20 +20,21 @@ Status key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · *
 ---
 
 ## 1. Project setup
-Status: built, in review (branch `section/b-b1-laravel-setup`, DEC-081).
-- [r] Laravel 13 (PHP 8.3–8.5) in `backend/`; Composer targets PHP 8.3 so `vendor/` runs on 8.5
-- [r] `.env.example` with every setting (no secrets), production defaults (`APP_DEBUG=false`), checked by a test
-- [r] App runs from `public_html` with code outside it: `index.php` sets the public path to its own folder (DEPLOYMENT.md §2.2)
-- [r] Uploads saved to `public_html/uploads` through the `uploads` disk and `UPLOADS_PATH` (no `storage:link`)
-- [r] Error logging to daily files (14 days), no error details shown to visitors (tested)
-- [r] Docs created: backend/README.md, DATABASE_SCHEMA.md (placeholder until B2), TASK_TRACKER.md, KNOWN_ISSUES.md
+Status: done, merged 2026-11-26 (PR #17, DEC-081).
+- [x] Laravel 13 (PHP 8.3–8.5) in `backend/`; Composer targets PHP 8.3 so `vendor/` runs on 8.5
+- [x] `.env.example` with every setting (no secrets), production defaults (`APP_DEBUG=false`), checked by a test
+- [x] App runs from `public_html` with code outside it: `index.php` sets the public path to its own folder (DEPLOYMENT.md §2.2)
+- [x] Uploads saved to `public_html/uploads` through the `uploads` disk and `UPLOADS_PATH` (no `storage:link`)
+- [x] Error logging to daily files (14 days), no error details shown to visitors (tested)
+- [x] Docs created: backend/README.md, DATABASE_SCHEMA.md (placeholder until B2), TASK_TRACKER.md, KNOWN_ISSUES.md
 
 ## 2. Database and SQL files
-- [ ] Migrations for every table (users, roles, agent_applications, agent_profiles, agent_display_settings, properties, property_translations, property_images, property_videos, categories, amenities, locations, price_display_options, enquiries, enquiry_notes, exchange_rates, pages, page_translations, blog_posts, blog_categories, tags, testimonials, team_members, settings, activity_log, jobs, password_resets)
-- [ ] Seed data: 9 categories, amenities, 5 availability statuses, enquiry statuses, price display options (Fixed, Negotiable, Slightly negotiable), locations, site settings, first Super admin
-- [ ] Export `schema.sql` + `seed.sql` for MariaDB 10.11 (DEC-022)
-- [ ] Process for `upgrade-<version>.sql` on every later release
-- [ ] DATABASE_SCHEMA.md written
+Status: built, in review (branch `section/b-b2-database`, DEC-082).
+- [r] Migrations for every table: 32 tables (docs/DATABASE_SCHEMA.md). Uses Laravel's `password_reset_tokens`; adds `property_amenity`, `post_tag`, `job_batches`, `failed_jobs`, `newsletter_subscribers`. No `sessions`/`cache` tables (files, DEC-081)
+- [r] Seed data: 9 categories, 16 amenities, 11 locations, 5 price display options, 11 site settings, first Super admin (no password). Availability, publication, application and enquiry statuses are fixed lists (enums) in the tables
+- [r] `schema.sql` + `seed.sql` for MariaDB 10.11 in `backend/database/sql/`, built by `build-sql.sh`; tested by importing into a fresh MariaDB 10.11 database
+- [r] Process for `upgrade-<version>.sql`: `backend/database/sql/README.md`
+- [r] DATABASE_SCHEMA.md written
 
 ## 3. Login, roles and permissions
 - [ ] Roles: Super admin, Admin, Agent, Client (DEC-015, DEC-016)

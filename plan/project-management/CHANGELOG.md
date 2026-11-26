@@ -2,7 +2,15 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B1 Laravel setup — in review)
+## 2026-11-26 (B2 database — in review)
+- B1 merged into main (PR #17).
+- DEC-082 recorded as a default to confirm at merge (Super admin seeded with no password as admin@; 11 search areas).
+- Built B2 on branch `section/b-b2-database` (DEC-022): 6 new migrations plus the adjusted users migration (role, status, phone, last login, nullable password; sessions and cache tables removed per DEC-081) — 32 tables, 283 columns, foreign keys and indexes. Seeders for categories (9), amenities (16), locations (11), price display options (5), settings (11), first Super admin; safe to run twice. User model: role never mass-assigned.
+- `backend/database/sql/build-sql.sh` builds `schema.sql` (no DROP TABLE lines) and `seed.sql` (no passwords) from a throw-away MariaDB 10.11 database; both committed and tested by importing into a fresh MariaDB 10.11 database. `backend/database/sql/README.md` explains rebuilding and writing `upgrade-<version>.sql`.
+- docs/DATABASE_SCHEMA.md written (generated from MariaDB and annotated). DEPLOYMENT.md §1, §2.5 (import paths, checks, no-drop protection) and §2.9 (setting the Super admin password) updated.
+- Tests: 14 passing (adds tables, key columns, seeders, Super admin without password, role mass-assignment, SQL files up to date and safe).
+
+## 2026-11-26 (B1 Laravel setup — merged)
 - F14 merged into main (PR #16). **Phase A complete.**
 - Approved DEC-081 (Laravel 13 in `backend/` of this repo, Composer targets PHP 8.3, public path from `index.php`, uploads disk, file sessions/cache until B2).
 - Built B1 on branch `section/b-b1-laravel-setup`: Laravel 13.44 app; starter extras removed (welcome page, Vite/npm files, and the starter's own AGENTS.md/CLAUDE.md, since the repo-root AGENTS.md is the only rulebook). `.env.example` rewritten with production defaults and no secrets (MariaDB, SMTP via info@, database queue, daily logs, Africa/Dar_es_Salaam, uploads path). `public/index.php` sets the public folder to its own directory; new `uploads` disk writes to `UPLOADS_PATH` (public_html/uploads). Health check at /up kept. Tests: 7 passing (health, no welcome page, errors hidden and logged, uploads disk, .env.example safety, index.php public path).

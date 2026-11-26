@@ -35,8 +35,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F14 **Contact details**: show only info@ (DEC-049); the contact form gets a "What is this about?" choice (Sales, Rentals, Management, Support, General) used for routing in Phase D. Option B: 7 visitor-friendly choices kept and mapped to mailboxes (DEC-080).
 
 ## Phase B — Backend foundation + indexable addresses
-- [r] B1 Project setup (Laravel 13 in `backend/`, `.env.example`, public_html layout, logging, README; DEC-081).
-- [ ] B2 Database and SQL files (all tables incl. `newsletter_subscribers`; `price_display_options` incl. From and Price on request).
+- [x] B1 Project setup (Laravel 13 in `backend/`, `.env.example`, public_html layout, logging, README; DEC-081).
+- [r] B2 Database and SQL files (32 tables incl. `newsletter_subscribers`; `price_display_options` incl. From and Price on request; schema.sql + seed.sql; DEC-082).
 - [ ] B3 Login, roles and permissions (Super admin, Admin, Agent, Client).
 - [ ] F15 **Real page addresses** (DEC-047): replace `#` routes with normal URLs; Apache rewrite to the app; Laravel serves the React app.
 - [ ] F16 **Pre-rendering** of public React pages (DEC-027) in the release build.
