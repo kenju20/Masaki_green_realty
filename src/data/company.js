@@ -96,6 +96,7 @@ export const ENQUIRY_TYPES = [
   'Property management',
   'Investment advice',
   'General enquiry',
+  'Help with this website or my account', // support@ (DEC-108)
 ]
 
 // Where each choice is routed when the backend sends enquiries (B10, F23; DEC-049, DEC-080).
@@ -109,6 +110,7 @@ export const ENQUIRY_ROUTES = {
   'Property management': 'management',
   'Investment advice': 'sales',
   'General enquiry': 'general',
+  'Help with this website or my account': 'support',
 }
 // Property-page enquiries have no choice: they are routed by the listing type
 export const PROPERTY_ROUTES = { sale: 'sales', rent: 'rentals' }

@@ -68,7 +68,7 @@ Passwords are **never** written in docs, code, Git or chat logs. On the server t
 Admin sees all leads in the dashboard regardless of email routing (DEC-017).
 
 ### 5.1 "What is this about?" choices on the contact and service forms (DEC-080)
-The form keeps the 7 visitor-friendly choices; each has a route key in `src/data/company.js` (`ENQUIRY_ROUTES`). The backend maps the key to the mailbox (B10). Addresses are never shown on the website (DEC-049).
+The form has 8 visitor-friendly choices (7 from DEC-080, plus support@ from DEC-108); each has a route key in `src/data/company.js` (`ENQUIRY_ROUTES`). The backend maps the key to the mailbox (B10). Addresses are never shown on the website (DEC-049).
 
 | Visitor's choice | Route key | Mailbox |
 | --- | --- | --- |
@@ -79,6 +79,7 @@ The form keeps the 7 visitor-friendly choices; each has a route key in `src/data
 | Property management | management | management@ |
 | Investment advice | sales | sales@ |
 | General enquiry (incl. consultation, legal inputs, joint ventures, marketing opportunities) | general | info@ |
+| Help with this website or my account (DEC-108) | support | support@ |
 | Property page enquiry, For Sale / For Rent (no choice shown) | sales / rentals (`PROPERTY_ROUTES`) | sales@ / rentals@, copy to the listing's agent |
 
-support@ has no choice yet: adding "Help with this website or my account" is an open question for the owner (PROGRESS.md).
+Since F23 the forms send to the backend (`POST /api/enquiries`), which stores the lead and emails the mailbox (B10, B11).

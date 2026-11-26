@@ -9,7 +9,7 @@ Status: open · in progress · done · blocked.
 | T-002 | cPanel checks: Cron Jobs available, disk/inode limits, PHP extensions | B11, B12 | Kennedy | open | PND-003; list in DEPLOYMENT.md §2.1 |
 | T-003 | Lawyer's advice on USD listing prices (GN 198 of 2025) | B8, F18, F19 | Kennedy | done (go-ahead, DEC-095); please share the written advice for the file | DEC-075 |
 | T-004 | PDPC registration number; hosting server country; create legal@ mailbox | F8, B18 | Kennedy | open | DEC-077 |
-| T-005 | Decide the support@ enquiry choice | F23 | Kennedy | open | DEC-080 |
+| T-005 | Decide the support@ enquiry choice | F23 | Kennedy | done: added "Help with this website or my account" (DEC-108); make sure someone reads support@ | DEC-080 |
 | T-006 | Final test of the backend on PHP 8.5 (test subdomain) | B20 | Developer | open | Local tests run on PHP 8.3 (DEC-081) |
 | T-007 | Confirm the Super admin email and whether to seed more search areas | B2 | Kennedy | done | Confirmed by merging B2 (DEC-082) |
 | T-009 | Delete rejected agent applications and photos 1 month after rejection (job), and add this to the Privacy Policy | B12, F21 | Developer | done: Privacy Policy line in F21; `applications:clean` daily in B12 (DEC-106) | DEC-088 |
