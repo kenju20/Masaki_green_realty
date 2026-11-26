@@ -43,21 +43,30 @@ async function csrfCookie() {
 
 /** POST/PUT JSON to /api<path>. Throws ApiError with `errors` for 422 answers. */
 export async function apiSend(method, path, body = {}, retried = false) {
+  return send(method, path, JSON.stringify(body), { 'Content-Type': 'application/json' }, retried)
+}
+
+/** POST a form with files (FormData), e.g. the agent application photo (F21). */
+export async function apiSendForm(path, formData) {
+  return send('POST', path, formData, {}, false)
+}
+
+async function send(method, path, body, extraHeaders, retried) {
   if (!xsrf()) await csrfCookie().catch(() => {})
   let res
   try {
     res = await fetch(`/api${path}`, {
       method,
       credentials: 'same-origin',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf() || '' },
-      body: JSON.stringify(body),
+      headers: { Accept: 'application/json', ...extraHeaders, 'X-XSRF-TOKEN': xsrf() || '' },
+      body,
     })
   } catch {
     throw new ApiError(0, 'We could not reach the server. Check your connection and try again.')
   }
   if (res.status === 419 && !retried) { // security cookie expired: get a new one and try once more
     await csrfCookie().catch(() => {})
-    return apiSend(method, path, body, true)
+    return send(method, path, body, extraHeaders, true)
   }
   const data = await res.json().catch(() => null)
   if (!res.ok) {

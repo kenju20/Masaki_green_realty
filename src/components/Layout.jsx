@@ -119,6 +119,7 @@ export function Footer() {
               <li><Link to="/insights">Insights</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/become-an-agent">Become an agent</Link></li>
             </ul>
           </div>
           <div>

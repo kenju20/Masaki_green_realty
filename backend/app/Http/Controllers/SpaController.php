@@ -23,6 +23,7 @@ class SpaController extends Controller
         '#^property/[a-z0-9-]+$#',
         '#^insights/[a-z0-9-]+$#',
         '#^account(/(login|register|forgot-password|reset-password))?$#', // client accounts (F20)
+        '#^become-an-agent(/update/[0-9]+)?$#', // agent applications (F21)
     ];
 
     /** Areas that are never the React site: their unknown addresses get a plain 404. */

@@ -869,3 +869,13 @@ a.cinfo:hover { border-color: var(--green); }
 .icon-btn .dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); border: 2px solid #fff; }
 .nav-account { display: none; }
 @media (max-width: 1000px) { .nav.open .nav-account, .nav .nav-account { display: block; } }
+
+/* Become an agent (F21) */
+.agent-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: start; }
+@media (max-width: 900px) { .agent-layout { grid-template-columns: 1fr; } }
+.agent-narrow { max-width: 720px; }
+.agent-steps { padding-left: 1.2rem; display: grid; gap: .8rem; color: var(--ink, #1f2a37); }
+.acc-small.left { text-align: left; }
+.agent-note { margin-bottom: 1rem; }
+.photo-pick { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.photo-pick img, .photo-empty { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; background: var(--soft, #f4f7fa); display: grid; place-items: center; color: var(--muted); }
