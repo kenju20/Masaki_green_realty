@@ -15,9 +15,16 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('phone', 30)->nullable();
+            // Roles: DEC-015, DEC-016, DEC-028 (Super admin only: admin users, settings, deletions)
+            $table->enum('role', ['super_admin', 'admin', 'agent', 'client'])->default('client')->index();
+            // Suspended agents keep their data; their listings are hidden (B4)
+            $table->enum('status', ['active', 'suspended'])->default('active');
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            // Nullable: the first Super admin is seeded without a password (set via reset, DEC-082)
+            $table->string('password')->nullable();
             $table->rememberToken();
+            $table->timestamp('last_login_at')->nullable();
             $table->timestamps();
         });
 
@@ -27,14 +34,7 @@ return new class extends Migration
             $table->timestamp('created_at')->nullable();
         });
 
-        Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->foreignId('user_id')->nullable()->index();
-            $table->string('ip_address', 45)->nullable();
-            $table->text('user_agent')->nullable();
-            $table->longText('payload');
-            $table->integer('last_activity')->index();
-        });
+        // Sessions use files, not the database (DEC-081)
     }
 
     /**
@@ -44,6 +44,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');
-        Schema::dropIfExists('sessions');
     }
 };

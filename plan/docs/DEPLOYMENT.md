@@ -15,9 +15,9 @@ Each release is one zip file, built on a development computer, plus SQL files:
 | Item | Contents |
 | --- | --- |
 | `masaki-app.zip` | The full Laravel app **including the `vendor` folder** (no Composer on the server) and the built React frontend inside Laravel's `public` folder |
-| `database/schema.sql` | Full database structure (first install only) |
-| `database/seed.sql` | Starting data: 9 property categories, amenities, availability statuses, enquiry statuses, site settings, first Super admin account |
-| `database/upgrade-<version>.sql` | Changes since the previous release (updates only) |
+| `database/sql/schema.sql` | Full database structure, 32 tables (first install only). Has no `DROP TABLE` lines |
+| `database/sql/seed.sql` | Starting data: 9 categories, 16 amenities, 11 search areas, 5 price display options, site settings, first Super admin (no password, DEC-082). Statuses are fixed lists in the table structure |
+| `database/sql/upgrade-<version>.sql` | Changes since the previous release (updates only; process in `backend/database/sql/README.md`) |
 | `.env.example` | Settings template, with no real passwords |
 | `RELEASE_NOTES.md` | What changed and any special steps |
 
@@ -25,7 +25,7 @@ Build steps on the development computer (done by the developer, not on the serve
 1. In `backend/`: `composer install --no-dev --optimize-autoloader` (Composer targets PHP 8.3, so the `vendor` folder runs on the server's PHP 8.5; Laravel 13 supports PHP 8.3–8.5).
 2. Build the React frontend (repo root) into Laravel's `public/` and generate the pre-rendered static pages (DEC-027; F15, F16).
 3. `masaki-app.zip` = the contents of `backend/` (with `vendor`), not the repo root and not the `plan/` folder.
-4. Export `schema.sql`, `seed.sql` and the upgrade file for MariaDB 10.11.
+4. Export `schema.sql` and `seed.sql` with `bash database/sql/build-sql.sh` (local MariaDB 10.11), and write the upgrade file (`backend/database/sql/README.md`).
 5. Do **not** include `.env`, `storage/logs/*`, cached config, `node_modules` or source maps.
 
 ---
@@ -60,8 +60,9 @@ There is no SSH, so `php artisan storage:link` can't be run. Instead, the app sa
 
 ### 2.5 Database
 1. cPanel > Databases > **MySQL Databases**: create a database (e.g. `CPUSER_masaki`) and a user with a strong password; add the user to the database with **All Privileges**.
-2. cPanel > **phpMyAdmin**: select the database > Import > `schema.sql`, then Import > `seed.sql`.
-3. Never import `schema.sql` again on a live site: it would wipe data.
+2. cPanel > **phpMyAdmin**: select the database > Import > `masaki-app/database/sql/schema.sql`, then Import > `masaki-app/database/sql/seed.sql` (download them from File Manager first, or upload them from the release). Character set: utf8mb4.
+3. Check: the database shows 32 tables, and `users` has one row (`admin@masakigreenrealty.co.tz`, role `super_admin`, empty password).
+4. Never import `schema.sql` again on a live site. It has no `DROP TABLE` lines, so a second import stops with "table already exists" instead of wiping data; if you see that error, stop: the tables are already there.
 
 ### 2.6 Settings file (.env)
 1. In `masaki-app`, copy `.env.example` to `.env` and edit it in File Manager:
@@ -104,8 +105,11 @@ What the schedule runs (set in the code):
 - Emails are sent immediately when the enquiry or status change happens instead of being queued (slightly slower page response).
 
 ### 2.9 First login and checks
-1. Open `https://masakigreenrealty.co.tz/admin` and log in with the Super admin account from the release notes. **Change the password immediately.**
-2. Run this checklist:
+1. **Give the Super admin a password (DEC-082).** The seeded account `admin@masakigreenrealty.co.tz` has no password, because the repository is public.
+   - Once emails work (B11): open the login page, choose **Forgot password**, and follow the email sent to admin@.
+   - Before emails work: the developer sends the installer a one-time password **privately** (never in Git, chat logs or release notes) together with its hash. In phpMyAdmin > `users` > edit the Super admin row, paste the hash into `password`, save. Log in and **change the password immediately**.
+2. Open `https://masakigreenrealty.co.tz/admin` and log in as the Super admin.
+3. Run this checklist:
    - [ ] Home, listings, a property page, blog, contact, FAQ and legal pages load over https
    - [ ] View page source of a property page: title, description and price are in the HTML (DEC-031)
    - [ ] Search, filters, comparison and PDF brochure work

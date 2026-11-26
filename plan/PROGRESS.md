@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | B — Backend foundation + indexable addresses (Phase A done) |
-| Section | B1 Project setup (Laravel) |
-| Status | in review (PR #17 on `section/b-b1-laravel-setup`) |
-| Next | B2 Database and SQL files, after B1 is approved and merged |
+| Section | B2 Database and SQL files |
+| Status | in review (pull request on `section/b-b2-database`) |
+| Next | B3 Login, roles and permissions, after B2 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -30,15 +30,15 @@ Status values: planned · in progress · in review · done.
 | A | F12 Code warnings | done (merged 2026-11-26) | section/a-f12-lint-warnings, PR #14 | DEC-054. 5 warnings → 0 |
 | A | F13 Newsletter placement | done (merged 2026-11-26) | section/a-f13-newsletter, PR #15 | DEC-052. Home section added; stays "coming soon" until F24 |
 | A | F14 Contact details + enquiry type | done (merged 2026-11-26) | section/a-f14-enquiry-type, PR #16 | DEC-049, DEC-080. Only info@ shown (legal@ on Privacy only) |
-| B | B1 Project setup (Laravel) | in review | section/b-b1-laravel-setup, PR #17 | DEC-026, DEC-081. Laravel 13 in backend/ |
-| B | B2 Database and SQL files | planned | | |
+| B | B1 Project setup (Laravel) | done (merged 2026-11-26) | section/b-b1-laravel-setup, PR #17 | DEC-026, DEC-081. Laravel 13 in backend/ |
+| B | B2 Database and SQL files | in review | section/b-b2-database | DEC-022, DEC-082. 32 tables; schema.sql + seed.sql tested on MariaDB 10.11 |
 | B | B3 Login, roles and permissions | planned | | |
 | B | F15 Real page addresses | planned | | |
 | B | F16 Pre-rendering | planned | | |
 | C–E | F17–F25, B4–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B1 (Packagist access allowed 2026-11-26).
+- None for B2.
 - **Legal (DEC-075):** Tanzania's foreign currency regulations (GN 198 of 2025) require prices in TZS; the plan allows USD. Owner to get a lawyer's advice. Blocks final wording in F9 and backend B8, F18, F19.
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
@@ -54,5 +54,7 @@ Status values: planned · in progress · in review · done.
 10. PDPC registration: is Masaki Green Realty Limited registered with the Personal Data Protection Commission? Registration number for the Privacy Policy.
 11. Hosting server country: if outside Tanzania, a PDPC permit may be needed for transfers abroad.
 12. Confirm the legal@ mailbox exists (DEC-077).
+14. Super admin email: admin@masakigreenrealty.co.tz used by default (DEC-082). Another address?
+15. Extra search areas to seed now, beyond the 11 from current listings (DEC-082)?
 13. Add an 8th enquiry choice "Help with this website or my account" routed to support@? (DEC-080 left it open; useful once client login exists, F20.)
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

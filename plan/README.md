@@ -5,8 +5,8 @@ This folder is the full plan for the Masaki Green Realty website: a company-run 
 **AI agents and developers: read [`../AGENTS.md`](../AGENTS.md) first.** Alex is the only person who approves decisions.
 
 ## Status (2026-11-26)
-- Planning: done. Decisions DEC-001 to DEC-081 approved.
-- Building: Phase A (frontend, F1–F14) done. Phase B started: B1 (Laravel setup) in review. Live status in [PROGRESS.md](PROGRESS.md).
+- Planning: done. Decisions DEC-001 to DEC-082 approved.
+- Building: Phase A (frontend, F1–F14) done. Phase B: B1 done, B2 (database) in review. Live status in [PROGRESS.md](PROGRESS.md).
 - Backend: planned, not started.
 
 ## Read in this order
@@ -40,7 +40,7 @@ plan/
 ```
 
 ## Still to write (during the build)
-PROJECT_REQUIREMENTS.md v1.2 (requirements updated with DEC-014 onwards). DATABASE_SCHEMA.md is a placeholder until B2. Started in B1: [project-management/TASK_TRACKER.md](project-management/TASK_TRACKER.md) and [project-management/KNOWN_ISSUES.md](project-management/KNOWN_ISSUES.md). Backend code: [`../backend/`](../backend/README.md) (DEC-081).
+PROJECT_REQUIREMENTS.md v1.2 (requirements updated with DEC-014 onwards). [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) written in B2 (32 tables). Started in B1: [project-management/TASK_TRACKER.md](project-management/TASK_TRACKER.md) and [project-management/KNOWN_ISSUES.md](project-management/KNOWN_ISSUES.md). Backend code: [`../backend/`](../backend/README.md) (DEC-081).
 
 ## Not in this repo
 - Passwords and API keys (they go only in `.env` on the server).
