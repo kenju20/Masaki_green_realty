@@ -92,3 +92,22 @@ export const ENQUIRY_TYPES = [
   'Investment advice',
   'General enquiry',
 ]
+
+// Every service the footer lists (DEC-056, DEC-057). The first four have full
+// content in SERVICES; the rest get their Services page sections in F5.
+export const SERVICE_LINKS = [
+  ...SERVICES.map(({ slug, name }) => ({ slug, name })),
+  { slug: 'consultation', name: 'Property Consultation' },
+  { slug: 'legal', name: 'Legal Inputs' },
+  { slug: 'joint-ventures', name: 'Joint Ventures' },
+  { slug: 'mortgage', name: 'Mortgage & Financing' },
+  { slug: 'marketing', name: 'Sales & Marketing' },
+]
+
+// Social media shown in the footer as icons only, with no links yet (DEC-057).
+export const SOCIAL = [
+  { icon: 'facebook', name: 'Facebook' },
+  { icon: 'instagram', name: 'Instagram' },
+  { icon: 'xsocial', name: 'X' },
+  { icon: 'linkedin', name: 'LinkedIn' },
+]

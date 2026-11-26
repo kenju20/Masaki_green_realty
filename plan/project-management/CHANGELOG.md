@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F1 logo set — in review)
+## 2026-11-26 (F2 footer — in review)
+- F1 merged into main (PR #2).
+- Built F2 on branch `section/a-f2-footer` (DEC-057): removed the Properties column; one Company column with About Us, all 9 services, Insights, FAQ and Contact (Contact newly added); social media icons (Facebook, Instagram, X, LinkedIn) under the brand text, not linked and not focusable. Footer is 3 columns on desktop, brand on its own row on tablets, 1 column on phones.
+- Added `SERVICE_LINKS` and `SOCIAL` to `src/data/company.js` and 4 social icons to `Icon.jsx`. The 5 new services only have names for now; their Services page sections come in F5.
+- Screenshots in plan/docs/build-evidence/f2/.
+
+## 2026-11-26 (F1 logo set — merged)
 - Approved DEC-066 (Kennedy approves on the owner's behalf), DEC-067 (header logo about 140 px wide, taller header), DEC-068 (section cycle: branch, pull request, PROGRESS.md, wait for merge).
 - Built F1 on branch `section/a-f1-logo-set`: header uses the transparent full-colour logo (WebP, 1x/2x), footer uses the all-white logo without the white box, print brochure uses the colour logo. Header height 84 → 104 px desktop, 74 → 100 px phones.
 - Added favicons, app icons, `site.webmanifest`, Windows tile tags and the social share image (`/images/brand/og-image-1200x630.jpg`) with Open Graph and Twitter tags in `index.html`.

@@ -8,16 +8,16 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F1 Logo set |
-| Status | in review (PR #2 on `section/a-f1-logo-set`) |
-| Next | F2 Footer, after F1 is approved and merged |
+| Section | F2 Footer |
+| Status | in review (pull request on `section/a-f2-footer`) |
+| Next | F3 Remove Google Maps links, after F2 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
 | Phase | Section | Status | Branch / PR | Notes |
 | --- | --- | --- | --- | --- |
-| A | F1 Logo set | in review | section/a-f1-logo-set, PR #2 | DEC-060, DEC-067 |
-| A | F2 Footer | planned | | Needs the full service list first (see question 1) |
+| A | F1 Logo set | done (merged 2026-11-26) | section/a-f1-logo-set, PR #2 | DEC-060, DEC-067 |
+| A | F2 Footer | in review | section/a-f2-footer | DEC-057. 5 new service links open the Services page top until F5 adds their sections |
 | A | F3 Remove Google Maps links | planned | | |
 | A | F4 Modern hero | planned | | Needs a hero image (question 2) |
 | A | F5 Services page | planned | | |
@@ -37,10 +37,10 @@ Status values: planned · in progress · in review · done.
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
 ## Questions for the owner (asked when each section comes up)
-1. F2/F5: add the full service list (about 9 services) before the footer links to it?
+1. F5: the 5 new service names in the footer (Property Consultation, Legal Inputs, Joint Ventures, Mortgage & Financing, Sales & Marketing) are short labels; F5 confirms the final wording.
 2. F4: which hero image — a real listing photo, or a new photo from the owner (stock needs a licence)?
 3. F10: convert photos to WebP once on the build machine (no new package), or add a Vite image plugin (new package)?
 4. F14: replace the 7 enquiry types with Sales, Rentals, Management, Support, General, or keep 7 and map each to a mailbox?
 5. F6: keep Mr. Mseba's bio exactly as written, including typos ("thepast", "an therefore", "United State"), or fix spacing and spelling only?
 6. F11: what is wrong with Insights today?
-7. Footer social icons (F2): which networks?
+7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.
