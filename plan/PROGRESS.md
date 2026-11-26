@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | F20 Client register and login pages |
-| Status | in review (pull request on `section/c-f20-client-accounts`) |
+| Status | in review (PR #30 on `section/c-f20-client-accounts`) |
 | Next | F21 Become an agent page, after F20 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -43,7 +43,7 @@ Status values: planned · in progress · in review · done.
 | C | F17 Site reads listings from the database | done (merged 2026-11-26) | section/c-f17-listings-api, PR #27 | DEC-098: listings only; articles, FAQ, pages in F26 after B13 |
 | C | F18 Price display per listing | done (merged 2026-11-26) | section/c-f18-price-display, PR #28 | DEC-099 (recommended options applied: no Fixed tag on cards; admin list) |
 | C | F19 Both prices: TZS and USD | done (merged 2026-11-26) | section/c-f19-both-prices, PR #29 | DEC-100 (full amounts on cards applied); FAQ, Terms and article wording drafts |
-| C | F20 Client register and login pages | in review | section/c-f20-client-accounts | DEC-101; also fixes shared rate-limit counters (B3) |
+| C | F20 Client register and login pages | in review | section/c-f20-client-accounts, PR #30 | DEC-101; also fixes shared rate-limit counters (B3) |
 | C–E | F21–F26, B9–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
