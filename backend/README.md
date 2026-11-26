@@ -59,6 +59,19 @@ php artisan test                  # run the tests
 - Photos go to the `uploads` disk under `agents/applications/`.
 - Locally `LOG_LEVEL=warning` hides logged emails; use `LOG_LEVEL=debug` to see them in `storage/logs`.
 
+## Listings (B5, DEC-023, DEC-089 to DEC-092)
+
+| Who | Where |
+| --- | --- |
+| Agents: own listings, add, edit, send for approval, change availability | `/agent/listings` |
+| Admins: all listings by status, add (company or for an agent), edit, approve / send back with a comment / archive, featured, SEO | `/admin/listings` |
+| Super admin: delete (soft delete) | `/admin/listings/{id}` (DELETE) |
+| Admins: categories, amenities, locations | `/admin/lists/{categories,amenities,locations}` |
+
+- `App\Models\Property`: reference `MGR-0009` onwards (1–8 kept for the real listings, B6), address `title-area-reference` fixed once published, `Property::public()` = published + not deleted + agent not suspended.
+- `App\Support\PropertyInput`: the form rules, including category rules from `Category::NOT_ALLOWED` (keyed by category slug, which never changes).
+- Agent edits to a live listing: availability only → applies at once; anything else → back to Pending review (hidden).
+
 ## Public site (F15, DEC-047)
 
 The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `robots.txt`, `site.webmanifest`. These copies are git-ignored.

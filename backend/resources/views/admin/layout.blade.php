@@ -16,9 +16,13 @@
     </header>
     <nav class="subnav" aria-label="Admin">
         <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>Dashboard</a>
+        <a href="{{ route('admin.listings.index') }}" @class(['on' => request()->routeIs('admin.listings.*')])>Listings</a>
         @can('manage-agents')
             <a href="{{ route('admin.agents.applications') }}" @class(['on' => request()->routeIs('admin.agents.application*', 'admin.agents.review')])>Agent applications</a>
             <a href="{{ route('admin.agents.index') }}" @class(['on' => request()->routeIs('admin.agents.index', 'admin.agents.show')])>Agents</a>
+        @endcan
+        @can('manage-content')
+            <a href="{{ route('admin.lists.index', 'categories') }}" @class(['on' => request()->routeIs('admin.lists.*')])>Lists</a>
         @endcan
     </nav>
     <main class="page wide">

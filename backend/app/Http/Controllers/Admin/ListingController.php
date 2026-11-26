@@ -1,0 +1,128 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Property;
+use App\Models\User;
+use App\Support\ActivityLog;
+use App\Support\ListingForm;
+use App\Support\PropertyInput;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+/**
+ * All listings for Super admins and Admins (B5): create (company listing or for an agent),
+ * edit any, approve, send back with a comment, archive, featured and SEO fields.
+ * Only a Super admin can delete (DEC-028). Admin edits keep the listing's status.
+ */
+class ListingController extends Controller
+{
+    public const ALLOWED = [
+        // Admins may also publish a draft directly: their approval is the review (DEC-023)
+        'approve' => ['draft', 'pending_review', 'archived'],
+        'send_back' => ['pending_review'],
+        'archive' => ['draft', 'pending_review', 'published'],
+    ];
+
+    public function index(Request $request): View
+    {
+        $status = array_key_exists((string) $request->query('status'), Property::PUBLICATION) ? $request->query('status') : 'pending_review';
+        $q = Property::with('translations', 'location', 'category', 'agent')->where('publication', $status)->latest('updated_at');
+        if ($search = trim((string) $request->query('q'))) {
+            $q->where(fn ($w) => $w->where('reference', 'like', "%{$search}%")
+                ->orWhereHas('translations', fn ($t) => $t->where('title', 'like', "%{$search}%")));
+        }
+
+        return view('admin.listings.index', [
+            'listings' => $q->paginate(25)->withQueryString(),
+            'status' => $status,
+            'counts' => Property::selectRaw('publication, count(*) as n')->groupBy('publication')->pluck('n', 'publication'),
+            'search' => $search,
+        ]);
+    }
+
+    public function create(): View
+    {
+        return view('admin.listings.form', ListingForm::data(new Property(['availability' => 'available', 'currency' => 'TZS', 'transaction' => 'sale']), true));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $in = PropertyInput::from($request, true);
+        $agent = $in->admin['agent_id'] ? User::find($in->admin['agent_id']) : null;
+        $p = Property::createWith($in->details, $in->text, $in->amenities, $agent, $request->user(), 'draft');
+        $in->applyTo($p); // featured and SEO fields
+        ActivityLog::record($request->user(), 'property.created', $p, ['reference' => $p->reference]);
+
+        return redirect()->route('admin.listings.edit', $p)->with('status', "Draft {$p->reference} saved. Approve it to publish.");
+    }
+
+    public function edit(Property $listing): View
+    {
+        return view('admin.listings.form', ListingForm::data($listing->load('translations', 'amenities', 'agent', 'creator', 'approver'), true));
+    }
+
+    public function update(Request $request, Property $listing): RedirectResponse
+    {
+        $in = PropertyInput::from($request, true, $listing);
+        $in->applyTo($listing);
+        ActivityLog::record($request->user(), 'property.updated', $listing);
+
+        return back()->with('status', 'Listing saved.');
+    }
+
+    public function approve(Request $request, Property $listing): RedirectResponse
+    {
+        $this->allow($listing, 'approve');
+        $from = $listing->publication;
+        $listing->publication = 'published';
+        $listing->review_comment = null;
+        $listing->approved_by = $request->user()->id;
+        $listing->approved_at = now();
+        $listing->published_at ??= now(); // the web address is fixed from now on (DEC-047)
+        $listing->save();
+        ActivityLog::record($request->user(), 'property.approved', $listing, ['from' => $from]);
+
+        return back()->with('status', "{$listing->reference} is published.");
+    }
+
+    public function sendBack(Request $request, Property $listing): RedirectResponse
+    {
+        $this->allow($listing, 'send_back');
+        $data = $request->validate(['comment' => ['required', 'string', 'max:2000']]);
+        $listing->publication = 'draft';
+        $listing->review_comment = $data['comment'];
+        $listing->save();
+        ActivityLog::record($request->user(), 'property.sent_back', $listing);
+
+        return back()->with('status', "{$listing->reference} sent back with your comment.");
+    }
+
+    public function archive(Request $request, Property $listing): RedirectResponse
+    {
+        $this->allow($listing, 'archive');
+        $from = $listing->publication;
+        $listing->publication = 'archived';
+        $listing->save();
+        ActivityLog::record($request->user(), 'property.archived', $listing, ['from' => $from]);
+
+        return back()->with('status', "{$listing->reference} archived (hidden from the site).");
+    }
+
+    /** Super admin only (DEC-028). Soft delete: hidden everywhere, recoverable from the database. */
+    public function destroy(Request $request, Property $listing): RedirectResponse
+    {
+        $listing->delete();
+        ActivityLog::record($request->user(), 'property.deleted', $listing, ['reference' => $listing->reference]);
+
+        return redirect()->route('admin.listings.index')->with('status', "{$listing->reference} deleted.");
+    }
+
+    private function allow(Property $listing, string $action): void
+    {
+        abort_unless(in_array($listing->publication, self::ALLOWED[$action], true), 409,
+            'This action is not available for a listing that is '.strtolower($listing->publicationLabel()).'.');
+    }
+}

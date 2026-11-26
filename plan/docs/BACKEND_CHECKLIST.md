@@ -46,24 +46,26 @@ Status: done, merged 2026-11-26 (PR #19, DEC-083).
 - [x] Permission checks through abilities and the `role:` middleware, tested per role (record-level policies for listings and leads arrive with their models in B5, B10)
 
 ## 4. Agents
-Status: built, in review (branch `section/c-b4-agents`, DEC-086, DEC-087).
-- [r] Application form, basic details only (DEC-041): name, email, phone, photo, short bio, areas, specialty, agree to terms — JSON `POST /api/agent-applications` for the React page (F21). Required: name, email, phone, terms. Photo JPG/PNG/WebP ≤ 5 MB, stored as uploaded until B6. 5 per hour per visitor; no second open application or existing account
-- [r] Application statuses: Submitted, Under review, More info needed, Approved, Rejected; email at each change (sent for real from B11)
-- [r] Admin review queue: approve, reject with reason, request more info (private update link, DEC-087) — `/admin/agents/applications`
-- [r] Approval creates the agent account and sends a set-password email
-- [r] Suspend / reactivate agent (listings hidden, not deleted — the hiding is enforced with listings in B5)
-- [r] Agent public profile; admin chooses which agent details show, per agent (DEC-019, DEC-086) — `GET /api/agents/{slug}`; admin pages `/admin/agents`
+Status: done, merged 2026-11-26 (PR #22, DEC-086 to DEC-088).
+- [x] Application form, basic details only (DEC-041): name, email, phone, photo, short bio, areas, specialty, agree to terms — JSON `POST /api/agent-applications` for the React page (F21). Required: name, email, phone, terms. Photo JPG/PNG/WebP ≤ 5 MB, stored as uploaded until B6. 5 per hour per visitor; no second open application or existing account
+- [x] Application statuses: Submitted, Under review, More info needed, Approved, Rejected; email at each change (sent for real from B11)
+- [x] Admin review queue: approve, reject with reason, request more info (private update link, DEC-087) — `/admin/agents/applications`
+- [x] Approval creates the agent account and sends a set-password email
+- [x] Suspend / reactivate agent (listings hidden, not deleted — the hiding is enforced with listings in B5)
+- [x] Agent public profile; admin chooses which agent details show, per agent (DEC-019, DEC-086) — `GET /api/agents/{slug}`; admin pages `/admin/agents`
 
 ## 5. Properties and approval
-- [ ] Property fields per Requirements §6.3 (8 groups), category-aware validation (no bedrooms on Land)
-- [ ] Unique reference number and slug generation
-- [ ] Categories, amenities and locations managed by admin
-- [ ] Availability: Available, Reserved, Sold, Rented, Unavailable
-- [ ] Publication: Draft, Pending review, Published, Archived; **every listing approved by admin** (DEC-023), send back with comments
-- [ ] Price, currency (TZS or USD) and per-listing price display option (DEC-039)
-- [ ] Featured flag (admin only); SEO fields per listing
-- [ ] Translatable title and description (DEC-040)
-- [ ] Activity log of who created, edited, approved, archived
+Status: built, in review (branch `section/c-b5-properties`, DEC-089 to DEC-092).
+- [r] Property fields (category, sale/rent and term, location, price, currency, price display, bedrooms, bathrooms, building and land size, floors, amenities, English text and highlights), category-aware validation (DEC-092)
+- [r] Unique reference number (MGR-0009 onwards, DEC-091) and address from title + area + reference, fixed after first publishing (DEC-089)
+- [r] Categories, amenities and locations managed by admin (`/admin/lists/…`; switched off, never deleted)
+- [r] Availability: Available, Reserved, Sold, Rented, Unavailable; agents change it on live listings at once (DEC-090)
+- [r] Publication: Draft, Pending review, Published, Archived; **every listing approved by admin** (DEC-023), send back with comments; other edits to a live listing send it back for approval (DEC-090)
+- [r] Price, currency (TZS or USD) and per-listing price display option (DEC-039, DEC-051)
+- [r] Featured flag (admin only); SEO fields per listing (admin)
+- [r] Translatable title and description (DEC-040): English stored per language; other languages later (DEC-063)
+- [r] Activity log of who created, edited, submitted, approved, sent back, archived, deleted
+- [r] Public rule `Property::public()`: published, not deleted, agent not suspended (used by B7 and B14)
 
 ## 6. Photos and videos
 - [ ] Photo upload: type and size checks, resize and compress (GD), cover photo, order, captions, ALT text

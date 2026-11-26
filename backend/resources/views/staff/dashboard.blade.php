@@ -18,9 +18,11 @@
             <p>You are signed in as <strong>{{ str_replace('_', ' ', auth()->user()->role) }}</strong>.</p>
             <p>The {{ $area === 'agent' ? 'agent' : 'admin' }} dashboard is built in a later section (B15).</p>
             @if ($area === 'admin')
-                @can('manage-agents')
-                    <p><a href="{{ route('admin.agents.applications') }}">Agent applications</a> · <a href="{{ route('admin.agents.index') }}">Agents</a></p>
-                @endcan
+                <p><a href="{{ route('admin.listings.index') }}">Listings</a>
+                @can('manage-agents') · <a href="{{ route('admin.agents.applications') }}">Agent applications</a> · <a href="{{ route('admin.agents.index') }}">Agents</a>@endcan
+                @can('manage-content') · <a href="{{ route('admin.lists.index', 'categories') }}">Lists</a>@endcan</p>
+            @else
+                <p><a href="{{ route('agent.listings.index') }}">My listings</a> · <a href="{{ route('agent.listings.create') }}">Add a listing</a></p>
             @endif
         </div>
     </main>

@@ -33,7 +33,7 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 | Agents apply with basic details only; admin approves | `agent_applications` | DEC-014, DEC-041 |
 | Admin chooses which agent details show | `agent_display_settings` (per agent; new agents: name, photo, bio shown) | DEC-019, DEC-086 |
 | Every listing approved before going live | `properties.publication`, `approved_by`, `approved_at`, `review_comment` | DEC-023 |
-| Address from details at upload, stable | `properties.slug` (unique) | DEC-047 |
+| Address from details at upload, stable | `properties.slug` (unique): title + area + reference, fixed after first publishing | DEC-047, DEC-089 |
 | Agent's price and currency are official; TZS or USD for now | `properties.price`, `currency` | DEC-021, DEC-075 (lawyer pending) |
 | Per-listing price display | `price_display_options` (Fixed, Negotiable, Slightly negotiable, From, Price on request) | DEC-039, DEC-051 |
 | Translatable listing and page text; machine translations marked | `property_translations`, `page_translations` (`is_machine_translated`) | DEC-040, DEC-042, DEC-063 |
