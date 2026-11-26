@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | B — Backend foundation + indexable addresses (Phase A done) |
 | Section | F15 Real page addresses |
-| Status | in review (pull request on `section/b-f15-real-addresses`) |
+| Status | in review (PR #20 on `section/b-f15-real-addresses`) |
 | Next | F16 Pre-rendering, after F15 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -33,7 +33,7 @@ Status values: planned · in progress · in review · done.
 | B | B1 Project setup (Laravel) | done (merged 2026-11-26) | section/b-b1-laravel-setup, PR #17 | DEC-026, DEC-081. Laravel 13 in backend/ |
 | B | B2 Database and SQL files | done (merged 2026-11-26) | section/b-b2-database, PR #18 | DEC-022, DEC-082. 32 tables; schema.sql + seed.sql tested on MariaDB 10.11 |
 | B | B3 Login, roles and permissions | done (merged 2026-11-26) | section/b-b3-auth-roles, PR #19 | DEC-083. /admin/login, /agent/login, client API, Sanctum |
-| B | F15 Real page addresses | in review | section/b-f15-real-addresses | DEC-047, DEC-084. Laravel serves React; canonical per page; old # links not redirected |
+| B | F15 Real page addresses | in review | section/b-f15-real-addresses, PR #20 | DEC-047, DEC-084. Laravel serves React; canonical per page; old # links not redirected |
 | B | F16 Pre-rendering | planned | | |
 | C–E | F17–F25, B4–B20 | planned | | See BUILD_PLAN.md |
 
