@@ -66,7 +66,7 @@ php artisan test                  # run the tests
 | Agents: own listings, add, edit, send for approval, change availability | `/agent/listings` |
 | Admins: all listings by status, add (company or for an agent), edit, approve / send back with a comment / archive, featured, SEO | `/admin/listings` |
 | Super admin: delete (soft delete) | `/admin/listings/{id}` (DELETE) |
-| Admins: categories, amenities, locations | `/admin/lists/{categories,amenities,locations}` |
+| Admins: categories, amenities, locations, price display options | `/admin/lists/{categories,amenities,locations,price-display}` |
 
 - `App\Models\Property`: reference `MGR-0009` onwards (1–8 kept for the real listings, B6), address `title-area-reference` fixed once published, `Property::public()` = published + not deleted + agent not suspended.
 - `App\Support\PropertyInput`: the form rules, including category rules from `Category::NOT_ALLOWED` (keyed by category slug, which never changes).

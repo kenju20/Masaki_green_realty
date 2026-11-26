@@ -87,7 +87,7 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
     });
 
     Route::prefix('lists/{list}')->name('admin.lists.')->middleware('can:manage-content')
-        ->where(['list' => 'categories|amenities|locations'])->group(function () {
+        ->where(['list' => 'categories|amenities|locations|price-display'])->group(function () {
             Route::get('/', [ListsController::class, 'index'])->name('index');
             Route::post('/', [ListsController::class, 'store'])->name('store');
             Route::put('{id}', [ListsController::class, 'update'])->whereNumber('id')->name('update');
