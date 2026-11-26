@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B7 search API — in review)
+## 2026-11-26 (B8 currency — in review)
+- B7 merged into main (PR #25).
+- The lawyer gave the go-ahead on USD prices (DEC-095, closes DEC-075; K-004 resolved). Approved DEC-096 (exchange rate details).
+- Built B8 on branch `section/c-b8-currency`: Bank of Tanzania rate reader (USD average from the Exchange Rates page; misreads refused, last good rate kept); `rates:fetch` command; Super admin Exchange rate page (rate in use, history, Update now, manual entry, activity log); approximate price in the other currency in the listings API (`price.approx`) and `GET /api/exchange-rate`. `BOT_RATES_URL` in `.env.example`. No database changes.
+- Tests: 152 passing (9 new, with a copy of the bank's table layout). Real fetch not possible from the development workspace (K-016); the error path and manual entry checked in the browser.
+- Docs: backend README, DEPLOYMENT.md (§2.8, checklist), BACKEND_CHECKLIST §7 done / §8 in review, BUILD_PLAN (legal resolved, F19 follow-ups), PROGRESS, MASTER_CHECKLIST, TASK_TRACKER (T-003), PROJECT_SCOPE, KNOWN_ISSUES (K-004 resolved, K-015, K-016).
+
+## 2026-11-26 (B7 search API — merged)
 - B6 merged into main (PR #24).
 - Built B7 on branch `section/c-b7-search-api`: public read-only API — search with the React page's filter names (price only within a currency, DEC-009), sorting as the current site (each currency together, "on request" last), pagination with exact counts; one listing with photos, videos, amenities, allowed agent details and 3 similar; comparison of up to 4 listings; filter options with counts; rate limit. Agent public details moved into `AgentProfile::publicData()` (same output). No database changes, no decisions needed.
 - Tests: 143 passing (10 new). Spot checks on the local MariaDB with the 8 real listings.

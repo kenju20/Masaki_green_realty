@@ -10,7 +10,7 @@ IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (det
 ---
 
 ## Before building (open questions, see DECISIONS.md "Pending")
-- **Legal (DEC-075):** foreign currency regulations GN 198 of 2025 vs USD listing prices. Lawyer's advice needed before F9 wording is final and before B8, F18, F19.
+- ~~**Legal (DEC-075):** foreign currency regulations GN 198 of 2025 vs USD listing prices.~~ Resolved: the lawyer gave the go-ahead (DEC-095). Final price wording, the payment-currency FAQ answer and the hidden currency article follow in F19.
 - PND-003 cPanel: cron, disk/inode limits, PHP extensions. Affects B11, B12.
 - ~~"Fix insights and blog" (DEC-058)~~ Agent reviewed and proposed fixes; owner approved (DEC-079).
 
@@ -45,11 +45,11 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B4 Agents (application, review, approval, suspend, public profile; DEC-086, DEC-087).
 - [x] B5 Properties and approval. **Slug and URL created from the property details at upload** (category, bedrooms, area, reference), kept stable after publishing (DEC-047).
 - [x] B6 Photos and videos (GD resize, WebP, size caps; DEC-093, DEC-094). Also imports the 8 real listings MGR-0001 to MGR-0008 with their photos (DEC-091), and resizes agent photos (K-009).
-- [r] B7 Search and discovery API (`/api/properties`, compare, filters).
-- [ ] B8 Currency (Bank of Tanzania rate, approx. price, manual fallback).
+- [x] B7 Search and discovery API (`/api/properties`, compare, filters).
+- [r] B8 Currency (Bank of Tanzania rate, approx. price, manual fallback; DEC-095, DEC-096).
 - [ ] F17 Frontend reads listings, articles, FAQ and pages from the API (DEC-025). Sample listings and the preview banner hidden.
 - [ ] F18 **Price display per listing** (DEC-051): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin.
-- [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061).
+- [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061). Data ready since B8 (`price.approx`, `/api/exchange-rate`). Also: payment-currency FAQ answer, unhide the currency article (DEC-079), final price wording (DEC-095).
 - [ ] F20 **Client register and login** pages (DEC-033). Backend endpoints ready since B3 (`/api/auth/*`).
 - [ ] F21 **Become an agent** application page (DEC-014, DEC-041). Backend ready since B4 (`/api/agent-applications`, update page `/become-an-agent/update/{id}`, DEC-087).
 - [ ] F22 Agent details on the property page, as admin allows (DEC-019). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).

@@ -163,7 +163,7 @@ class PublicListingsApiTest extends TestCase
         $onRequest = $this->make(['price' => 5, 'opt' => 'on_request']);
 
         $card = collect($this->getJson('/api/properties')->json('data'))->firstWhere('reference', $p->reference);
-        $this->assertSame(['amount' => 650000000, 'currency' => 'TZS', 'display' => ['code' => 'negotiable', 'label' => 'Negotiable'], 'on_request' => false], $card['price']);
+        $this->assertSame(['amount' => 650000000, 'currency' => 'TZS', 'display' => ['code' => 'negotiable', 'label' => 'Negotiable'], 'on_request' => false, 'approx' => null], $card['price']); // no rate yet (B8)
         $this->assertSame('Photo 2', $card['cover']['alt']);
         $this->assertStringEndsWith('/uploads/properties/x/p2-800.webp', $card['cover']['url_800']);
         $this->assertSame(2, $card['photo_count']);

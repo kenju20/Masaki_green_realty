@@ -7,6 +7,7 @@ use App\Models\Amenity;
 use App\Models\Category;
 use App\Models\Location;
 use App\Models\Property;
+use App\Support\ExchangeRates;
 use App\Support\PropertyPresenter;
 use App\Support\PublicListings;
 use Illuminate\Http\JsonResponse;
@@ -112,5 +113,20 @@ class PropertyController extends Controller
             'availability' => collect(PublicListings::SEARCH_AVAILABILITY)->map(fn ($a) => ['value' => $a, 'label' => Property::AVAILABILITY[$a], 'count' => $props->where('availability', $a)->count()]),
             'sorts' => collect(PublicListings::SORTS)->map(fn ($l, $k) => ['value' => $k, 'label' => $l])->values(),
         ]);
+    }
+
+    /** The rate used for approximate prices (B8), for the site's currency note (F19). */
+    public function exchangeRate(): JsonResponse
+    {
+        $r = ExchangeRates::current();
+
+        return response()->json(['rate' => $r ? [
+            'base' => 'USD',
+            'quote' => 'TZS',
+            'rate' => (float) $r->rate,
+            'rate_date' => $r->rate_date->toDateString(),
+            'source' => $r->source,
+            'source_label' => $r->source === 'bot' ? 'Bank of Tanzania' : 'Masaki Green Realty',
+        ] : null]);
     }
 }
