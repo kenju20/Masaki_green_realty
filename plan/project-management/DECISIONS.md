@@ -102,6 +102,10 @@ Rules (from the original register):
 | DEC-086 | Agent details on the website (B4): set by an admin **per agent**. New agents start with name, photo and bio shown, phone and email hidden. Areas and specialty always show. If the name is hidden, "Masaki Green Realty agent" is shown | Approved | 2026-11-26 | Kennedy: "go recommended" (option 1A). Closes the open part of DEC-019 |
 | DEC-087 | "More info needed" (B4): the applicant gets an email with a private link (signed, works once, 14 days) to update their application in the React page; it then returns to Submitted | Approved | 2026-11-26 | Kennedy: "go recommended" (option 2A). React page in F21 |
 | DEC-088 | Rejected agent applications and their photos are deleted 1 month after rejection | Approved | 2026-11-26 | Kennedy: "make it 1 month". Clean-up job in B12; Privacy Policy wording added with the agent application page (F21) |
+| DEC-089 | Listing web address = title + area + reference, e.g. /property/5-bedroom-all-en-suite-house-mbezi-beach-mgr-0002; it follows the title until the listing is first published, then stays fixed | Approved | 2026-11-26 | Kennedy, B5 option 1A. Applies DEC-047 |
+| DEC-090 | Editing a live listing: an availability change (e.g. Sold) by the agent applies at once; any other agent change sends it back to Pending review and hides it until an admin approves. Admin edits keep the status | Approved | 2026-11-26 | Kennedy, B5 option 2A |
+| DEC-091 | The 8 real listings (MGR-0001 to MGR-0008) are imported in B6 with their photos, keeping their references; new listings start at MGR-0009 | Approved | 2026-11-26 | Kennedy, B5 option 3B |
+| DEC-092 | Listing form rules by category: Land has no bedrooms, bathrooms, building size or floors and needs a land size; Commercial, Offices, Retail and Industrial have no bedrooms; other categories use every field. Rentals need per month or per year; the price is required unless "Price on request". Admins may publish a draft directly; only the Super admin deletes (soft delete) | Approved | 2026-11-26 | Proposed in the B5 plan; Kennedy said "GO" without changes |
 
 ## Pending decisions
 

@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Admin\AgentApplicationController;
 use App\Http\Controllers\Admin\AgentController;
+use App\Http\Controllers\Admin\ListingController as AdminListingController;
+use App\Http\Controllers\Admin\ListsController;
+use App\Http\Controllers\Agent\ListingController as AgentListingController;
 use App\Http\Controllers\Auth\StaffAuthController;
 use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +46,44 @@ Route::prefix('admin/agents')->name('admin.agents.')
         Route::post('{agent}/suspend', [AgentController::class, 'suspend'])->whereNumber('agent')->name('suspend');
         Route::post('{agent}/reactivate', [AgentController::class, 'reactivate'])->whereNumber('agent')->name('reactivate');
     });
+
+// Listings (B5, DEC-023). Agents: their own listings. Admins: all listings and approval.
+Route::prefix('agent/listings')->name('agent.listings.')
+    ->middleware(['auth', 'role:agent', 'can:manage-own-listings'])->group(function () {
+        Route::get('/', [AgentListingController::class, 'index'])->name('index');
+        Route::get('create', [AgentListingController::class, 'create'])->name('create');
+        Route::post('/', [AgentListingController::class, 'store'])->name('store');
+        Route::get('{listing}/edit', [AgentListingController::class, 'edit'])->whereNumber('listing')->name('edit');
+        Route::put('{listing}', [AgentListingController::class, 'update'])->whereNumber('listing')->name('update');
+        Route::post('{listing}/submit', [AgentListingController::class, 'submit'])->whereNumber('listing')->name('submit');
+        Route::post('{listing}/availability', [AgentListingController::class, 'availability'])->whereNumber('listing')->name('availability');
+    });
+
+Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(function () {
+    Route::prefix('listings')->name('admin.listings.')->group(function () {
+        Route::middleware('can:manage-own-listings')->group(function () {
+            Route::get('/', [AdminListingController::class, 'index'])->name('index');
+            Route::get('create', [AdminListingController::class, 'create'])->name('create');
+            Route::post('/', [AdminListingController::class, 'store'])->name('store');
+            Route::get('{listing}/edit', [AdminListingController::class, 'edit'])->whereNumber('listing')->name('edit');
+            Route::put('{listing}', [AdminListingController::class, 'update'])->whereNumber('listing')->name('update');
+        });
+        Route::middleware('can:approve-listings')->group(function () {
+            Route::post('{listing}/approve', [AdminListingController::class, 'approve'])->whereNumber('listing')->name('approve');
+            Route::post('{listing}/send-back', [AdminListingController::class, 'sendBack'])->whereNumber('listing')->name('send-back');
+            Route::post('{listing}/archive', [AdminListingController::class, 'archive'])->whereNumber('listing')->name('archive');
+        });
+        Route::delete('{listing}', [AdminListingController::class, 'destroy'])->whereNumber('listing')
+            ->middleware('can:delete-permanently')->name('destroy');
+    });
+
+    Route::prefix('lists/{list}')->name('admin.lists.')->middleware('can:manage-content')
+        ->where(['list' => 'categories|amenities|locations'])->group(function () {
+            Route::get('/', [ListsController::class, 'index'])->name('index');
+            Route::post('/', [ListsController::class, 'store'])->name('store');
+            Route::put('{id}', [ListsController::class, 'update'])->whereNumber('id')->name('update');
+        });
+});
 
 // Staff password reset page (the link in the reset email). Clients reset on the React site (F20).
 Route::middleware('guest')->group(function () {

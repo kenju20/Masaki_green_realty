@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title') | Agent | Masaki Green Realty</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="stylesheet" href="{{ asset('css/staff.css') }}">
+</head>
+<body>
+    {{-- Simple agent pages until the full dashboard (B15) --}}
+    <header class="topbar">
+        <strong>Masaki Green Realty · Agent</strong>
+        <form method="POST" action="{{ route('agent.logout') }}">@csrf<button type="submit">Sign out</button></form>
+    </header>
+    <nav class="subnav" aria-label="Agent">
+        <a href="{{ route('agent.dashboard') }}" @class(['on' => request()->routeIs('agent.dashboard')])>Dashboard</a>
+        <a href="{{ route('agent.listings.index') }}" @class(['on' => request()->routeIs('agent.listings.*')])>My listings</a>
+    </nav>
+    <main class="page wide">
+        @if (session('status'))<div class="alert alert-ok" role="status">{{ session('status') }}</div>@endif
+        @if ($errors->any())
+            <div class="alert alert-err" role="alert">@foreach ($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
+        @endif
+        @yield('content')
+    </main>
+</body>
+</html>

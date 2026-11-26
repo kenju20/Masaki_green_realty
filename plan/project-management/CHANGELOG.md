@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B4 agents — in review)
+## 2026-11-26 (B5 properties and approval — in review)
+- B4 merged into main (PR #22); DEC-088 recorded before merging.
+- Approved DEC-089 (address = title + area + reference), DEC-090 (live edits), DEC-091 (8 real listings imported in B6; new references from MGR-0009) and DEC-092 (category rules, admins publish drafts directly, Super admin deletes).
+- Built B5 on branch `section/c-b5-properties`: models Property, PropertyTranslation, Category, Amenity, Location, PriceDisplayOption; listing form with category-aware rules (also hides fields in the browser); agent pages (own listings, save draft, send for approval, availability at once on live listings, other live edits back to review, archived read-only, admin comments shown); admin pages (status tabs, search, add for company or agent, edit, approve/publish, send back with comment, archive, publish again, featured, SEO, Super admin delete); admin lists for categories, amenities and locations (add, edit, switch off); `Property::public()` hides suspended agents' listings; activity log for every step. No database changes.
+- Tests: 123 passing (21 new). Browser check of the full agent → admin → agent flow, Land fields hidden, lists, phone form.
+- Docs: backend README (listings), DATABASE_SCHEMA (DEC-089), BACKEND_CHECKLIST §4 done / §5 in review, BUILD_PLAN (B6 note), PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-011, K-012).
+
+## 2026-11-26 (B4 agents — merged)
 - F16 merged into main (PR #21). Phase B complete.
 - Approved DEC-086 (agent website details set per agent; name, photo, bio shown by default), DEC-087 (private update link for "More info needed") and DEC-088 (rejected applications deleted after 1 month; job in B12, T-009). DEC-019 note updated.
 - Built B4 on branch `section/c-b4-agents`: models AgentApplication, AgentProfile, AgentDisplaySetting; API to apply (validation, photo rules, duplicate check, 5 per hour), private update link (signed, one use, 14 days) and public profile (allowed details only, active agents only); admin pages for the application queue (status tabs), application review (under review, approve, reject with reason, ask for more info) and agents (website details, suspend, reactivate); applicant email at each change; activity log for every action. Approval creates the agent account, profile and display settings and emails a set-password link. No database changes.
