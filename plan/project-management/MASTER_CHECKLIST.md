@@ -2,7 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-065).
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-068). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: building started (Phase A, F1).
 
 ---
 
@@ -16,7 +17,7 @@ Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. **Go-ahead to start building** (plan/docs/BUILD_PLAN.md, phase A).
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1 built, in review.
 
 ---
 
@@ -37,7 +38,7 @@ Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC
 | --- | --- |
 | Business | Not a marketplace (DEC-006); agents apply and are approved by admin (DEC-014); every listing approved by admin (DEC-023) |
 | Roles | Super admin, Admin, Agent, Client (basic account), visitor (DEC-015, 016, 028, 033) |
-| Brand | Navy #07274e, green #238411, white (DEC-003 to 005); logo set (DEC-037, under review) |
+| Brand | Navy #07274e, green #238411, white (DEC-003 to 005); logo set (DEC-037, approved DEC-060) |
 | Property features | Advanced search, comparison, PDF brochures, blog (DEC-008 to 012) |
 | Currency | TZS + USD; agent's price official; approx. conversion at the Bank of Tanzania rate (DEC-020, 021) |
 | Price display | Per listing: Fixed, Negotiable, Slightly negotiable (DEC-039) |
@@ -85,6 +86,7 @@ Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC
 - ✅ GitHub access given; repo kenju20/Masaki_green_realty
 - ✅ Review written: docs/FRONTEND_REVIEW.md (13 must-change items, 8 suggestions)
 - ✅ Alex's answers recorded (DEC-047 to DEC-059); changes planned in docs/BUILD_PLAN.md
+- 🔍 F1 Logo set: built on branch section/a-f1-logo-set, pull request open, waiting for approval (DEC-067)
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)
@@ -99,6 +101,7 @@ All 20 sections ⬜ Not started. Build one section at a time, reporting to Alex 
 | Document | Status |
 | --- | --- |
 | AGENTS.md (AI rules, repo root) and CLAUDE.md (pointer) | ✅ |
+| plan/PROGRESS.md (live build status) | ✅ from 2026-11-26 |
 | plan/README.md (index) | ✅ |
 | docs/BUILD_PLAN.md | ✅ |
 | docs/FRONTEND_REVIEW.md | ✅ answered |

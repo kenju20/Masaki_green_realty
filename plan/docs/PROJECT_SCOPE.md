@@ -34,7 +34,7 @@ Nothing listed under "Undecided" or "Suggested, not approved" is in scope until 
 | Technology | React frontend (existing, improved), Laravel backend, MariaDB 10.11 | DEC-025, DEC-026 |
 | Deployment | Manual cPanel upload with vendor folder and .sql files (schema + seed) | DEC-013, DEC-022 |
 | Security | Hashed passwords, permission checks, validation, CSRF, safe uploads, backups | Req §13 |
-| Brand assets | Logo set (colour, reversed, white, icon, favicons, social images, SVG) and six company email addresses with routing | DEC-036, DEC-037 (logo set awaiting Alex's review) |
+| Brand assets | Logo set (colour, reversed, white, icon, favicons, social images, SVG) and six company email addresses with routing | DEC-036, DEC-037, DEC-060 (logo set approved) |
 
 ## 2. Out of scope (confirmed)
 

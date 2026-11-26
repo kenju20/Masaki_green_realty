@@ -1,6 +1,6 @@
 # Brand and Contacts — Masaki Green Realty
 
-Updated 2026-11-25 (logo set added, DEC-037). Source: Alex (email list and logo), decision register DEC-001 to DEC-005, DEC-036.
+Updated 2026-11-26 (logo set approved DEC-060; header size DEC-067). Source: Alex (email list and logo), decision register DEC-001 to DEC-005, DEC-036.
 
 ## 1. Logo
 
@@ -12,8 +12,8 @@ Updated 2026-11-25 (logo set added, DEC-037). Source: Alex (email list and logo)
 
 Usage rules:
 - Use the supplied logo only. Do not redraw, recolour, stretch or crop it.
-- The original file has a white background. A full website logo set was made from it (DEC-037, awaiting Alex's review): transparent colour, **reversed** (navy parts white, for the navy header), **all-white** (footer), icon mark, favicons/app icons, social share images and SVGs, in `assets/brand/logo/`. See `assets/brand/logo/README.md` for each file, its size and use, and the HTML `<head>` tags.
-- Header: `masaki-logo-full-reversed-180w` (360w for retina). Footer: `masaki-logo-full-white-180w`. Light pages: `masaki-logo-full-color-*`.
+- The original file has a white background. A full website logo set was made from it (DEC-037, approved by DEC-060): transparent colour, **reversed** (navy parts white, for the navy header), **all-white** (footer), icon mark, favicons/app icons, social share images and SVGs, in `assets/brand/logo/`. See `assets/brand/logo/README.md` for each file, its size and use, and the HTML `<head>` tags.
+- Header: the website header is white, so it uses `masaki-logo-full-color-180w` (360w for retina), shown 88 px tall, about 140 px wide (DEC-067). Use `masaki-logo-full-reversed-*` only on a navy background. Footer (navy): `masaki-logo-full-white-180w` / `360w`, 88 px tall, no white box. Light pages and the print brochure: `masaki-logo-full-color-*`.
 - Keep clear space around the logo of at least the height of the letter "M".
 - Minimum display width: about 140 px on screen so "Realty" stays readable.
 

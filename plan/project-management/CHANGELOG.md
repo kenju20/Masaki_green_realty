@@ -2,6 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-26 (F1 logo set — in review)
+- Approved DEC-066 (Kennedy approves on the owner's behalf), DEC-067 (header logo about 140 px wide, taller header), DEC-068 (section cycle: branch, pull request, PROGRESS.md, wait for merge).
+- Built F1 on branch `section/a-f1-logo-set`: header uses the transparent full-colour logo (WebP, 1x/2x), footer uses the all-white logo without the white box, print brochure uses the colour logo. Header height 84 → 104 px desktop, 74 → 100 px phones.
+- Added favicons, app icons, `site.webmanifest`, Windows tile tags and the social share image (`/images/brand/og-image-1200x630.jpg`) with Open Graph and Twitter tags in `index.html`.
+- Removed the old `public/favicon.png` and `src/assets/logo.jpg`, `logo-520.jpg`. Updated README.md and CPANEL_DEPLOYMENT.md file lists.
+- Screenshots for the review in plan/docs/build-evidence/f1/.
+- Plan: created plan/PROGRESS.md; updated AGENTS.md, plan/README.md, BUILD_PLAN, MASTER_CHECKLIST, BRAND_AND_CONTACTS, PROJECT_SCOPE (outdated "logo awaiting review" lines fixed).
+
 ## 2026-11-25 (late night, dashboards)
 - Approved DEC-065: admin and agent dashboards built as Laravel pages. PND-012 closed; backend section 15 unblocked.
 

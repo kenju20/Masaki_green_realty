@@ -1,10 +1,10 @@
 # Build Plan — Masaki Green Realty (frontend + backend together)
 
-Status: plan only, 2026-11-25. **Nothing is built yet.** Building starts when Alex says so (DEC-059).
+Status: building started 2026-11-26 (owner go-ahead, DEC-066). Live status: plan/PROGRESS.md.
 Sources: Alex's answers to docs/FRONTEND_REVIEW.md (DEC-047 to DEC-059), docs/BACKEND_CHECKLIST.md, DECISIONS.md.
 Rule (DEC-035): one section at a time. Before each section the agent says what it will build. After it, the agent reports and waits for Alex's go-ahead.
 
-Key: `[ ]` Not started · `[~]` In progress · `[x]` Done and tested · **Blocked** = waiting on a decision.
+Key: `[ ]` Not started · `[~]` In progress · `[r]` Built, in review (pull request open) · `[x]` Done, tested and merged · **Blocked** = waiting on a decision.
 IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (details per section there). This file sets the build order; it overrides the numbering order in BACKEND_CHECKLIST.md.
 
 ---
@@ -18,7 +18,7 @@ IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (det
 ## Phase A — Frontend design and content (no backend needed)
 Safe to do first; the site stays a static build until Phase B.
 
-- [ ] F1 **Logo set** (DEC-060): header logo (transparent/SVG), white footer logo, favicons and app icons, web manifest, social share image. Source: plan/assets/brand/logo/.
+- [r] F1 **Logo set** (DEC-060, DEC-067): header logo (transparent/SVG), white footer logo, favicons and app icons, web manifest, social share image. Source: plan/assets/brand/logo/.
 - [ ] F2 **Footer** (DEC-057): remove the Properties column; one Company column with About, all services (incl. Property Consultation, Joint Ventures), Insights, FAQ, Contact. Social media icons shown with **no links** for now.
 - [ ] F3 **Remove Google Maps links** on property and contact pages (DEC-053). Address stays as text.
 - [ ] F4 **Modern hero** on the home page (DEC-058): new image and layout, brand colours, fast on mobile.
