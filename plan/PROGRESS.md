@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | A — Frontend design and content |
 | Section | F4 Modern hero |
-| Status | in review (pull request on `section/a-f4-modern-hero`) |
+| Status | in review (PR #5 on `section/a-f4-modern-hero`) |
 | Next | F5 Services page, after F4 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -19,7 +19,7 @@ Status values: planned · in progress · in review · done.
 | A | F1 Logo set | done (merged 2026-11-26) | section/a-f1-logo-set, PR #2 | DEC-060, DEC-067 |
 | A | F2 Footer | done (merged 2026-11-26) | section/a-f2-footer, PR #3 | DEC-057. 5 new service links open the Services page top until F5 adds their sections |
 | A | F3 Remove Google Maps links | done (merged 2026-11-26) | section/a-f3-remove-map-links, PR #4 | DEC-053, DEC-032, DEC-069 (map-like pictures replaced by address cards) |
-| A | F4 Modern hero | in review | section/a-f4-modern-hero | DEC-058, DEC-070 (same image, new layout, quick links, WebP hero) |
+| A | F4 Modern hero | in review | section/a-f4-modern-hero, PR #5 | DEC-058, DEC-070 (same image, new layout, quick links, WebP hero) |
 | A | F5 Services page | planned | | |
 | A | F6 Team section | planned | | Question 5 |
 | A | F7 FAQ rewrite | planned | | Draft for owner review; legal points flagged |
