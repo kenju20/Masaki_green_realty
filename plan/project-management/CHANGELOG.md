@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F6 team section — in review)
+## 2026-11-26 (F7 FAQ rewrite — in review)
+- F6 merged into main (PR #8).
+- Found during research: Tanzania's Foreign Currency Usage Regulations (GN 198 of 2025) require prices in TZS. Approved DEC-075 (interim: keep TZS or USD per listing until a lawyer advises). Risk added to PROJECT_SCOPE §3, blocker added to PROGRESS and BUILD_PLAN, item 10 added to the "Waiting on Alex" list.
+- Built F7 on branch `section/a-f7-faq` (DEC-048, DEC-061): FAQ rewritten in six groups (Working with us; Buying in Tanzania; Renting; International buyers and tenants; Property owners and agents; Using this website), 27 questions. Covers right of occupancy, official search, lawyers, taxes (no figures), leases, foreigners and the Land Act s.20 / TIC derivative right, inheritance, diaspora proposals (not law), residence permit classes, viewing from abroad, approved agents and listing approval. Legal groups show a "general information, not legal advice" note. "Never converted" wording removed from the FAQ. Payment currency not answered (DEC-075). FAQ intro and meta description updated.
+- Screenshots in plan/docs/build-evidence/f7/.
+
+## 2026-11-26 (F6 team section — merged)
 - F5 merged into main (PR #7).
 - Approved DEC-073 (fix three typos in Mr. Mseba's bio) and DEC-074 (About keeps its current mission, vision and values).
 - Built F6 on branch `section/a-f6-team`: "Our team" section on the About page, after Core values, with Ms. Joy Samuel Massawe (Real Estate Practitioner) and Mr. Shabani Mseba Hassani (no title). Bios from docs/TEAM.md; Ms. Massawe's word for word, Mr. Mseba's with only the three typo fixes. Round photos (WebP 400/800 px from plan/assets/team/web/, lazy loaded). `TEAM` added to `src/data/company.js`. Updated docs/TEAM.md.

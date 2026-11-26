@@ -10,6 +10,7 @@ IDs: **F** = frontend item, **B** = backend section in BACKEND_CHECKLIST.md (det
 ---
 
 ## Before building (open questions, see DECISIONS.md "Pending")
+- **Legal (DEC-075):** foreign currency regulations GN 198 of 2025 vs USD listing prices. Lawyer's advice needed before F9 wording is final and before B8, F18, F19.
 - PND-003 cPanel: cron, disk/inode limits, PHP extensions. Affects B11, B12.
 - "Fix insights and blog" (DEC-058): Alex to say what is wrong today, or the agent proposes fixes at the start of F11.
 
@@ -23,8 +24,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F3 **Remove Google Maps links** on property and contact pages (DEC-053). Address stays as text. The map-like pictures are replaced by plain address cards (DEC-069).
 - [x] F4 **Modern hero** on the home page (DEC-058): same Amber Coast image kept (DEC-070), new layout, brand colours, fast on mobile.
 - [x] F5 **Services page** modernised (DEC-056, DEC-058, DEC-072). Core services: Property Sales, Rentals, Management, Investment & Advisory (text unchanged). Advisory & opportunities from the final profile (plan/source/, DEC-071): Property Consultation, Legal Inputs, Joint Ventures & Partnerships, Sales & Marketing Opportunities. No Mortgage & Financing (DEC-072). Text reworded from the profile only; owner reviews in the pull request.
-- [r] F6 **Team section** on About (DEC-043 to 046, DEC-073, DEC-074): Mr. Shabani Mseba Hassani and Ms. Joy Samuel Massawe, original bios from plan/docs/TEAM.md, photos from plan/assets/team/web/.
-- [ ] F7 **FAQ rewrite** (DEC-048): questions most asked in Tanzania, plus a section for foreign buyers and tenants (e.g. who can own land, leases and derivative rights through TIC, title deeds, paying in USD/TZS, viewing from abroad, residence and work permits as general info only). Draft; Alex reviews; legal points flagged for a lawyer check.
+- [x] F6 **Team section** on About (DEC-043 to 046, DEC-073, DEC-074): Mr. Shabani Mseba Hassani and Ms. Joy Samuel Massawe, original bios from plan/docs/TEAM.md, photos from plan/assets/team/web/.
+- [r] F7 **FAQ rewrite** (DEC-048): questions most asked in Tanzania, plus a section for foreign buyers and tenants (e.g. who can own land, leases and derivative rights through TIC, title deeds, paying in USD/TZS, viewing from abroad, residence and work permits as general info only). Draft; Alex reviews; legal points flagged for a lawyer check. Payment currency left out until the lawyer answers (DEC-075).
 - [ ] F8 **Privacy Policy and Terms** drafted for Tanzanian law, incl. the Personal Data Protection Act 2022; Cookies page updated (DEC-055). Drafts; lawyer check advised.
 - [ ] F9 **Price wording**: remove "never converted" text from FAQ, filters, compare and terms (DEC-050). The converted price itself arrives in Phase C.
 - [ ] F10 **Photos** (DEC-054): WebP versions in several sizes, lazy loading kept; target well under 8.4 MB total.
