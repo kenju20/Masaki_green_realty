@@ -1,0 +1,40 @@
+# Masaki Green Realty — backend (Laravel)
+
+The backend for masakigreenrealty.co.tz. **Read the repo-root [AGENTS.md](../AGENTS.md) and [plan/README.md](../plan/README.md) first**: the owner approves every change, and the plan in `plan/` is the source for what is built.
+
+| Item | Value |
+| --- | --- |
+| Framework | Laravel 13 (supports PHP 8.3–8.5) — DEC-026, DEC-081 |
+| PHP | Server: 8.5. Composer targets 8.3 (`config.platform.php`), so `vendor/` runs on 8.3, 8.4 and 8.5 |
+| Database | MariaDB 10.11 (tables arrive in B2) |
+| Hosting | Basic shared cPanel: no SSH, no Composer, no FFmpeg on the server (plan/docs/HOSTING.md) |
+| Public site | The React app in the repo root (served by Laravel from F15) |
+| Dashboards | Laravel server pages (DEC-065, B15) |
+
+## Local development
+
+```bash
+cd backend
+composer install                  # needs PHP 8.3+ and Composer on your computer
+cp .env.example .env              # then edit for local use:
+#   APP_ENV=local, APP_DEBUG=true (local only), DB_CONNECTION=sqlite,
+#   UPLOADS_PATH= and UPLOADS_URL= left empty (uploads go to public/uploads)
+php artisan key:generate
+php artisan serve                 # http://127.0.0.1:8000/up should say OK
+php artisan test                  # run the tests
+```
+
+## How it fits shared hosting (plan/docs/DEPLOYMENT.md)
+
+- **Code outside `public_html`.** On the server the app lives in `/home/CPUSER/masaki-app`. `public/index.php` is copied into `public_html` with its three paths changed, and its line `$app->usePublicPath(__DIR__);` makes `public_html` Laravel's public folder.
+- **Uploads without `storage:link`.** Photos, videos and brochures use the `uploads` disk (`config/filesystems.php`), which writes to `UPLOADS_PATH` (`public_html/uploads` on the server) or `public/uploads` locally.
+- **No `artisan` on the server.** Database changes ship as `.sql` files (B2); scheduled jobs run from one cPanel cron line (B12); caches are cleared with an admin button (B15).
+- **Errors** are written to `storage/logs/laravel-YYYY-MM-DD.log` (14 days) and never shown to visitors (`APP_DEBUG=false`).
+
+## Releases
+
+A release zip is the contents of this folder **with** `vendor/` (built with `composer install --no-dev --optimize-autoloader`), plus `.sql` files. The build script arrives in B20. Never include `.env`, logs, cached config or `node_modules`.
+
+## Secrets
+
+The repository is public. Passwords and keys go only into `.env` on the server. `.env` is git-ignored; `.env.example` must keep every secret empty (checked by `tests/Unit/ReleaseSafetyTest.php`).

@@ -30,6 +30,7 @@ See **CPANEL_DEPLOYMENT.md** for how to upload to cPanel.
 | `src/pages/` | All pages |
 | `src/lib/store.jsx` | Saved, compare and recently viewed (browser localStorage) |
 | `src/styles.css` | All styling; the brand tokens are at the top |
+| `backend/` | Laravel 13 backend (Phase B onwards); see `backend/README.md` |
 
 ## Listing photos
 

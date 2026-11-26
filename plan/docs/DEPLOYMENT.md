@@ -1,6 +1,6 @@
 # Deployment Guide — Masaki Green Realty
 
-Status: draft, 2026-11-25. Written before the code exists; folder names, file names and the PHP path must be checked and updated when the first release is built.
+Status: draft, updated 2026-11-26 for B1 (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
 Applies to: Basic shared cPanel hosting, PHP 8.5, MariaDB 10.11, Apache 2.4. No SSH, no Composer, no FFmpeg (docs/HOSTING.md).
 Decisions: DEC-013, DEC-022, DEC-025, DEC-026, DEC-027, DEC-031, DEC-034.
 
@@ -22,10 +22,11 @@ Each release is one zip file, built on a development computer, plus SQL files:
 | `RELEASE_NOTES.md` | What changed and any special steps |
 
 Build steps on the development computer (done by the developer, not on the server):
-1. `composer install --no-dev --optimize-autoloader`
-2. Build the React frontend into `public/` and generate the pre-rendered static pages (DEC-027).
-3. Export `schema.sql`, `seed.sql` and the upgrade file for MariaDB 10.11.
-4. Do **not** include `.env`, `storage/logs/*`, cached config, `node_modules` or source maps.
+1. In `backend/`: `composer install --no-dev --optimize-autoloader` (Composer targets PHP 8.3, so the `vendor` folder runs on the server's PHP 8.5; Laravel 13 supports PHP 8.3–8.5).
+2. Build the React frontend (repo root) into Laravel's `public/` and generate the pre-rendered static pages (DEC-027; F15, F16).
+3. `masaki-app.zip` = the contents of `backend/` (with `vendor`), not the repo root and not the `plan/` folder.
+4. Export `schema.sql`, `seed.sql` and the upgrade file for MariaDB 10.11.
+5. Do **not** include `.env`, `storage/logs/*`, cached config, `node_modules` or source maps.
 
 ---
 
@@ -43,10 +44,11 @@ Build steps on the development computer (done by the developer, not on the serve
 1. cPanel > **File Manager**: create the folder `/home/CPUSER/masaki-app`.
 2. Upload `masaki-app.zip` into it and **Extract**.
 3. Copy everything inside `/home/CPUSER/masaki-app/public` into `/home/CPUSER/public_html`.
-4. Edit `/home/CPUSER/public_html/index.php` so its two paths point at the app:
+4. Edit `/home/CPUSER/public_html/index.php` so its paths point at the app (three lines change: `storage`, `vendor`, `bootstrap`):
+   - `if (file_exists($maintenance = __DIR__.'/../masaki-app/storage/framework/maintenance.php')) {`
    - `require __DIR__.'/../masaki-app/vendor/autoload.php';`
    - `$app = require_once __DIR__.'/../masaki-app/bootstrap/app.php';`
-5. In the app, tell Laravel that `public_html` is the public folder (done in code by the developer; listed here so nobody undoes it).
+5. Leave the line `$app->usePublicPath(__DIR__);` in `index.php` as it is: it makes `public_html` Laravel's public folder (B1). Do not delete it.
 
 Why: the app's code, `.env` and database settings stay outside `public_html`, so they can't be opened from a browser.
 
@@ -54,7 +56,7 @@ Why: the app's code, `.env` and database settings stay outside `public_html`, so
 In File Manager, set **755** on `masaki-app/storage` and `masaki-app/bootstrap/cache` (and their subfolders). If uploads fail, try **775**.
 
 ### 2.4 Uploaded photos and videos
-There is no SSH, so `php artisan storage:link` can't be run. Instead, the app saves public uploads straight into `public_html/uploads` (photos, videos, brochures). Create that folder with permission 755. Back this folder up: it holds all property media.
+There is no SSH, so `php artisan storage:link` can't be run. Instead, the app saves public uploads straight into `public_html/uploads` (photos, videos, brochures), through the `uploads` disk (B1). Create that folder with permission 755, and set `UPLOADS_PATH=/home/CPUSER/public_html/uploads` in `.env` (§2.6) so the cron jobs use the same folder. Back this folder up: it holds all property media.
 
 ### 2.5 Database
 1. cPanel > Databases > **MySQL Databases**: create a database (e.g. `CPUSER_masaki`) and a user with a strong password; add the user to the database with **All Privileges**.
@@ -68,6 +70,9 @@ There is no SSH, so `php artisan storage:link` can't be run. Instead, the app sa
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.5
    - Mail: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.masakigreenrealty.co.tz`, `MAIL_PORT=465`, `MAIL_ENCRYPTION=ssl`, `MAIL_USERNAME=info@masakigreenrealty.co.tz`, `MAIL_PASSWORD=` (type the mailbox password here on the server only), `MAIL_FROM_ADDRESS=info@masakigreenrealty.co.tz`, `MAIL_FROM_NAME="Masaki Green Realty"`. Check host and port in cPanel > Email Accounts > Connect Devices. Routing addresses are in docs/BRAND_AND_CONTACTS.md §5
    - `QUEUE_CONNECTION=database`
+   - `UPLOADS_PATH=/home/CPUSER/public_html/uploads` and `UPLOADS_URL=https://masakigreenrealty.co.tz/uploads` (§2.4)
+   - Keep `APP_TIMEZONE=Africa/Dar_es_Salaam`, `LOG_CHANNEL=daily`, `LOG_LEVEL=warning`, `SESSION_SECURE_COOKIE=true` from the template
+   - Every setting, with comments, is in `backend/.env.example`
 2. Set `.env` permission to **640**.
 
 ### 2.7 SSL

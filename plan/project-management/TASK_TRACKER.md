@@ -1,0 +1,13 @@
+# Task Tracker — Masaki Green Realty
+
+Started 2026-11-26 (B1). Small tasks that sit inside a build section or between sections. Section-level status lives in plan/PROGRESS.md; decisions in DECISIONS.md.
+Status: open · in progress · done · blocked.
+
+| # | Task | Section | Owner | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| T-001 | Allow Packagist for Composer in Claude's network settings | B1 | Kennedy | done | Unblocked B1 on 2026-11-26 |
+| T-002 | cPanel checks: Cron Jobs available, disk/inode limits, PHP extensions | B11, B12 | Kennedy | open | PND-003; list in DEPLOYMENT.md §2.1 |
+| T-003 | Lawyer's advice on USD listing prices (GN 198 of 2025) | B8, F18, F19 | Kennedy | open | DEC-075 |
+| T-004 | PDPC registration number; hosting server country; create legal@ mailbox | F8, B18 | Kennedy | open | DEC-077 |
+| T-005 | Decide the support@ enquiry choice | F23 | Kennedy | open | DEC-080 |
+| T-006 | Final test of the backend on PHP 8.5 (test subdomain) | B20 | Developer | open | Local tests run on PHP 8.3 (DEC-081) |
