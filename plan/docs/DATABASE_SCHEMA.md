@@ -2,7 +2,7 @@
 
 Status: **B2, 2026-11-26.** Generated from the Laravel migrations in `backend/database/migrations/` running on MariaDB 10.11, then annotated. Update this file in the same pull request as any migration change (AGENTS.md §3).
 
-- **Database:** MariaDB 10.11, `utf8mb4_unicode_ci`. 32 tables.
+- **Database:** MariaDB 10.11, `utf8mb4_unicode_ci`. 34 tables.
 - **SQL files for phpMyAdmin (DEC-022):** `backend/database/sql/schema.sql` (structure, first install) and `seed.sql` (starting data), built by `backend/database/sql/build-sql.sh`. Later releases ship `upgrade-<version>.sql` (process in `backend/database/sql/README.md`).
 - **Not in the database (DEC-081):** sessions and cache use files.
 - **Fixed lists are enums** (changing them needs an upgrade SQL file): user role and status, property transaction, rent term, currency, availability (5) and publication (4), agent application status (5), enquiry source, route and status (6), exchange-rate source, blog post status, setting type. **Lists admin can change are tables:** categories, amenities, locations, price display options, blog categories, tags.
@@ -51,7 +51,8 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 ## Added later (upgrade SQL files)
 - **F24** (`upgrade-f24-newsletter.sql`): `newsletter_subscribers.confirmed_at` (double opt-in, DEC-109). Included in `schema.sql` for new installations.
 - **B13a** (`upgrade-b13a-insights.sql`): `blog_categories.is_active`, and the 7 Insights categories as starting data (DEC-111).
-- FAQ table with B13b; anything else is recorded here when added.
+- **B13b** (`upgrade-b13b-content.sql`): `faq_groups` and `faqs` tables, and `pages.show_draft_notice` (DEC-112).
+- Anything else is recorded here when added.
 
 ## Tables and columns
 
@@ -346,6 +347,7 @@ Unique together: (property_id, locale).
 | --- | --- | --- | --- | --- |
 | `id` | bigint(20) unsigned | no |  | primary key |
 | `key` | varchar(60) | no |  | unique |
+| `show_draft_notice` | tinyint(1) | no | 1 | legal pages: "pending legal review" notice, switched off by the Super admin (B13b, DEC-112) |
 | `updated_by` | bigint(20) unsigned | yes |  | → `users` (set null on delete) |
 | `created_at` | timestamp | yes |  |  |
 | `updated_at` | timestamp | yes |  |  |
@@ -482,6 +484,29 @@ Unique together: (page_id, locale).
 | `unsubscribed_at` | timestamp | yes |  |  |
 | `created_at` | timestamp | yes |  |  |
 | `updated_at` | timestamp | yes |  |  |
+
+### `faq_groups` (B13b, DEC-112)
+
+| Column | Type | Null | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | bigint(20) unsigned | no |  | primary key |
+| `name` | varchar(120) | no |  | e.g. Buying in Tanzania |
+| `note` | text | yes |  | shown above the group's questions (e.g. not legal advice) |
+| `sort_order` | smallint(5) unsigned | no | 0 |  |
+| `is_active` | tinyint(1) | no | 1 | hidden, not deleted |
+| `created_at`, `updated_at` | timestamp | yes |  |  |
+
+### `faqs` (B13b, DEC-112)
+
+| Column | Type | Null | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | bigint(20) unsigned | no |  | primary key |
+| `faq_group_id` | bigint(20) unsigned | no |  | → faq_groups (restrict delete) |
+| `question` | varchar(300) | no |  |  |
+| `answer` | text | no |  | simple editor text (DEC-110) |
+| `sort_order` | smallint(5) unsigned | no | 0 |  |
+| `is_published` | tinyint(1) | no | 1 | indexed |
+| `created_at`, `updated_at` | timestamp | yes |  |  |
 
 ## Laravel system tables
 

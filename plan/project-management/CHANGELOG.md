@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B13a Insights management — in review)
+## 2026-11-26 (B13b FAQ, legal pages and team — in review)
+- B13a merged into main (PR #39).
+- Approved DEC-112 (legal pages Super admin only; per-page review notice switch).
+- Built B13b on branch `section/e-b13b-faq-legal-team`: Admin > FAQ (groups with notes, questions, order, hide), Admin > Team (bio, photo, order, hide; Super admin delete), Super admin > Legal pages (sections, automatic "last updated", review notice switch); API for F26; `content:import-current` with SQL and photo export. Legal text moved unchanged from `Pages.jsx` to `src/data/legal.js` (pre-rendered Privacy and Terms pages byte-identical). Database: `faq_groups`, `faqs`, `pages.show_draft_notice` (migration, regenerated `schema.sql`/`seed.sql` (34 tables), `upgrade-b13b-content.sql`, tested against a B13a-era install).
+- Tests: 239 Laravel tests passing (4 new); imported FAQ, legal pages and team checked identical to the website text; browser check (FAQ, question form, legal list and edit with a new section and the notice switched off, team and Super admin delete, Admin forbidden from legal pages, phone).
+- Docs: BUILD_PLAN, BACKEND_CHECKLIST §13, DATABASE_SCHEMA, sql README, DEPLOYMENT (release contents, §2.5, §3, table count), PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-026 widened, new K-027), backend README.
+
+## 2026-11-26 (B13a Insights management — merged)
 - F24 merged into main (PR #38). Phase D complete.
 - Approved DEC-110 (B13 split into B13a–c; Home/About/Services text stays in code; simple editor; Admins manage Insights) and DEC-111 (B13a details; import the 6 current articles as drafts).
 - Built B13a on branch `section/e-b13a-insights`: Admin > Insights (list with status tabs and search; form with category, tags, summary, simple editor, optional cover photo, search fields; preview; publish now, schedule, archive, back to draft; permanent delete for the Super admin); Insights categories in Admin > Lists; published-only API for F26; `insights:import-drafts` with an SQL export. Database: `blog_categories.is_active` (migration, regenerated `schema.sql`/`seed.sql` with the 7 categories, `upgrade-b13a-insights.sql`, tested against an F24-era install).

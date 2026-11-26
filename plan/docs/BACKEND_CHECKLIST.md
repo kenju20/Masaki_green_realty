@@ -116,8 +116,8 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] One cPanel cron line (DEPLOYMENT.md §2.8); fallbacks tested with cron switched off — the site detects cron; Super admin > Email shows the last run
 
 ## 13. Content management
-- [ ] Pages: Home sections, About, Services, FAQ, Privacy, Terms, Cookies — FAQ and legal pages in B13b; Home, About and Services text stays in the code (DEC-110)
-- [ ] Team members with bios (DEC-024); testimonials (genuine only) — team in B13b; testimonials wait for genuine ones (DEC-110)
+- [x] Pages: Home sections, About, Services, FAQ, Privacy, Terms, Cookies — FAQ and legal pages done in B13b (DEC-112); Home, About and Services text stays in the code (DEC-110)
+- [x] Team members with bios (DEC-024); testimonials (genuine only) — team done in B13b (DEC-112); testimonials wait for genuine ones (DEC-110)
 - [x] Insights/Blog: drafts, publish, schedule, archive, categories, tags, images, SEO fields, preview — B13a (DEC-111); the website reads them in F26
 - [ ] Site settings: contacts, social links, analytics IDs (Super admin) — B13c (analytics only if the owner decides to use it)
 

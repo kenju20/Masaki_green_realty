@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AgentApplicationController;
 use App\Http\Controllers\Api\AgentProfileController;
 use App\Http\Controllers\Api\ClientAuthController;
+use App\Http\Controllers\Api\ContentController;
 use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\InsightController;
 use App\Http\Controllers\Api\NewsletterController;
@@ -64,3 +65,8 @@ Route::post('newsletter/unsubscribe', [NewsletterController::class, 'unsubscribe
 Route::get('insights/categories', [InsightController::class, 'categories']);
 Route::get('insights', [InsightController::class, 'index']);
 Route::get('insights/{slug}', [InsightController::class, 'show'])->where('slug', '[a-z0-9-]+');
+
+// FAQ, legal pages and team (B13b); the React pages read these in F26
+Route::get('faq', [ContentController::class, 'faq']);
+Route::get('pages/{key}', [ContentController::class, 'page'])->where('key', 'privacy|terms|cookies');
+Route::get('team', [ContentController::class, 'team']);

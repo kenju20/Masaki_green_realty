@@ -1,0 +1,397 @@
+{
+  "faq": [
+    {
+      "group": "Working with us",
+      "note": null,
+      "items": [
+        {
+          "q": "What services does Masaki Green Realty provide?",
+          "a": "We offer property sales, property rentals, property management, and real estate investment and advisory. We also offer property consultation, legal inputs, joint ventures and partnerships, and sales and marketing opportunities for business partners. See our Services page for details."
+        },
+        {
+          "q": "Which areas do you cover?",
+          "a": "We are based at 190 Kimweri Road, Masaki, Dar es Salaam, and serve clients and property opportunities across Tanzania."
+        },
+        {
+          "q": "Do you only deal with luxury properties?",
+          "a": "No. We serve both the general and the premium real estate market, from apartments and family homes to commercial premises, land and investment property."
+        },
+        {
+          "q": "Who lists the properties on this website?",
+          "a": "Properties are listed by Masaki Green Realty and by estate agents we have approved. Every listing is checked and approved by our team before it is published."
+        },
+        {
+          "q": "How do I contact you?",
+          "a": "You can call or WhatsApp us on +255 657 633 698, email info@masakigreenrealty.co.tz, use the enquiry form on any property page, or visit our office in Masaki."
+        },
+        {
+          "q": "Which currency do I pay in?",
+          "a": "Every listing shows its price in Tanzanian Shillings (TZS) and US Dollars (USD). The listed price is the official one; the other amount is an approximate conversion at the exchange rate shown. The currency and method of payment are set out in your sale or lease agreement, so please ask us before you commit."
+        }
+      ]
+    },
+    {
+      "group": "Buying in Tanzania",
+      "note": "General information about Mainland Tanzania, not legal advice. Laws change, so please confirm the current position with a lawyer before you commit. Zanzibar has its own land laws.",
+      "items": [
+        {
+          "q": "What do I actually own when I buy land or property?",
+          "a": "All land in Tanzania is public land held by the President as trustee for all citizens. What you buy is a right of occupancy: the right to occupy and use the land for a set term, commonly 33, 66 or 99 years, subject to conditions and annual land rent. A granted right of occupancy, recorded on a certificate of title, is one of the strongest forms of land holding."
+        },
+        {
+          "q": "How do I check a property before I buy?",
+          "a": "Visit the property and speak to neighbours to check for boundary disputes. Then have a lawyer carry out an official search at the Registrar of Titles at the Ministry of Lands. The search confirms the registered owner and shows any registered encumbrances, such as a mortgage."
+        },
+        {
+          "q": "Do I need a lawyer?",
+          "a": "We strongly recommend it. Our Legal Inputs team of real estate attorneys and conveyancers can take you from due diligence on the property to the completion of the deal."
+        },
+        {
+          "q": "Are there taxes and fees when buying?",
+          "a": "Yes. A property transfer usually involves government taxes and fees, such as stamp duty and registration fees, and the seller may pay capital gains tax. Rates change, so ask your lawyer or our team for the current figures before you agree a price."
+        },
+        {
+          "q": "What does “Price on request” mean?",
+          "a": "For some properties the price is shared directly with interested buyers or tenants. Send an enquiry and we will provide the details."
+        }
+      ]
+    },
+    {
+      "group": "Renting",
+      "note": null,
+      "items": [
+        {
+          "q": "How do I arrange a property viewing?",
+          "a": "Use the enquiry form on the property page, or contact us by phone or WhatsApp quoting the property reference number (for example MGR-0001). We will arrange a suitable time."
+        },
+        {
+          "q": "What should a lease agreement include?",
+          "a": "A written lease should state the rent, how often and how far in advance it is paid, any deposit, the length of the lease, who pays utilities, service charges and repairs, and the notice period. Read it carefully before you sign, and ask us to explain anything that is unclear."
+        },
+        {
+          "q": "What should I have ready when I apply to rent?",
+          "a": "Your identification (a passport for foreign tenants) and contact details, or company registration details if a business is renting. The landlord will tell you if anything else is needed."
+        },
+        {
+          "q": "What does “Reserved” mean?",
+          "a": "A reserved property has an offer or arrangement in progress. You can still enquire, and we will let you know if it becomes available again."
+        }
+      ]
+    },
+    {
+      "group": "International buyers and tenants",
+      "note": "General information about Mainland Tanzania, not legal advice. Laws change, so please confirm the current position with a lawyer before you commit. Zanzibar has its own land laws.",
+      "items": [
+        {
+          "q": "Can foreigners rent property in Tanzania?",
+          "a": "Yes. Foreign individuals and companies can rent homes, apartments, offices and commercial space. If you plan to live in Tanzania you will usually also need a residence permit (see below)."
+        },
+        {
+          "q": "Can foreigners buy land or property?",
+          "a": "Not in the same way as citizens. Under section 20 of the Land Act, non-citizens cannot be granted land except for investment purposes under the Tanzania Investment Act. A foreign investor with an approved investment project can obtain a derivative right of occupancy through the Tanzania Investment Centre (TIC). A company whose majority shareholders are non-citizens is treated as foreign for this purpose."
+        },
+        {
+          "q": "Can a non-citizen inherit land?",
+          "a": "The Court of Appeal has held that the same restriction applies to inheritance, so non-citizens cannot acquire land in Tanzania by inheritance either, except for investment purposes."
+        },
+        {
+          "q": "What about Tanzanians in the diaspora with another citizenship?",
+          "a": "Proposals to let members of the diaspora hold land through a special status and a “special derivative right” have been tabled in Parliament but, as far as we know, have not become law. Please check the current position with a lawyer."
+        },
+        {
+          "q": "Do I need a permit to live or work in Tanzania?",
+          "a": "Foreigners who intend to live in Tanzania for investment, business, employment or another legal purpose need a residence permit. There are three classes: Class A for investors and the self-employed, Class B for employees with skills not readily available locally, and Class C for others such as researchers, retired persons, missionaries and volunteers. Class B and C permits must normally be obtained before you arrive. Applications are made online through the Immigration Department (immigration.go.tz)."
+        },
+        {
+          "q": "Can I start looking for a property from abroad?",
+          "a": "Yes. Send an enquiry or WhatsApp us with the property reference number, and we will discuss how best to help you view the property and take the next steps."
+        }
+      ]
+    },
+    {
+      "group": "Property owners and agents",
+      "note": null,
+      "items": [
+        {
+          "q": "Can you help me sell or let my property?",
+          "a": "Yes. Contact us with details of your property and we will discuss how we can help you reach prospective buyers or tenants."
+        },
+        {
+          "q": "Can I post my property on the website myself?",
+          "a": "No. Property owners cannot post listings directly. Contact us and our team will discuss your property with you. Listings are published by Masaki Green Realty and approved agents after our review."
+        },
+        {
+          "q": "I am an estate agent. Can I work with you?",
+          "a": "Yes. Agents can apply to join Masaki Green Realty. Once approved by our team, agents can list properties, and every listing is reviewed before it goes live. An online application form is coming soon; until then, please contact us."
+        },
+        {
+          "q": "What does property management include?",
+          "a": "Our property management service helps owners oversee their investment and keep their property maintained. Contact us to discuss what your property needs."
+        }
+      ]
+    },
+    {
+      "group": "Using this website",
+      "note": null,
+      "items": [
+        {
+          "q": "What does the reference number on a listing mean?",
+          "a": "Every property has a unique reference number. Quoting it when you contact us helps us identify the exact property you are asking about."
+        },
+        {
+          "q": "How do saved properties work?",
+          "a": "Tap the heart on any property to save it. Saved properties are kept in your browser on this device, so you do not need an account."
+        },
+        {
+          "q": "How does property comparison work?",
+          "a": "Select “Compare” on up to four properties, then open the comparison page to view them side by side. Each price is shown in its listed currency and, approximately, in the other currency."
+        }
+      ]
+    }
+  ],
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy explains how Masaki Green Realty Limited collects and uses personal data when you use this website or contact us, and the rights you have under the Personal Data Protection Act, 2022 of Tanzania.",
+      "updated": "2026-11-26",
+      "sections": [
+        {
+          "title": "Who we are",
+          "body": [
+            "Masaki Green Realty Limited (“we”, “us”) is the data controller for personal data collected through this website. Address: 190 Kimweri Road, Masaki, Dar es Salaam, Tanzania. General contact: info@masakigreenrealty.co.tz, +255 657 633 698.",
+            "For data protection requests, write to legal@masakigreenrealty.co.tz.",
+            "Registration with the Personal Data Protection Commission: PENDING CONFIRMATION."
+          ]
+        },
+        {
+          "title": "Personal data we collect",
+          "body": [
+            "We collect only what we need:",
+            {
+              "list": [
+                "Enquiry details you give us: your name, phone number and/or email address, the type of enquiry, the property or service you ask about, and your message.",
+                "Messages you choose to send us on WhatsApp, by phone or by email, and the details in them.",
+                "Your consent to be contacted about your enquiry.",
+                "If you sign up for our newsletter: your email address, when you agreed and confirmed, and whether you signed up on the home page or in the footer."
+              ]
+            },
+            "We do not ask for sensitive personal data through this website. Please do not send identity documents or payment details through the enquiry form."
+          ]
+        },
+        {
+          "title": "How we use it and why",
+          "body": [
+            {
+              "list": [
+                "To answer your enquiry, arrange viewings and provide the services you ask for. The basis is your consent and your request.",
+                "To keep records of our dealings with you, as required by law.",
+                "To protect our website and services from misuse.",
+                "To send our newsletter with news and property updates, only if you signed up and confirmed your email address. The basis is your consent, which you can withdraw at any time with the unsubscribe link in every email."
+              ]
+            },
+            "We do not sell your personal data, and we do not use it for marketing unless you have agreed to receive it."
+          ]
+        },
+        {
+          "title": "Who we share it with",
+          "body": [
+            {
+              "list": [
+                "Our staff who handle your enquiry.",
+                "Where your enquiry is about a listing published by an approved agent, that agent, so they can respond.",
+                "Service providers who host our website and email, acting on our instructions.",
+                "Public authorities where the law requires it."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Transfers outside Tanzania",
+          "body": [
+            "Some of our service providers, such as website hosting, email or WhatsApp, may store or process data outside Tanzania. Where personal data is transferred outside Tanzania, we will do so only as the Personal Data Protection Act allows. Server location and any required permit: PENDING CONFIRMATION."
+          ]
+        },
+        {
+          "title": "How long we keep it",
+          "body": [
+            "We keep enquiry information only as long as needed to deal with your enquiry and our relationship with you, or as long as the law requires. We then delete it or make it anonymous.",
+            "If you apply to become an agent and your application is not approved, we delete the application, including your photo, one month after our decision.",
+            "We keep your newsletter subscription until you unsubscribe. After that we keep only your email address and the date you unsubscribed, so that we do not email you again. If you sign up but do not confirm, we do not send you the newsletter."
+          ]
+        },
+        {
+          "title": "How we protect it",
+          "body": [
+            "We use reasonable technical and organisational measures to protect personal data against loss, misuse and unauthorised access, and we limit access to the people who need it."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "body": [
+            "Under the Personal Data Protection Act you may, subject to the law:",
+            {
+              "list": [
+                "ask for access to the personal data we hold about you;",
+                "ask us to correct inaccurate data;",
+                "ask us to delete data or stop processing it;",
+                "object to processing, including for direct marketing;",
+                "withdraw your consent at any time, without affecting earlier processing."
+              ]
+            },
+            "To use these rights, write to legal@masakigreenrealty.co.tz. We may need to confirm your identity before we act."
+          ]
+        },
+        {
+          "title": "Complaints",
+          "body": [
+            "If you are unhappy with how we handle your personal data, please contact us first at legal@masakigreenrealty.co.tz. You also have the right to complain to the Personal Data Protection Commission (PDPC) of Tanzania (pdpc.go.tz)."
+          ]
+        },
+        {
+          "title": "Saved properties and browser storage",
+          "body": [
+            "Saved properties, comparison selections and recently viewed properties are stored in your own browser on your device. They are not sent to us. See our Cookies page."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "body": [
+            "We will update this policy when the website changes. The date at the top shows the latest version."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and Conditions",
+      "intro": "These terms apply to your use of this website, operated by Masaki Green Realty Limited. By using the website you agree to them.",
+      "updated": "2026-11-26",
+      "sections": [
+        {
+          "title": "About us",
+          "body": [
+            "This website is operated by Masaki Green Realty Limited, 190 Kimweri Road, Masaki, Dar es Salaam, Tanzania. Contact: info@masakigreenrealty.co.tz, +255 657 633 698."
+          ]
+        },
+        {
+          "title": "Listings",
+          "body": [
+            "Properties on this website are listed by Masaki Green Realty and by estate agents we have approved. Every listing is reviewed and approved by our team before it is published. Property owners and members of the public cannot submit listings through this website."
+          ]
+        },
+        {
+          "title": "Property information",
+          "body": [
+            "We aim to keep property information accurate and up to date, but details such as availability, price, size and features can change and may contain errors. Please confirm all details with us before making any decision. Nothing on this website is an offer or forms part of any contract."
+          ]
+        },
+        {
+          "title": "Prices",
+          "body": [
+            "Each listing shows its price in the currency it was listed in; that price is the official one. The same price is also shown in the other currency (Tanzanian Shillings or US Dollars) as an approximate conversion at the exchange rate and date stated, for guidance only. Prices can change and are confirmed only in writing. Taxes, fees and other costs are not included unless stated."
+          ]
+        },
+        {
+          "title": "Images",
+          "body": [
+            "Images are for illustration. Where an image is an artist’s impression or not of the specific property, this is noted."
+          ]
+        },
+        {
+          "title": "Enquiries",
+          "body": [
+            "Sending an enquiry does not reserve a property or create any agreement. We will reply as soon as we can."
+          ]
+        },
+        {
+          "title": "Use of the website",
+          "body": [
+            "You agree not to misuse the website, including by trying to gain unauthorised access, sending harmful code, or copying content for commercial use without our permission."
+          ]
+        },
+        {
+          "title": "Intellectual property",
+          "body": [
+            "The website content, including text, photos, logos and design, belongs to Masaki Green Realty Limited or its licensors and may not be copied without permission."
+          ]
+        },
+        {
+          "title": "Links to other websites",
+          "body": [
+            "We are not responsible for the content of external websites linked from this site, including WhatsApp and social media."
+          ]
+        },
+        {
+          "title": "Liability",
+          "body": [
+            "We provide this website “as is”. To the extent the law allows, we are not liable for loss arising from reliance on information on this website. Nothing in these terms limits any liability that cannot be limited under Tanzanian law."
+          ]
+        },
+        {
+          "title": "Governing law",
+          "body": [
+            "These terms are governed by the laws of the United Republic of Tanzania, and the courts of Tanzania have jurisdiction over any dispute."
+          ]
+        },
+        {
+          "title": "Changes",
+          "body": [
+            "We may update these terms. The date at the top shows the latest version."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookies and Browser Storage",
+      "intro": "This page explains what this website stores in your browser.",
+      "updated": "2026-11-26",
+      "sections": [
+        {
+          "title": "What this website stores",
+          "body": [
+            {
+              "list": [
+                "Saved properties, comparison selections and recently viewed properties, in your browser’s local storage, so they are still there next time you visit on the same device.",
+                "Whether you have closed the preview notice, in session storage, until you close the browser tab."
+              ]
+            },
+            "This information stays on your device and is not sent to us."
+          ]
+        },
+        {
+          "title": "Analytics and advertising",
+          "body": [
+            "This website does not use analytics or advertising cookies at present. If we add analytics tools such as Google Analytics, we will update this page and ask for your consent before any such cookies are set."
+          ]
+        },
+        {
+          "title": "Managing storage",
+          "body": [
+            "You can clear stored information at any time in your browser settings. The website will keep working without it."
+          ]
+        }
+      ]
+    }
+  },
+  "team": [
+    {
+      "slug": "joy-massawe",
+      "name": "Ms. Joy Samuel Massawe",
+      "role": "Real Estate Practitioner",
+      "bio": [
+        "Ms. Massawe is an experienced expert in real estate industry who for the past 7 years has been offering clients valuable advice and share expert knowledge that her clients used to inquire. She worked in various aspects of the real estate industry.",
+        "Ms. Massawe is a Real Estate Practitioner as she has been linking sellers to buyers in respect to their properties that are on markets.",
+        "Ms. Massawe's experience on real estate compelled her to join her team mates to do justice to this industry by bringing/introducing a modern way to manage it."
+      ]
+    },
+    {
+      "slug": "shabani-mseba-hassani",
+      "name": "Mr. Shabani Mseba Hassani",
+      "role": null,
+      "bio": [
+        "Mr. Mseba is the President/Founder for Jeneva LLP, an incorporated company with its registered office in New York, NY 10026 in the United States of America. He has been working as an energy consultant for the past 20 years. He has been involved in advising clients on how to use their energy supplies more efficiently and cut unnecessary costs by implementing updated energy systems and researching current energy trends.",
+        "His experience in United States has developed a tremendous interest to develop luxurious housing and premises in Tanzania.",
+        "Mr. Mseba gained this interest and therefore is eager to transmit his skills, knowledge and expertise to people of Tanzania with the aspiration to trigger the real estate industry."
+      ]
+    }
+  ]
+}

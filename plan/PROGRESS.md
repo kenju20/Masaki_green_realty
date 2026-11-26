@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | B13a Insights management |
-| Status | in review (PR #39 on `section/e-b13a-insights`) |
-| Next | B13b FAQ, legal pages and team, after B13a is approved and merged |
+| Section | B13b FAQ, legal pages and team |
+| Status | in review (PR #40 on `section/e-b13b-faq-legal-team`) |
+| Next | B13c Site settings, after B13b is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -52,11 +52,12 @@ Status values: planned · in progress · in review · done.
 | D | B9 Multilingual groundwork | done (merged 2026-11-26) | section/d-b9-multilingual, PR #36 | DEC-107 |
 | D | F23 Enquiry forms send to the backend | done (merged 2026-11-26) | section/d-f23-enquiry-forms, PR #37 | DEC-108 |
 | D | F24 Newsletter sign-up | done (merged 2026-11-26) | section/d-f24-newsletter, PR #38 | DEC-109. Phase D complete |
-| E | B13a Insights management | in review | section/e-b13a-insights, PR #39 | DEC-110, DEC-111 |
-| E | B13b, B13c, F25, F26, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
+| E | B13a Insights management | done (merged 2026-11-26) | section/e-b13a-insights, PR #39 | DEC-110, DEC-111 |
+| E | B13b FAQ, legal pages and team | in review | section/e-b13b-faq-legal-team, PR #40 | DEC-112 |
+| E | B13c, F25, F26, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B13a. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for B13b. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
