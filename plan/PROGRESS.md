@@ -62,5 +62,5 @@ Status values: planned · in progress · in review · done.
 14. ~~Super admin email / extra areas~~ Confirmed by merging B2 (DEC-082).
 13. Add an 8th enquiry choice "Help with this website or my account" routed to support@? (DEC-080 left it open; useful once client login exists, F20.)
 15. ~~Rejected agent applications retention~~ Answered: 1 month (DEC-088).
-16. Did the lawyer's currency advice come with any conditions (for example, always showing the TZS amount next to a USD price)? Please share the written advice so it can be filed (T-003, DEC-095).
+16. ~~Lawyer's conditions~~ Answered: always show both TZS and USD prices (DEC-097). Written advice still welcome for the file (T-003).
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

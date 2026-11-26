@@ -4,7 +4,7 @@ Newest first. Records approved changes to requirements and documentation (and la
 
 ## 2026-11-26 (B8 currency — in review)
 - B7 merged into main (PR #25).
-- The lawyer gave the go-ahead on USD prices (DEC-095, closes DEC-075; K-004 resolved). Approved DEC-096 (exchange rate details).
+- The lawyer gave the go-ahead on USD prices (DEC-095, closes DEC-075; K-004 resolved), on condition that both TZS and USD are always shown (DEC-097). Approved DEC-096 (exchange rate details).
 - Built B8 on branch `section/c-b8-currency`: Bank of Tanzania rate reader (USD average from the Exchange Rates page; misreads refused, last good rate kept); `rates:fetch` command; Super admin Exchange rate page (rate in use, history, Update now, manual entry, activity log); approximate price in the other currency in the listings API (`price.approx`) and `GET /api/exchange-rate`. `BOT_RATES_URL` in `.env.example`. No database changes.
 - Tests: 152 passing (9 new, with a copy of the bank's table layout). Real fetch not possible from the development workspace (K-016); the error path and manual entry checked in the browser.
 - Docs: backend README, DEPLOYMENT.md (§2.8, checklist), BACKEND_CHECKLIST §7 done / §8 in review, BUILD_PLAN (legal resolved, F19 follow-ups), PROGRESS, MASTER_CHECKLIST, TASK_TRACKER (T-003), PROJECT_SCOPE, KNOWN_ISSUES (K-004 resolved, K-015, K-016).

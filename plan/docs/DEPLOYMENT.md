@@ -121,7 +121,7 @@ What the schedule runs (set in the code):
    - [ ] Agent application, admin approval, agent listing, admin listing approval all work
    - [ ] Client register / login / logout / password reset work (DEC-033)
    - [ ] Photo and video upload work; files appear under `public_html/uploads/properties/<reference>/` (photos as `-800.webp` and `-1600.webp`)
-   - [ ] Super admin > Exchange rate > "Update now" reads the Bank of Tanzania rate (if it fails, enter a rate by hand and report the error); the rate shows its date; the API's `price.approx` has values
+   - [ ] **Before launch a rate must exist** (both TZS and USD are always shown, DEC-097). Super admin > Exchange rate > "Update now" reads the Bank of Tanzania rate (if it fails, enter a rate by hand and report the error); the rate shows its date; the API's `price.approx` has values
    - [ ] `https://masakigreenrealty.co.tz/sitemap.xml` and `/robots.txt` load
    - [ ] `APP_DEBUG` is false (an error page shows no code details)
 

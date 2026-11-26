@@ -49,7 +49,7 @@ Safe to do first; the site stays a static build until Phase B.
 - [r] B8 Currency (Bank of Tanzania rate, approx. price, manual fallback; DEC-095, DEC-096).
 - [ ] F17 Frontend reads listings, articles, FAQ and pages from the API (DEC-025). Sample listings and the preview banner hidden.
 - [ ] F18 **Price display per listing** (DEC-051): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin.
-- [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061). Data ready since B8 (`price.approx`, `/api/exchange-rate`). Also: payment-currency FAQ answer, unhide the currency article (DEC-079), final price wording (DEC-095).
+- [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061). Data ready since B8 (`price.approx`, `/api/exchange-rate`). Also: payment-currency FAQ answer, unhide the currency article (DEC-079), final price wording (DEC-095). **Both TZS and USD always shown** (DEC-097).
 - [ ] F20 **Client register and login** pages (DEC-033). Backend endpoints ready since B3 (`/api/auth/*`).
 - [ ] F21 **Become an agent** application page (DEC-014, DEC-041). Backend ready since B4 (`/api/agent-applications`, update page `/become-an-agent/update/{id}`, DEC-087).
 - [ ] F22 Agent details on the property page, as admin allows (DEC-019). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).
