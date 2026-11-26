@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { PageHero } from '../components/Layout'
 import { usePageTitle } from '../lib/usePageTitle'
 import { Empty, PropertyCard } from '../components/Widgets'
-import { AMENITIES, CATEGORIES, byRef, listingOrder, publicProperties } from '../data/properties'
+import { useApi } from '../lib/useApi'
+import { toListing } from '../lib/listings'
+import { CardSkeletons, LoadError } from '../components/ApiState'
 import { useStore } from '../lib/useStore'
 
 const PER_PAGE = 6
@@ -15,16 +17,15 @@ const SORTS = [
   ['price-desc', 'Price: high to low'],
   ['size-desc', 'Size: largest first'],
 ]
-const effSize = (p) => p.size ?? p.land ?? 0
+
+const PARAMS = ['tx', 'cat', 'region', 'city', 'area', 'cur', 'min', 'max', 'beds', 'baths', 'smin', 'smax', 'status', 'q', 'am', 'sort']
 
 export default function Properties() {
   usePageTitle('Properties for Sale and Rent', 'Browse residential, commercial, land and investment properties for sale and rent across Tanzania.')
   const [sp, setSp] = useSearchParams()
   const [panel, setPanel] = useState(false)
-  const [loading, setLoading] = useState(false)
   const topRef = useRef(null)
   const { recent } = useStore()
-  const all = publicProperties()
 
   const get = (k) => sp.get(k) || ''
   const f = {
@@ -45,70 +46,32 @@ export default function Properties() {
   }
   const reset = () => setSp(new URLSearchParams(), { replace: true })
 
-  // brief loading feedback when criteria change
-  const key = sp.toString()
-  useEffect(() => {
-    setLoading(true)
-    const t = setTimeout(() => setLoading(false), 220)
-    return () => clearTimeout(t)
-  }, [key])
+  // Listings and filter choices come from the database (F17, B7): the search runs on the server
+  const query = Object.fromEntries(PARAMS.map((k) => [k, k === 'am' ? f.am : f[k]]))
+  const search = useApi('/properties', { ...query, page: f.page, per_page: PER_PAGE })
+  const options = useApi('/property-filters')
+  const recentApi = useApi(recent.length ? '/properties/by-refs' : null, { refs: recent.join(',') })
 
-  // location hierarchy options
-  const regions = [...new Set(all.map((p) => p.region))].sort()
-  const cities = [...new Set(all.filter((p) => !f.region || p.region === f.region).map((p) => p.city))].sort()
-  const areas = [...new Set(all.filter((p) => (!f.region || p.region === f.region) && (!f.city || p.city === f.city)).map((p) => p.area))].sort()
+  const opt = options.data
+  const categories = opt?.categories ?? []
+  const regionList = opt?.locations ?? []
+  const regions = regionList.filter((r) => r.count || r.region === f.region).map((r) => r.region)
+  const cityList = regionList.filter((r) => !f.region || r.region === f.region).flatMap((r) => r.cities)
+  const cities = [...new Set(cityList.filter((c) => c.count || c.city === f.city).map((c) => c.city))].sort()
+  const areas = [...new Set(cityList.filter((c) => !f.city || c.city === f.city).flatMap((c) => c.areas).filter((a) => a.count || a.area === f.area).map((a) => a.area))].sort()
+  const amenityNames = (opt?.amenities ?? []).filter((a) => a.count || f.am.includes(a.name)).map((a) => a.name)
 
-  const results = useMemo(() => {
-    const q = f.q.toLowerCase().trim()
-    const min = f.min ? +f.min : null
-    const max = f.max ? +f.max : null
-    let r = all.filter((p) => {
-      if (f.tx && p.tx !== f.tx) return false
-      if (f.cat && p.category !== f.cat) return false
-      if (f.region && p.region !== f.region) return false
-      if (f.city && p.city !== f.city) return false
-      if (f.area && p.area !== f.area) return false
-      if (f.cur && p.currency !== f.cur) return false
-      // Price limits only apply within a selected currency (no conversion)
-      if (f.cur && (min != null || max != null)) {
-        if (p.priceDisplay === 'request' || p.price == null) return false
-        if (min != null && p.price < min) return false
-        if (max != null && p.price > max) return false
-      }
-      if (f.beds && (p.beds == null || p.beds < +f.beds)) return false
-      if (f.baths && (p.baths == null || p.baths < +f.baths)) return false
-      if (f.smin && effSize(p) < +f.smin) return false
-      if (f.smax && effSize(p) > +f.smax) return false
-      if (f.status && p.status !== f.status) return false
-      if (f.am.length && !f.am.every((a) => p.amenities.includes(a))) return false
-      if (q) {
-        const hay = [p.title, p.ref, p.category, p.area, p.city, p.region, p.short, ...p.amenities, ...p.highlights].join(' ').toLowerCase()
-        if (!q.split(/\s+/).every((w) => hay.includes(w))) return false
-      }
-      return true
-    })
-    const curOrder = (p) => (p.currency === 'TZS' ? 0 : 1)
-    const priced = (p) => p.priceDisplay !== 'request' && p.price != null
-    const sorts = {
-      featured: listingOrder,
-      newest: (a, b) => b.added.localeCompare(a.added) || (!!a.sample - !!b.sample),
-      // price sorting is done within each currency; price-on-request goes last
-      'price-asc': (a, b) => (priced(b) - priced(a)) || (curOrder(a) - curOrder(b)) || (a.price - b.price),
-      'price-desc': (a, b) => (priced(b) - priced(a)) || (curOrder(a) - curOrder(b)) || (b.price - a.price),
-      'size-desc': (a, b) => effSize(b) - effSize(a),
-    }
-    return [...r].sort(sorts[f.sort] || sorts.featured)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key])
-
-  const pages = Math.max(1, Math.ceil(results.length / PER_PAGE))
-  const page = Math.min(f.page, pages)
-  const shown = results.slice((page - 1) * PER_PAGE, page * PER_PAGE)
-  const mixedPriceSort = f.sort.startsWith('price') && !f.cur && new Set(results.map((p) => p.currency)).size > 1
+  const loading = search.loading
+  const meta = search.data?.meta
+  const total = meta?.total ?? 0
+  const shown = (search.data?.data ?? []).map(toListing)
+  const pages = meta?.last_page ?? 1
+  const page = meta?.page ?? f.page
+  const mixedPriceSort = !!meta?.mixed_currency_price_sort
 
   const activeCount = ['tx', 'cat', 'region', 'city', 'area', 'cur', 'min', 'max', 'beds', 'baths', 'smin', 'smax', 'status', 'q'].filter((k) => f[k]).length + f.am.length
   const goPage = (n) => { update({ page: n }, true); topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
-  const recentProps = recent.map(byRef).filter((p) => p && p.status !== 'Sold')
+  const recentProps = (recentApi.data?.data ?? []).map(toListing).filter((p) => p.status !== 'Sold')
 
   const filters = (
     <div className="filters-inner">
@@ -136,7 +99,7 @@ export default function Properties() {
         <label className="flabel" htmlFor="f-cat">Property type</label>
         <select id="f-cat" value={f.cat} onChange={(e) => update({ cat: e.target.value })}>
           <option value="">All types</option>
-          {CATEGORIES.map((c) => <option key={c.slug}>{c.name}</option>)}
+          {categories.map((c) => <option key={c.slug}>{c.name}</option>)}
         </select>
       </div>
 
@@ -200,7 +163,7 @@ export default function Properties() {
       <div className="fgroup">
         <span className="flabel">Features and amenities</span>
         <div className="amen-checks">
-          {AMENITIES.map((a) => (
+          {amenityNames.map((a) => (
             <label key={a} className={`amen-check ${f.am.includes(a) ? 'on' : ''}`}>
               <input type="checkbox" checked={f.am.includes(a)} onChange={() => update({ am: f.am.includes(a) ? f.am.filter((x) => x !== a) : [...f.am, a] })} />
               {a}
@@ -225,7 +188,7 @@ export default function Properties() {
             {filters}
             <div className="filters-mobile-foot">
               <button className="btn btn-outline" onClick={reset}>Clear</button>
-              <button className="btn btn-green" onClick={() => setPanel(false)}>Show {results.length} {results.length === 1 ? 'property' : 'properties'}</button>
+              <button className="btn btn-green" onClick={() => setPanel(false)}>Show {total} {total === 1 ? 'property' : 'properties'}</button>
             </div>
           </aside>
           {panel && <div className="nav-scrim" onClick={() => setPanel(false)} />}
@@ -236,7 +199,7 @@ export default function Properties() {
                 <Icon name="filter" size={16} /> Filters {activeCount > 0 && <span className="pill">{activeCount}</span>}
               </button>
               <p className="result-count" aria-live="polite">
-                {results.length ? <>Showing <strong>{(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, results.length)}</strong> of <strong>{results.length}</strong> {results.length === 1 ? 'property' : 'properties'}</> : 'No properties found'}
+                {loading ? 'Loading properties…' : search.error ? '' : total ? <>Showing <strong>{meta.from}–{meta.to}</strong> of <strong>{total}</strong> {total === 1 ? 'property' : 'properties'}</> : 'No properties found'}
               </p>
               <label className="sort">
                 <Icon name="sort" size={16} /><span className="sr-only">Sort by</span>
@@ -269,8 +232,10 @@ export default function Properties() {
               <p className="notice-inline"><Icon name="info" size={16} /> Sorted by price within each currency (TZS first, then USD). Prices are shown as listed.</p>
             )}
 
-            {loading ? (
-              <div className="grid-2 skeletons">{Array.from({ length: Math.min(4, results.length || 2) }, (_, i) => <div key={i} className="skeleton" />)}</div>
+            {search.error ? (
+              <LoadError error={search.error} onRetry={search.reload} />
+            ) : loading ? (
+              <CardSkeletons n={4} />
             ) : shown.length ? (
               <div className="grid-2">{shown.map((p) => <PropertyCard key={p.ref} p={p} />)}</div>
             ) : (
@@ -291,7 +256,6 @@ export default function Properties() {
                 <button disabled={page === pages} onClick={() => goPage(page + 1)} aria-label="Next page"><Icon name="right" size={18} /></button>
               </nav>
             )}
-            <p className="sample-note"><Icon name="info" size={15} /> Listings marked “Sample listing” are demonstration content.</p>
           </div>
         </div>
       </section>

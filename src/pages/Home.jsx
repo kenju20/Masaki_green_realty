@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
@@ -6,7 +6,10 @@ import { SectionHead } from '../components/Layout'
 import { usePageTitle } from '../lib/usePageTitle'
 import { NewsletterForm, PropertyCard } from '../components/Widgets'
 import { COMPANY, SERVICES, waLink } from '../data/company'
-import { CATEGORIES, listingOrder, publicProperties } from '../data/properties'
+import { CATEGORIES } from '../data/properties'
+import { useApi } from '../lib/useApi'
+import { toListing } from '../lib/listings'
+import { CardSkeletons } from '../components/ApiState'
 import { PUBLISHED } from '../data/articles'
 import ArticleCover from '../components/ArticleCover'
 import { fmtDate } from '../lib/format'
@@ -24,8 +27,8 @@ const QUICK = [
 
 function HeroSearch() {
   const nav = useNavigate()
-  const props = publicProperties()
-  const regions = [...new Set(props.map((p) => p.region))].sort()
+  const filters = useApi('/property-filters')
+  const regions = (filters.data?.locations ?? []).filter((r) => r.count).map((r) => r.region)
   const [tx, setTx] = useState('')
   const [cat, setCat] = useState('')
   const [region, setRegion] = useState('')
@@ -82,10 +85,13 @@ function HeroSearch() {
 
 export default function Home() {
   usePageTitle(null, 'Masaki Green Realty — property sales, rentals, management and investment advisory in Tanzania. Based in Masaki, Dar es Salaam.')
-  const all = publicProperties()
-  const featured = useMemo(() => all.filter((p) => p.featured).sort(listingOrder).slice(0, 8), [all])
-  const more = useMemo(() => all.filter((p) => !p.featured).sort(listingOrder).slice(0, 4), [all])
-  const counts = Object.fromEntries(CATEGORIES.map((c) => [c.name, all.filter((p) => p.category === c.name).length]))
+  // Listings and category counts come from the database (F17)
+  const latest = useApi('/properties', { sort: 'featured', per_page: 12 })
+  const filters = useApi('/property-filters')
+  const all = (latest.data?.data ?? []).map(toListing)
+  const featured = all.filter((p) => p.featured).slice(0, 8)
+  const more = all.filter((p) => !p.featured).slice(0, 4)
+  const counts = Object.fromEntries((filters.data?.categories ?? []).map((c) => [c.name, c.count]))
 
   return (
     <>
@@ -95,7 +101,7 @@ export default function Home() {
           <img src={hero1600} srcSet={`${hero800} 800w, ${hero1600} 1600w`} sizes="100vw" width="1600" height="1181" alt="" fetchPriority="high" decoding="async" />
         </div>
         <div className="hero-shade" />
-        <Link to="/property/amber-coast-residences-masaki" className="hero-caption">Amber Coast Residences, Masaki · artist’s impression</Link>
+        <Link to="/property/amber-coast-residences-masaki-mgr-0004" className="hero-caption">Amber Coast Residences, Masaki · artist’s impression</Link>
         <div className="container hero-in">
           <span className="eyebrow eyebrow-light">Buy · Sell · Invest</span>
           <h1>Your trusted property partner in Tanzania</h1>
@@ -131,7 +137,9 @@ export default function Home() {
           <SectionHead eyebrow="Featured & new" title="Our latest properties for sale and rent"
             text="Homes, apartments, land and commercial space, newly listed with Masaki Green Realty."
             action={<Link to="/properties" className="btn btn-outline">View all properties <Icon name="arrow" /></Link>} />
-          <div className="grid-4">{featured.map((p) => <PropertyCard key={p.ref} p={p} />)}</div>
+          {latest.loading || latest.error
+            ? <CardSkeletons n={4} className="grid-4" />
+            : <div className="grid-4">{(featured.length ? featured : all.slice(0, 8)).map((p) => <PropertyCard key={p.ref} p={p} />)}</div>}
         </div>
       </section>
 
@@ -145,7 +153,7 @@ export default function Home() {
               <Link key={c.slug} to={`/properties?cat=${encodeURIComponent(c.name)}`} className="cat-card">
                 <span className="cat-ico"><Icon name={c.icon} size={26} /></span>
                 <strong>{c.name}</strong>
-                <small>{counts[c.name] ? `${counts[c.name]} sample ${counts[c.name] === 1 ? 'listing' : 'listings'}` : 'Enquire for options'}</small>
+                <small>{counts[c.name] ? `${counts[c.name]} ${counts[c.name] === 1 ? 'listing' : 'listings'}` : 'Enquire for options'}</small>
               </Link>
             ))}
           </div>
@@ -232,15 +240,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* RECENT */}
-      <section className="section">
-        <div className="container">
-          <SectionHead eyebrow="More properties" title="Explore other property types"
-            text="Offices, retail, holiday homes and more. These listings are samples showing the range of property we cover."
-            action={<Link to="/properties" className="btn btn-outline">Browse all <Icon name="arrow" /></Link>} />
-          <div className="grid-4">{more.map((p) => <PropertyCard key={p.ref} p={p} />)}</div>
-        </div>
-      </section>
+      {/* RECENT: other listings, shown when there are listings beyond the featured ones */}
+      {featured.length > 0 && more.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <SectionHead eyebrow="More properties" title="Explore other property types"
+              text="Offices, retail, holiday homes and more."
+              action={<Link to="/properties" className="btn btn-outline">Browse all <Icon name="arrow" /></Link>} />
+            <div className="grid-4">{more.map((p) => <PropertyCard key={p.ref} p={p} />)}</div>
+          </div>
+        </section>
+      )}
 
       {/* INSIGHTS */}
       <section className="section bg-soft">

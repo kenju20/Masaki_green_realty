@@ -213,6 +213,20 @@ class PublicListingsApiTest extends TestCase
         $this->getJson('/api/properties/compare?refs=A,B,C,D,E')->assertStatus(422);
     }
 
+    public function test_listings_by_reference_for_saved_and_recently_viewed(): void
+    {
+        $a = $this->make();
+        $sold = $this->make(['availability' => 'sold']);
+        $draft = $this->make(['publication' => 'draft']);
+
+        $res = $this->getJson('/api/properties/by-refs?refs='.strtolower($sold->reference).",{$a->reference},{$draft->reference},MGR-9999")->assertOk();
+        $this->assertSame([$sold->reference, $a->reference], collect($res->json('data'))->pluck('reference')->all()); // order kept, sold included
+        $this->assertSame('sold', $res->json('data.0.availability'));
+        $this->assertSame([$draft->reference, 'MGR-9999'], $res->json('not_found'));
+        $this->getJson('/api/properties/by-refs')->assertOk()->assertJsonPath('data', []);
+        $this->getJson('/api/properties/by-refs?refs='.implode(',', array_map(fn ($i) => "MGR-{$i}", range(1000, 1050))))->assertStatus(422);
+    }
+
     public function test_filter_options_count_searchable_listings_only(): void
     {
         $this->make(['cat' => 'land', 'area' => 'Kisemvule', 'beds' => null, 'baths' => null, 'land' => 1, 'amenities' => ['Title deed'], 'cur' => 'TZS']);

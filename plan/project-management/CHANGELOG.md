@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B8 currency — in review)
+## 2026-11-26 (F17 listings from the database — in review)
+- B8 merged into main (PR #26); DEC-097 recorded before merging (always show both TZS and USD).
+- Approved DEC-098 (F17 covers listings only; new item F26 for articles, FAQ and pages after B13).
+- Built F17 on branch `section/c-f17-listings-api`: `src/lib/api.js`, `useApi`, `toListing` (API → the site's listing shape, so the look stays); home featured listings, category counts and search regions; Properties page search, filters, sorting and pages on the server, filter choices from the database; property page with photos, artist's-impression note, similar listings, sold banner and "not found"; Compare, Saved and recently viewed; loading cards and a "Try again" message; server photos in `PropertyImage` (800/1600 srcset). Preview banner and sample listings gone; hero caption link updated to the new address. Property pages no longer pre-rendered (B14). Dev proxy for `/api` and `/uploads`. Backend: `GET /api/properties/by-refs`.
+- Tests: 153 Laravel tests passing (1 new); lint 0 warnings; release build pre-renders 15 pages. Browser check on the local MariaDB with the 8 real listings (all pages, filters, sorts, pages, gallery, save/compare across reloads, recently viewed, sold, not found, error and retry, phone).
+- Docs: README, backend README, BUILD_PLAN (F17, F26), BACKEND_CHECKLIST §8 done, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-003, K-017).
+
+## 2026-11-26 (B8 currency — merged)
 - B7 merged into main (PR #25).
 - The lawyer gave the go-ahead on USD prices (DEC-095, closes DEC-075; K-004 resolved), on condition that both TZS and USD are always shown (DEC-097). Approved DEC-096 (exchange rate details).
 - Built B8 on branch `section/c-b8-currency`: Bank of Tanzania rate reader (USD average from the Exchange Rates page; misreads refused, last good rate kept); `rates:fetch` command; Super admin Exchange rate page (rate in use, history, Update now, manual entry, activity log); approximate price in the other currency in the listings API (`price.approx`) and `GET /api/exchange-rate`. `BOT_RATES_URL` in `.env.example`. No database changes.

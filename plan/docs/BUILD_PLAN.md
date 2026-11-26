@@ -46,8 +46,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B5 Properties and approval. **Slug and URL created from the property details at upload** (category, bedrooms, area, reference), kept stable after publishing (DEC-047).
 - [x] B6 Photos and videos (GD resize, WebP, size caps; DEC-093, DEC-094). Also imports the 8 real listings MGR-0001 to MGR-0008 with their photos (DEC-091), and resizes agent photos (K-009).
 - [x] B7 Search and discovery API (`/api/properties`, compare, filters).
-- [r] B8 Currency (Bank of Tanzania rate, approx. price, manual fallback; DEC-095, DEC-096).
-- [ ] F17 Frontend reads listings, articles, FAQ and pages from the API (DEC-025). Sample listings and the preview banner hidden.
+- [x] B8 Currency (Bank of Tanzania rate, approx. price, manual fallback; DEC-095, DEC-096).
+- [r] F17 Frontend reads **listings** from the API (DEC-025, DEC-098): home, Properties, property page, Compare, Saved, recently viewed. Sample listings and the preview banner gone. Articles, FAQ and pages moved to F26.
 - [ ] F18 **Price display per listing** (DEC-051): Fixed, Negotiable, Slightly negotiable, optional From and Price on request, chosen by agent, admin or super admin.
 - [ ] F19 **Approx. converted price** shown with the rate date (DEC-050); USD shown clearly for international visitors (DEC-061). Data ready since B8 (`price.approx`, `/api/exchange-rate`). Also: payment-currency FAQ answer, unhide the currency article (DEC-079), final price wording (DEC-095). **Both TZS and USD always shown** (DEC-097).
 - [ ] F20 **Client register and login** pages (DEC-033). Backend endpoints ready since B3 (`/api/auth/*`).
@@ -64,6 +64,7 @@ Safe to do first; the site stays a static build until Phase B.
 
 ## Phase E — Content, SEO, dashboards, release
 - [ ] B13 Content management (pages, team, blog, settings).
+- [ ] F26 **Articles, FAQ and page text** read from the backend (DEC-098; split from F17).
 - [ ] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054).
 - [ ] B15 Admin and agent dashboards as Laravel pages (DEC-065).
 - [ ] B16 PDF brochures.

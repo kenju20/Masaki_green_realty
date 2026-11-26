@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { useHydrated } from '../lib/useHydrated'
 import logoColor from '../assets/brand/masaki-logo-full-color-180w.webp'
 import logoColor2x from '../assets/brand/masaki-logo-full-color-360w.webp'
 import logoWhite from '../assets/brand/masaki-logo-full-white-180w.webp'
@@ -23,22 +22,7 @@ const NAV = [
   ['/contact', 'Contact'],
 ]
 
-export function DemoBar() {
-  // Shown in the pre-rendered page; hidden right after load if the visitor closed it this visit (F16)
-  const hydrated = useHydrated()
-  const [closed, setClosed] = useState(false)
-  let closedBefore = false
-  if (hydrated) { try { closedBefore = sessionStorage.getItem('mgr_demo_bar') === 'closed' } catch { /* ignore */ } }
-  if (closed || closedBefore) return null
-  return (
-    <div className="demobar">
-      <div className="container demobar-in">
-        <span><Icon name="info" size={16} /> <strong>Preview website.</strong> Listings marked “Sample” and the Insights articles are demonstration content.</span>
-        <button aria-label="Dismiss notice" onClick={() => { setClosed(true); try { sessionStorage.setItem('mgr_demo_bar', 'closed') } catch { /* ignore */ } }}><Icon name="x" size={16} /></button>
-      </div>
-    </div>
-  )
-}
+// The preview banner (DemoBar) was removed in F17: listings now come from the database.
 
 export function Header() {
   const { saved, compare } = useStore()

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { CompareTray, DemoBar, Footer, FloatingWhatsApp, Header, Toasts } from './components/Layout'
+import { CompareTray, Footer, FloatingWhatsApp, Header, Toasts } from './components/Layout'
 import Home from './pages/Home'
 import Properties from './pages/Properties'
 import PropertyDetail from './pages/PropertyDetail'
@@ -25,7 +25,6 @@ export default function App() {
     <>
       <a href="#main" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <ScrollManager />
-      <DemoBar />
       <Header />
       <main id="main" tabIndex={-1}>
         <Routes>
