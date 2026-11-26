@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | F17 Site reads listings from the database |
-| Status | in review (pull request on `section/c-f17-listings-api`) |
+| Status | in review (PR #27 on `section/c-f17-listings-api`) |
 | Next | F18 Price display per listing, after F17 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -40,7 +40,7 @@ Status values: planned · in progress · in review · done.
 | C | B6 Photos and videos | done (merged 2026-11-26) | section/c-b6-media, PR #24 | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
 | C | B7 Search and discovery API | done (merged 2026-11-26) | section/c-b7-search-api, PR #25 | Read-only public API for F17; no decisions needed |
 | C | B8 Currency | done (merged 2026-11-26) | section/c-b8-currency, PR #26 | DEC-095 (lawyer go-ahead), DEC-096 (BoT rate, manual fallback) |
-| C | F17 Site reads listings from the database | in review | section/c-f17-listings-api | DEC-098: listings only; articles, FAQ, pages in F26 after B13 |
+| C | F17 Site reads listings from the database | in review | section/c-f17-listings-api, PR #27 | DEC-098: listings only; articles, FAQ, pages in F26 after B13 |
 | C–E | F18–F26, B9–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
