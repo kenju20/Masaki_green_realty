@@ -92,11 +92,11 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] Fallbacks: "Update now" button and manual rate entry for Super admin (`/admin/exchange-rate`); failed fetch keeps the last good rate
 
 ## 9. Multilingual (DEC-040)
-- [ ] Interface text in language files (English at launch; ready for more, DEC-063)
-- [ ] Translatable content: properties, pages, services, FAQ, blog
-- [ ] Language in URLs (e.g. `/en/...`, `/sw/...`), hreflang tags, language switcher data for the frontend
-- [ ] Google Cloud Translation on save (DEC-042): stored, editable by admin, marked machine translated; retry if the API fails
-- [ ] Missing translation falls back to English
+- [x] Interface text in language files (English at launch; ready for more, DEC-063) — backend and email text use `__()`; the React interface text moves to language files when a second language is added (DEC-107)
+- [ ] Translatable content: properties, pages, services, FAQ, blog — properties done in B9 (API `?lang=`, English fallback); pages, services, FAQ and blog with content management (B13); category, amenity and area names stay English for now (K-024)
+- [x] Language in URLs (e.g. `/en/...`, `/sw/...`), hreflang tags, language switcher data for the frontend — English keeps today's addresses, other languages `/sw/...` (DEC-107); `GET /api/languages`; hreflang tags are added with the first translated pages
+- [x] Google Cloud Translation on save (DEC-042): stored, editable by admin, marked machine translated; retry if the API fails — `Translator`, `ListingTranslations`, hourly `translations:fill`; off until a key and a second language are set. The admin screen to edit other-language text comes with the first added language
+- [x] Missing translation falls back to English
 
 ## 10. Enquiries and leads
 - [x] Property enquiry and general contact forms; spam protection and validation — `POST /api/enquiries`: validation, consent, spam-trap field, 5 per 10 minutes (DEC-104). React forms connect in F23

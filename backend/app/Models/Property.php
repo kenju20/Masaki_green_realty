@@ -63,9 +63,16 @@ class Property extends Model
         return 'properties/'.strtolower($this->reference);
     }
 
-    public function text(string $locale = self::LOCALE): ?PropertyTranslation
+    /**
+     * Listing text in a language, falling back to English where there's no translation (B9, DEC-107).
+     * Without an argument: the language of the current request (English on staff pages).
+     */
+    public function text(?string $locale = null): ?PropertyTranslation
     {
-        return $this->translations->firstWhere('locale', $locale);
+        $locale ??= app()->getLocale();
+
+        return $this->translations->firstWhere('locale', $locale)
+            ?? $this->translations->firstWhere('locale', self::LOCALE);
     }
 
     public function title(): string

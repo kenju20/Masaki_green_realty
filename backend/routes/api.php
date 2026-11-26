@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AgentProfileController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\PropertyController;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
 // Rate limits: the third throttle parameter gives each its own counter (F20 fix).
@@ -48,3 +49,6 @@ Route::middleware('throttle:120,1,listings')->group(function () {
 
 // Website enquiries (B10, DEC-104): 5 per 10 minutes per connection, plus a spam-trap field
 Route::post('enquiries', [EnquiryController::class, 'store'])->middleware('throttle:5,10,enquiries');
+
+// Languages for the website's switcher (B9, DEC-107); hidden while English only
+Route::get('languages', fn () => response()->json(Locales::forSwitcher()));
