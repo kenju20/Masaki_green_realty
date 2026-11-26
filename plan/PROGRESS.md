@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | A — Frontend design and content |
 | Section | F11 Insights / blog |
-| Status | in review (pull request on `section/a-f11-insights`) |
+| Status | in review (PR #13 on `section/a-f11-insights`) |
 | Next | F12 Code warnings, after F11 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -26,7 +26,7 @@ Status values: planned · in progress · in review · done.
 | A | F8 Privacy, Terms, Cookies | done (merged 2026-11-26) | section/a-f8-legal-pages, PR #10 | DEC-055, DEC-076, DEC-077. Drafts; lawyer check required; 2 PENDING CONFIRMATION items |
 | A | F9 Price wording | done (merged 2026-11-26) | section/a-f9-price-wording, PR #11 | DEC-050; neutral "shown as listed" wording while DEC-075 is open. The converted price itself is F19 |
 | A | F10 Photos (WebP) | done (merged 2026-11-26) | section/a-f10-photos, PR #12 | DEC-054, DEC-078. Phone set 3.1 MB (was 8.4 MB) |
-| A | F11 Insights / blog | in review | section/a-f11-insights | DEC-058, DEC-079. Currency sample article hidden until the lawyer answers |
+| A | F11 Insights / blog | in review | section/a-f11-insights, PR #13 | DEC-058, DEC-079. Currency sample article hidden until the lawyer answers |
 | A | F12 Code warnings | planned | | Lint now shows 5 warnings, not 3 (newer oxlint) |
 | A | F13 Newsletter placement | planned | | |
 | A | F14 Contact details + enquiry type | planned | | Question 4 |
