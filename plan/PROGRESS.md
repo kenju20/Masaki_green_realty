@@ -7,10 +7,10 @@ Status values: planned · in progress · in review · done.
 ## Now
 | Item | Value |
 | --- | --- |
-| Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done; F24 is the last item) |
-| Section | F24 Newsletter sign-up |
-| Status | in review (PR #38 on `section/d-f24-newsletter`) |
-| Next | Phase E starts with B13 Content management, after F24 is approved and merged |
+| Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
+| Section | B13a Insights management |
+| Status | in review (PR #39 on `section/e-b13a-insights`) |
+| Next | B13b FAQ, legal pages and team, after B13a is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -51,11 +51,12 @@ Status values: planned · in progress · in review · done.
 | D | B12 Scheduled jobs | done (merged 2026-11-26) | section/d-b12-scheduled-jobs, PR #35 | DEC-106 |
 | D | B9 Multilingual groundwork | done (merged 2026-11-26) | section/d-b9-multilingual, PR #36 | DEC-107 |
 | D | F23 Enquiry forms send to the backend | done (merged 2026-11-26) | section/d-f23-enquiry-forms, PR #37 | DEC-108 |
-| D | F24 Newsletter sign-up | in review | section/d-f24-newsletter, PR #38 | DEC-109. Last item of Phase D |
-| E | F25, F26, B13–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
+| D | F24 Newsletter sign-up | done (merged 2026-11-26) | section/d-f24-newsletter, PR #38 | DEC-109. Phase D complete |
+| E | B13a Insights management | in review | section/e-b13a-insights, PR #39 | DEC-110, DEC-111 |
+| E | B13b, B13c, F25, F26, B14–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for F24. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for B13a. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

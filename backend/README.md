@@ -108,6 +108,14 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
 - Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
 
+## Insights (B13a, DEC-110, DEC-111)
+
+- Admin `/admin/insights` (`manage-content`: Admins and Super admin): drafts, preview, publish now / schedule (`status=scheduled`, live once `published_at` passes, no cron), archive, back to draft; permanent delete needs `delete-permanently`. Slug follows the title until first published. Cover photos via `ImageProcessor` (800/1600 WebP) in `uploads/insights/`.
+- Article text: `App\Support\ArticleText` turns the simple editor format into `{h}`, `{p}`, `{list}` blocks (no HTML). Read time ≈ 200 words/minute.
+- Categories: `blog_categories` in Admin > Lists (`insight-categories`), seeded by `BlogCategorySeeder`. Tags from a comma-separated field (`Tag::idsFor`).
+- API (published only): `GET /api/insights` (`category`, `tag`, `per_page`), `GET /api/insights/{slug}`, `GET /api/insights/categories`.
+- `php artisan insights:import-drafts [--export=dir]`: the current articles (`database/data/current-articles.json`) as drafts, and `insights-drafts.sql` for phpMyAdmin.
+
 ## Newsletter (F24, DEC-109)
 
 - `POST /api/newsletter` (`email`, `consent` required, `source` home/footer; spam-trap `website`; 5 per 10 minutes): always the same answer. New or returning people get `NewsletterConfirm` (signed link, 7 days, `GET /api/newsletter/confirm/{id}` → `/newsletter/confirmed`). No second email within 10 minutes.

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Amenity;
+use App\Models\BlogCategory;
 use App\Models\Category;
 use App\Models\Location;
 use App\Models\PriceDisplayOption;
@@ -27,6 +28,8 @@ class ListsController extends Controller
         'locations' => ['model' => Location::class, 'title' => 'Locations', 'one' => 'location'],
         // DEC-039, DEC-099: renamed or new options show on the site as the listing's price terms
         'price-display' => ['model' => PriceDisplayOption::class, 'title' => 'Price display', 'one' => 'price display option'],
+        // Insights categories (B13a, DEC-111)
+        'insight-categories' => ['model' => BlogCategory::class, 'title' => 'Insights categories', 'one' => 'Insights category'],
     ];
 
     public function index(string $list): View
@@ -94,6 +97,7 @@ class ListsController extends Controller
                     Rule::unique('locations')->where(fn ($q) => $q->where('region', $request->input('region'))->where('city', $request->input('city')))->ignore($ignore)],
             ], ['area.unique' => 'This area is already in the list for that city.']),
             'amenities' => $request->validate($sort + ['name' => ['required', 'string', 'max:80', Rule::unique('amenities')->ignore($ignore)]]),
+            'insight-categories' => $request->validate($sort + ['name' => ['required', 'string', 'max:80', Rule::unique('blog_categories')->ignore($ignore)]]),
             'price-display' => $request->validate($sort + ['label' => ['required', 'string', 'max:80', Rule::unique('price_display_options', 'label')->ignore($ignore)]]),
             default => $request->validate($sort + ['name' => ['required', 'string', 'max:80']]),
         };

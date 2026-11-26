@@ -15,7 +15,7 @@ DB_USER="${DB_USER:?set DB_USER}"
 DB_PASS="${DB_PASS:?set DB_PASS}"
 TMP_DB="mgr_sql_build_$$"
 OUT="$(cd "$(dirname "$0")" && pwd)"
-SEED_TABLES="migrations categories amenities locations price_display_options settings users"
+SEED_TABLES="migrations categories amenities locations price_display_options blog_categories settings users"
 CNF="$(mktemp)"; trap 'rm -f "$CNF"' EXIT
 printf '[client]\nhost=%s\nport=%s\nuser=%s\npassword=%s\n' "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASS" > "$CNF"
 

@@ -8,6 +8,7 @@ The server has no SSH, so `php artisan migrate` can't run there. Instead, each r
 | `seed.sql` | First installation only, right after `schema.sql` | Starting data: 9 categories, 16 amenities, 11 search areas, 5 price display options, site settings, first Super admin (no password, DEC-082), and the `migrations` list |
 | `upgrade-<version>.sql` | Each later release that changes the database | Only the changes since the previous release |
 | `upgrade-f24-newsletter.sql` | Only for a database installed from the B2 files (before F24) | Adds `newsletter_subscribers.confirmed_at` (DEC-109) |
+| `upgrade-b13a-insights.sql` | Only for a database installed before B13a (after the F24 upgrade) | Adds `blog_categories.is_active` and the 7 Insights categories (DEC-111) |
 
 ## Rebuilding `schema.sql` and `seed.sql`
 

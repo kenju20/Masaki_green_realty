@@ -5,7 +5,7 @@
 <div class="tabs">
     @foreach ($lists as $key => $l)<a href="{{ route('admin.lists.index', $key) }}" @class(['on' => $list === $key])>{{ $l['title'] }}</a>@endforeach
 </div>
-<p class="muted">Switch an item off to stop it being chosen for new listings. Items are never deleted, so existing listings keep them.@if ($list === 'price-display') The label is shown next to the price on the website (e.g. "Negotiable"); "Fixed", "From" and "Price on request" show the price as fixed, "From …" or no amount.@endif</p>
+<p class="muted">Switch an item off to stop it being chosen for new {{ $list === 'insight-categories' ? 'articles' : 'listings' }}. Items are never deleted, so existing {{ $list === 'insight-categories' ? 'articles' : 'listings' }} keep them.@if ($list === 'price-display') The label is shown next to the price on the website (e.g. "Negotiable"); "Fixed", "From" and "Price on request" show the price as fixed, "From …" or no amount.@endif</p>
 <div class="panel">
     <h2 class="h2">Add {{ $cfg['one'] }}</h2>
     <form method="POST" action="{{ route('admin.lists.store', $list) }}" class="add-row">@csrf

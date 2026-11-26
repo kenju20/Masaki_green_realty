@@ -46,11 +46,12 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 | Search areas: Dar es Salaam first | `locations` (10 Dar es Salaam areas + Kisemvule, Pwani) | DEC-064 |
 
 ## Starting data (`seed.sql`)
-9 categories · 16 amenities · 11 locations · 5 price display options · 11 settings (names, contacts, WhatsApp, emails, locale, unlinked social accounts) · 1 Super admin (`admin@masakigreenrealty.co.tz`, no password).
+9 categories · 7 Insights categories · 16 amenities · 11 locations · 5 price display options · 11 settings (names, contacts, WhatsApp, emails, locale, unlinked social accounts) · 1 Super admin (`admin@masakigreenrealty.co.tz`, no password).
 
 ## Added later (upgrade SQL files)
 - **F24** (`upgrade-f24-newsletter.sql`): `newsletter_subscribers.confirmed_at` (double opt-in, DEC-109). Included in `schema.sql` for new installations.
-- Blog, FAQ and services translation tables come with content management (B13); anything else is recorded here when added.
+- **B13a** (`upgrade-b13a-insights.sql`): `blog_categories.is_active`, and the 7 Insights categories as starting data (DEC-111).
+- FAQ table with B13b; anything else is recorded here when added.
 
 ## Tables and columns
 
@@ -374,6 +375,7 @@ Unique together: (page_id, locale).
 | `name` | varchar(80) | no |  |  |
 | `slug` | varchar(80) | no |  | unique |
 | `sort_order` | smallint(5) unsigned | no | 0 |  |
+| `is_active` | tinyint(1) | no | 1 | switched off in Admin > Lists, never deleted (B13a, DEC-111) |
 | `created_at` | timestamp | yes |  |  |
 | `updated_at` | timestamp | yes |  |  |
 
