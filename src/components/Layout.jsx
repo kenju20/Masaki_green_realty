@@ -5,9 +5,12 @@ import logoColor2x from '../assets/brand/masaki-logo-full-color-360w.webp'
 import logoWhite from '../assets/brand/masaki-logo-full-white-180w.webp'
 import logoWhite2x from '../assets/brand/masaki-logo-full-white-360w.webp'
 import { COMPANY, SERVICE_LINKS, SOCIAL, waLink } from '../data/company'
-import { useStore } from '../lib/store'
+import { useStore } from '../lib/useStore'
 import Icon from './Icon'
 import Newsletter from './Newsletter'
+
+// Worked out once when the site loads (used in the footer)
+const YEAR = new Date().getFullYear()
 
 const NAV = [
   ['/', 'Home'],
@@ -36,10 +39,12 @@ export function DemoBar() {
 
 export function Header() {
   const { saved, compare } = useStore()
-  const [menu, setMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const loc = useLocation()
-  useEffect(() => setMenu(false), [loc.pathname])
+  // The menu remembers the page it was opened on, so it closes by itself when the page changes
+  const [menuPath, setMenuPath] = useState(null)
+  const menu = menuPath === loc.pathname
+  const setMenu = (open) => setMenuPath((cur) => ((typeof open === 'function' ? open(cur === loc.pathname) : open) ? loc.pathname : null))
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
     on(); window.addEventListener('scroll', on, { passive: true })
@@ -133,7 +138,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
+          <span>© {YEAR} {COMPANY.name}. All rights reserved.</span>
           <span className="footer-legal">
             <Link to="/privacy">Privacy Policy</Link>
             <Link to="/terms">Terms &amp; Conditions</Link>
@@ -220,12 +225,4 @@ export function SectionHead({ eyebrow, title, text, center, action }) {
       {action}
     </div>
   )
-}
-
-export function usePageTitle(title, description) {
-  useEffect(() => {
-    document.title = title ? `${title} | ${COMPANY.name}` : `${COMPANY.name} | Buy. Sell. Invest.`
-    const m = document.querySelector('meta[name="description"]')
-    if (m && description) m.setAttribute('content', description)
-  }, [title, description])
 }

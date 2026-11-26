@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Icon from '../components/Icon'
-import { PageHero, usePageTitle } from '../components/Layout'
+import { PageHero } from '../components/Layout'
+import { usePageTitle } from '../lib/usePageTitle'
 import { Empty, PropertyCard } from '../components/Widgets'
 import { AMENITIES, CATEGORIES, byRef, listingOrder, publicProperties } from '../data/properties'
-import { useStore } from '../lib/store'
+import { useStore } from '../lib/useStore'
 
 const PER_PAGE = 6
 const SORTS = [

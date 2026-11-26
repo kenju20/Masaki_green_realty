@@ -2,7 +2,11 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F11 Insights — in review)
+## 2026-11-26 (F12 code warnings — in review)
+- F11 merged into main (PR #13).
+- Built F12 on branch `section/a-f12-lint-warnings` (DEC-054): lint 5 warnings → 0. Removed the unused `hasPhoto` export; moved `usePageTitle` to `src/lib/usePageTitle.js` and `useStore` (with the store context) to `src/lib/useStore.js`, updating imports; footer year worked out once at load; mobile menu now remembers the page it was opened on and closes itself on page change (no setState in an effect). No visible changes. No new decisions.
+
+## 2026-11-26 (F11 Insights — merged)
 - F10 merged into main (PR #12).
 - Approved DEC-079 (branded article covers; currency sample article hidden until the lawyer answers).
 - Built F11 on branch `section/a-f11-insights` (DEC-058): new ArticleCover component (navy or green by category, category icon and name) on the Insights list, lead card, article pages and the home page Insights cards, replacing the drawn illustrations and their "Illustration" tag. Category buttons in one row that scrolls sideways (fade at the edge), search on the same line on desktop and above the row on phones. Article share buttons use the real Facebook and X icons. The article "Need help with…?" button uses a category-to-service map that can point to any of the 8 services (articles may override). Sample article "Understanding property prices listed in TZS and USD" hidden everywhere (lists, related, home, direct link); its category chip disappears as it has no other articles. Articles stay labelled as samples; no new articles written.
