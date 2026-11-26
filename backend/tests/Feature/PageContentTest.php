@@ -36,7 +36,7 @@ class PageContentTest extends TestCase
 
     private function data(string $html): array
     {
-        $this->assertSame(1, preg_match('#<script>window\.__MGR_DATA__=(.*?)</script></head>#s', $html, $m), 'embedded data missing');
+        $this->assertSame(1, preg_match('#<script>window\.__MGR_DATA__=(.*?)</script>#s', $html, $m), 'embedded data missing');
 
         return json_decode($m[1], true);
     }
@@ -106,7 +106,7 @@ class PageContentTest extends TestCase
         \App\Models\Setting::put('phone', '+255 700 111 222');
         \App\Models\Setting::put('social_links', ['facebook' => 'https://www.facebook.com/example', 'instagram' => null, 'x' => null, 'linkedin' => null], 'json');
         \App\Models\Setting::applyToConfig();
-        foreach (['/', '/about', '/contact', '/properties', '/faq', '/insights', '/account/login', '/property/some-listing'] as $path) {
+        foreach (['/', '/about', '/contact', '/properties', '/faq', '/insights', '/account/login', '/compare'] as $path) {
             $company = $this->data($this->get($path)->getContent())['/settings?']['company'];
             $this->assertSame('+255 700 111 222', $company['phone'], $path);
             $this->assertSame(['facebook' => 'https://www.facebook.com/example'], $company['social'], $path);

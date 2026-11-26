@@ -122,11 +122,11 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] Site settings: contacts, social links, analytics IDs (Super admin) — B13c (DEC-113): contacts and social links, Clear cache; no analytics IDs (the site uses no analytics)
 
 ## 14. SEO
-- [ ] Server-rendered HTML for property pages: title, meta, main details, price, structured data (DEC-031)
-- [ ] Meta and canonical for all other pages; pre-rendered React pages served correctly (DEC-027)
-- [ ] `sitemap.xml` (all languages) and `robots.txt`
-- [ ] SEO checklist and completeness indicator before publishing (Req §10.2)
-- [ ] Rule for sold / rented / archived property pages (keep, redirect or remove): **to decide**
+- [x] Server-rendered HTML for property pages: title, meta, main details, price in both currencies, structured data (DEC-031, DEC-116)
+- [x] Meta and canonical for all other pages; pre-rendered React pages served correctly (DEC-027); readable HTML for Insights, articles, FAQ and legal pages (DEC-116)
+- [x] `sitemap.xml` (all languages) and `robots.txt` (search engines allowed only on the live site) — B14
+- [x] SEO checklist and completeness indicator before publishing (Req §10.2): advice and a score, never blocking (DEC-116)
+- [x] Rule for sold / rented / archived property pages: sold and rented stay online, not indexed, out of the sitemap; archived or deleted answer "gone" (410) with similar listings (DEC-116)
 
 ## 15. Admin and agent dashboards
 - [ ] Built as Laravel server pages (DEC-065), same brand look as the public site

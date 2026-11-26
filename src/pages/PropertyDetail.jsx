@@ -164,15 +164,32 @@ export default function PropertyDetail() {
   const res = useApi(`/properties/${slug}`)
   const p = res.data ? toListing(res.data.property) : null
   const notFound = res.error?.status === 404
+  const gone = res.error?.status === 410 // archived or deleted after being listed (B14, DEC-116)
   const { saved, compare, toggleSaved, toggleCompare, addRecent } = useStore()
   const [brochure, setBrochure] = useState(false)
-  usePageTitle(p ? `${p.title} in ${p.area} — ${p.ref}` : notFound ? 'Property not found' : 'Property', p ? `${p.short} ${txLabel(p.tx)} in ${p.area}, ${p.city}.` : undefined)
+  usePageTitle(p ? `${p.title} in ${p.area} — ${p.ref}` : gone ? 'This property is no longer listed' : notFound ? 'Property not found' : 'Property', p ? `${p.short} ${txLabel(p.tx)} in ${p.area}, ${p.city}.` : undefined)
   const ref = p?.ref
   const isAvailable = !!p?.available
   useEffect(() => { if (ref && isAvailable) addRecent(ref) }, [ref, isAvailable, addRecent])
 
   if (res.loading) {
     return <div className="container section" aria-busy="true"><div className="skeleton detail-skeleton" /><p className="sr-only">Loading property…</p></div>
+  }
+  if (gone) {
+    const others = (res.error.data?.similar ?? []).map(toListing)
+    return (
+      <div className="container section">
+        <Empty icon="home" title="This property is no longer listed" text="It has been taken off the market. Here are similar properties, or tell us what you are looking for.">
+          <div className="btn-row center"><Link className="btn btn-green" to="/properties">Browse properties</Link><Link className="btn btn-outline" to="/contact">Contact us</Link></div>
+        </Empty>
+        {others.length > 0 && (
+          <section className="similar-gone">
+            <h2 className="h-md">Similar properties</h2>
+            <div className="grid-3">{others.map((x) => <PropertyCard key={x.ref} p={x} />)}</div>
+          </section>
+        )}
+      </div>
+    )
   }
   if (res.error && !notFound) {
     return <div className="container section"><LoadError error={res.error} onRetry={res.reload} title="We could not load this property" /></div>

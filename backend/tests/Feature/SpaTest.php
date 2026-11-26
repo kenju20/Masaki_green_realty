@@ -32,7 +32,7 @@ class SpaTest extends TestCase
     public static function pages(): array
     {
         return array_map(fn ($p) => [$p], [
-            '/', '/properties', '/property/5-bedroom-house-mbezi-beach-mgr-0002', '/compare', '/saved',
+            '/', '/properties', '/compare', '/saved',
             '/services', '/about', '/insights', '/faq',
             '/contact', '/privacy', '/terms', '/cookies',
             '/account', '/account/login', '/account/register', '/account/forgot-password', '/account/reset-password',
@@ -43,10 +43,17 @@ class SpaTest extends TestCase
     #[DataProvider('pages')]
     public function test_every_public_page_address_serves_the_react_site(string $path): void
     {
+        // database pages (Insights, FAQ, legal) get their own title and readable content (B14)
         $this->get($path)
             ->assertOk()
-            ->assertSee('Masaki SPA test shell', false)
+            ->assertSee('<div id="root"', false)
             ->assertHeader('Content-Type', 'text/html; charset=UTF-8');
+    }
+
+    public function test_an_unknown_listing_gets_the_site_with_a_404_status(): void
+    {
+        // listings that exist get their page and SEO (tested in SeoTest, B14)
+        $this->get('/property/5-bedroom-house-mbezi-beach-mgr-0002')->assertNotFound()->assertSee('Masaki SPA test shell', false);
     }
 
     public function test_the_page_is_never_cached_so_new_releases_show_at_once(): void
@@ -92,11 +99,11 @@ class SpaTest extends TestCase
     {
         $this->prerender('', '<h1>Prerendered home</h1>');
         $this->prerender('about', '<h1>Prerendered about</h1>');
-        $this->prerender('property/sample-villa', '<h1>Prerendered villa</h1>');
+        $this->prerender('services', '<h1>Prerendered services</h1>');
 
         $this->get('/')->assertOk()->assertSee('Prerendered home', false);
         $this->get('/about')->assertOk()->assertSee('Prerendered about', false)->assertDontSee('Masaki SPA test shell', false);
-        $this->get('/property/sample-villa')->assertOk()->assertSee('Prerendered villa', false);
+        $this->get('/services')->assertOk()->assertSee('Prerendered services', false);
         $this->assertStringContainsString('no-store', $this->get('/about')->headers->get('Cache-Control'));
     }
 
@@ -109,9 +116,9 @@ class SpaTest extends TestCase
 
     public function test_pages_without_a_pre_rendered_file_fall_back_to_the_shell(): void
     {
-        $file = SpaController::prerenderedPath('property/not-prerendered-yet');
+        $file = SpaController::prerenderedPath('contact');
         $this->assertFileDoesNotExist($file);
-        $this->get('/property/not-prerendered-yet')->assertOk()->assertSee('Masaki SPA test shell', false);
+        $this->get('/contact')->assertOk()->assertSee('Masaki SPA test shell', false);
     }
 
     public function test_unknown_addresses_never_use_a_pre_rendered_file(): void

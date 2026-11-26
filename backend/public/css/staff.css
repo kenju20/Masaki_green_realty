@@ -144,3 +144,11 @@ details summary { cursor: pointer; margin-top: 16px; font-weight: 600; color: va
 .legal-section.empty { border-style: dashed; opacity: .85; }
 .team-thumb { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 tr.muted td { color: var(--muted); }
+/* B14 advisory SEO checklist */
+.seo-check { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line, #e3e7ec); }
+.seo-check .h2 { display: flex; align-items: center; gap: 8px; }
+.seo-good { background: #e8f3e5; color: #1b5e0d; } .seo-ok { background: #fff4d6; color: #7a5300; } .seo-low { background: #fdecea; color: #8a1c12; }
+.seo-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.seo-list li { padding: 6px 0; border-top: 1px solid var(--line, #e3e7ec); }
+.seo-pass > span:first-child { color: #1b5e0d; } .seo-todo > span:first-child { color: #7a5300; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
