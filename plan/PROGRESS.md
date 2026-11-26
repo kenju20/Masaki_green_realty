@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | B — Backend foundation + indexable addresses (Phase A done) |
 | Section | F16 Pre-rendering |
-| Status | in review (pull request on `section/b-f16-prerendering`) |
+| Status | in review (PR #21 on `section/b-f16-prerendering`) |
 | Next | B4 Agents (Phase C), after F16 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -34,7 +34,7 @@ Status values: planned · in progress · in review · done.
 | B | B2 Database and SQL files | done (merged 2026-11-26) | section/b-b2-database, PR #18 | DEC-022, DEC-082. 32 tables; schema.sql + seed.sql tested on MariaDB 10.11 |
 | B | B3 Login, roles and permissions | done (merged 2026-11-26) | section/b-b3-auth-roles, PR #19 | DEC-083. /admin/login, /agent/login, client API, Sanctum |
 | B | F15 Real page addresses | done (merged 2026-11-26) | section/b-f15-real-addresses, PR #20 | DEC-047, DEC-084. Laravel serves React; canonical per page; old # links not redirected |
-| B | F16 Pre-rendering | in review | section/b-f16-prerendering | DEC-027, DEC-085. 29 finished pages; no new packages |
+| B | F16 Pre-rendering | in review | section/b-f16-prerendering, PR #21 | DEC-027, DEC-085. 29 finished pages; no new packages |
 | C–E | F17–F25, B4–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
