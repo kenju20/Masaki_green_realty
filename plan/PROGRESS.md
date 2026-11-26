@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | B6 Photos and videos |
-| Status | in review (pull request on `section/c-b6-media`) |
+| Status | in review (PR #24 on `section/c-b6-media`) |
 | Next | B7 Search and discovery API, after B6 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -37,7 +37,7 @@ Status values: planned · in progress · in review · done.
 | B | F16 Pre-rendering | done (merged 2026-11-26) | section/b-f16-prerendering, PR #21 | DEC-027, DEC-085. 29 finished pages; no new packages |
 | C | B4 Agents | done (merged 2026-11-26) | section/c-b4-agents, PR #22 | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
 | C | B5 Properties and approval | done (merged 2026-11-26) | section/c-b5-properties, PR #23 | DEC-089 to DEC-092. Agent and admin listing pages, approval, lists |
-| C | B6 Photos and videos | in review | section/c-b6-media | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
+| C | B6 Photos and videos | in review | section/c-b6-media, PR #24 | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
 | C–E | F17–F25, B7–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
