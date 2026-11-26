@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | A — Frontend design and content |
 | Section | F10 Photos (WebP) |
-| Status | in review (pull request on `section/a-f10-photos`) |
+| Status | in review (PR #12 on `section/a-f10-photos`) |
 | Next | F11 Insights / blog, after F10 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -25,7 +25,7 @@ Status values: planned · in progress · in review · done.
 | A | F7 FAQ rewrite | done (merged 2026-11-26) | section/a-f7-faq, PR #9 | DEC-048, DEC-061. Legal answers are drafts for a lawyer; payment currency left out (DEC-075) |
 | A | F8 Privacy, Terms, Cookies | done (merged 2026-11-26) | section/a-f8-legal-pages, PR #10 | DEC-055, DEC-076, DEC-077. Drafts; lawyer check required; 2 PENDING CONFIRMATION items |
 | A | F9 Price wording | done (merged 2026-11-26) | section/a-f9-price-wording, PR #11 | DEC-050; neutral "shown as listed" wording while DEC-075 is open. The converted price itself is F19 |
-| A | F10 Photos (WebP) | in review | section/a-f10-photos | DEC-054, DEC-078. Phone set 3.1 MB (was 8.4 MB) |
+| A | F10 Photos (WebP) | in review | section/a-f10-photos, PR #12 | DEC-054, DEC-078. Phone set 3.1 MB (was 8.4 MB) |
 | A | F11 Insights / blog | planned | | Question 6. Sample article "TZS or USD?" explains USD pricing, the topic of DEC-075; sample, removed in F25 |
 | A | F12 Code warnings | planned | | Lint now shows 5 warnings, not 3 (newer oxlint) |
 | A | F13 Newsletter placement | planned | | |
