@@ -4,6 +4,8 @@ namespace App\Notifications;
 
 use App\Models\AgentApplication;
 use App\Models\Property;
+use App\Notifications\Concerns\RetriesEmail;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -11,8 +13,10 @@ use Illuminate\Notifications\Notification;
  * Alerts to admin@ for items waiting for review (B11; BACKEND_CHECKLIST §10):
  * new or updated agent applications, listings submitted or changed after publishing.
  */
-class StaffAlert extends Notification
+class StaffAlert extends Notification implements ShouldQueue
 {
+    use RetriesEmail;
+
     public function __construct(public object $subject, public string $event) {}
 
     public function via(object $notifiable): array

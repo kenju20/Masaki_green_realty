@@ -108,6 +108,13 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
 - Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
 
+## Scheduled jobs (B12, DEC-106)
+
+- Schedule in `routes/console.php`: heartbeat (`App\Support\CronStatus`), `rates:fetch` 09:00 and `rates:fetch --retry` 12:00 EAT, `applications:clean` 03:00 (rejected > 1 month, DEC-088), weekly `auth:clear-resets` and `queue:prune-failed --hours=720`, and `queue:work --stop-when-empty` last on every run. One cPanel cron line every 5 minutes (DEPLOYMENT.md §2.8).
+- Website emails are queued (`Notifications\Concerns\RetriesEmail`: 3 tries, backoff 60/300/900 s). Password reset and verification use `ResetPasswordEmail` / `VerifyEmailMessage` through `Mailer::send`. `TestEmail` stays immediate.
+- No cron (no run in 15 minutes): `App\Support\Maintenance` sends queued emails after the response (`app()->terminating`) and runs the clean-up from the staff dashboard once a day.
+- Super admin > Email: cron status, emails waiting, failed emails with "Try again" (`App\Support\FailedEmails`).
+
 ## Exchange rate (B8, DEC-020, DEC-021, DEC-095, DEC-096)
 
 - `App\Support\ExchangeRates`: reads the USD average from the Bank of Tanzania Exchange Rates page (`BOT_RATES_URL`; no data feed exists), one row per trading date; refuses misreads (outside 1,000–10,000 TZS/USD, bad date) and keeps the last good rate. `php artisan rates:fetch` (daily via cron in B12).

@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Notifications\ResetPasswordEmail;
+use App\Notifications\VerifyEmailMessage;
+use App\Support\Mailer;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -71,5 +74,16 @@ class User extends Authenticatable implements MustVerifyEmail
     public function agentDisplay(): HasOne
     {
         return $this->hasOne(AgentDisplaySetting::class);
+    }
+
+    /** Password reset and verification go through the safe, queued sender (B12, fixes K-005). */
+    public function sendPasswordResetNotification($token): void
+    {
+        Mailer::send($this, new ResetPasswordEmail($token));
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        Mailer::send($this, new VerifyEmailMessage);
     }
 }

@@ -3,12 +3,16 @@
 namespace App\Notifications;
 
 use App\Models\Enquiry;
+use App\Notifications\Concerns\RetriesEmail;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /** New enquiry, to the mailbox picked by the visitor or the listing (B10/B11, DEC-049, DEC-080). Reply goes to the visitor. */
-class NewLead extends Notification
+class NewLead extends Notification implements ShouldQueue
 {
+    use RetriesEmail;
+
     public function __construct(public Enquiry $enquiry) {}
 
     public function via(object $notifiable): array

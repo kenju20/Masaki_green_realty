@@ -109,11 +109,11 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 ## 11. Emails
 - [x] SMTP through info@ (password only in `.env` on the server); Super admin > Email shows the settings in use (never the password) and sends a test email (DEC-105)
 - [x] Templates: enquiry received (visitor), new lead (staff and agent), application received / approved / rejected / more info, listing submitted / approved / sent back, password reset, email verification — branded layout with logo and company footer. English only for now; text is translatable for B9 (DEC-105)
-- [ ] Database queue sent by cron; send immediately if cron is unavailable — B11 sends immediately and logs failures without losing the saved data; the queue switch is B12
+- [x] Database queue sent by cron; send immediately if cron is unavailable — B12: queued emails, sent by the schedule, or straight after the page when cron isn't running; 3 tries, then Super admin > Email > Failed emails (DEC-106)
 
 ## 12. Scheduled jobs
-- [ ] Laravel schedule: daily exchange rate (09:00 EAT, retry 12:00), queued emails every run, weekly clean-up
-- [ ] One cPanel cron line (DEPLOYMENT.md §2.8); fallbacks tested with cron switched off
+- [x] Laravel schedule: daily exchange rate (09:00 EAT, retry 12:00 only if that failed), queued emails every run, daily clean-up of rejected applications (DEC-088), weekly tidy-up (`routes/console.php`)
+- [x] One cPanel cron line (DEPLOYMENT.md §2.8); fallbacks tested with cron switched off — the site detects cron; Super admin > Email shows the last run
 
 ## 13. Content management
 - [ ] Pages: Home sections, About, Services, FAQ, Privacy, Terms, Cookies

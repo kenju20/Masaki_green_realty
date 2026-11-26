@@ -3,6 +3,8 @@
 namespace App\Notifications;
 
 use App\Models\Enquiry;
+use App\Notifications\Concerns\RetriesEmail;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -10,8 +12,10 @@ use Illuminate\Notifications\Notification;
  * Copy of a lead for the agent (B11). Never contains the visitor's phone or email (DEC-104):
  * the office follows up with them.
  */
-class LeadForAgent extends Notification
+class LeadForAgent extends Notification implements ShouldQueue
 {
+    use RetriesEmail;
+
     public function __construct(public Enquiry $enquiry, public bool $assigned = false) {}
 
     public function via(object $notifiable): array

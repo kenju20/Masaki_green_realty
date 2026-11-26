@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\ActivityLog;
+use App\Support\DiskUsage;
+use App\Support\Maintenance;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -132,8 +134,10 @@ class StaffAuthController extends Controller
 
     public function dashboard(string $area): View
     {
+        Maintenance::catchUp(); // fallbacks when cron isn't running (B12, DEC-106)
+
         // Upload disk usage for the Super admin (B6): keeps an eye on the Basic plan's disk limit
-        $usage = $area === 'admin' && auth()->user()->isSuperAdmin() ? \App\Support\DiskUsage::summary() : null;
+        $usage = $area === 'admin' && auth()->user()->isSuperAdmin() ? DiskUsage::summary() : null;
 
         return view('staff.dashboard', ['area' => $area, 'usage' => $usage]);
     }

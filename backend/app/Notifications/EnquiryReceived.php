@@ -3,12 +3,16 @@
 namespace App\Notifications;
 
 use App\Models\Enquiry;
+use App\Notifications\Concerns\RetriesEmail;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /** "We've received your enquiry" to the visitor, if they gave an email (B11, DEC-105). */
-class EnquiryReceived extends Notification
+class EnquiryReceived extends Notification implements ShouldQueue
 {
+    use RetriesEmail;
+
     public function __construct(public Enquiry $enquiry) {}
 
     public function via(object $notifiable): array

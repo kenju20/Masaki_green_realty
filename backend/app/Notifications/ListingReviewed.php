@@ -3,12 +3,16 @@
 namespace App\Notifications;
 
 use App\Models\Property;
+use App\Notifications\Concerns\RetriesEmail;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /** To the listing's agent when an admin approves it or sends it back (B11; fixes K-011). */
-class ListingReviewed extends Notification
+class ListingReviewed extends Notification implements ShouldQueue
 {
+    use RetriesEmail;
+
     public function __construct(public Property $listing, public bool $approved) {}
 
     public function via(object $notifiable): array

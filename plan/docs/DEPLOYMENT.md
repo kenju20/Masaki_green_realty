@@ -97,17 +97,22 @@ Cron is how the site runs jobs on its own: the daily Bank of Tanzania rate updat
   Replace `CPUSER` with your cPanel username. If the PHP path doesn't exist on your server, use `/usr/local/bin/php` instead, or ask the host for "the PHP 8.5 command-line path".
 - Leave "Cron Email" empty, or put your email in it for one day to see any errors, then remove it.
 
-What the schedule runs (set in the code):
-| Job | When |
+What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-106):
+| Job | When (East Africa Time) |
 | --- | --- |
-| Fetch the TZS/USD rate from the Bank of Tanzania and recalculate converted prices | Daily, 09:00 East Africa Time, with one retry at 12:00 |
-| Send queued emails (enquiry alerts, application and listing status emails) | Every run (every 5 minutes) |
-| Clean old temporary files and logs | Weekly |
+| Record that cron ran (shown on Super admin > Email) | Every run |
+| Fetch the TZS/USD rate from the Bank of Tanzania and recalculate converted prices | Daily 09:00; one retry at 12:00 only if the 09:00 try failed |
+| Delete agent applications rejected more than 1 month ago, with their photos (DEC-088) | Daily 03:00 |
+| Remove expired password-reset links and failed-email records older than 30 days | Weekly, Sunday 04:00 |
+| Send queued emails (tried 3 times, about 1, 5 and 15 minutes apart; then listed as failed) | Every run, last |
 
-**If Cron Jobs is not available on the plan (fallback, built into the admin panel):**
-- Super admin > **Exchange rate** (`/admin/exchange-rate`): **"Update now from the Bank of Tanzania"** button, which fetches the rate on demand (B8). Command for the cron job: `php artisan rates:fetch` (set up in B12).
-- A field to type the rate by hand if the Bank of Tanzania source is unreachable; the site shows the date of the rate in use.
-- Emails are sent immediately when the enquiry or status change happens instead of being queued (slightly slower page response).
+**Check it works:** within 5 minutes of adding the job, Super admin > **Email** (`/admin/email`) shows **Running** with the time of the last run. If it still says **Not running** after 10 minutes, the PHP path in the command is probably wrong: try the other path above, or ask the host.
+
+**If Cron Jobs is not available on the plan, the site handles it by itself (DEC-106):** it notices that no run has happened in the last 15 minutes and switches to these fallbacks.
+- Emails are sent straight after each page, once the page has reached the visitor, so nobody waits for the mail server. Failed ones retry the next time an email is sent or a staff member opens their dashboard.
+- The daily clean-up runs when any staff member opens their dashboard, at most once a day.
+- Exchange rate: Super admin > **Exchange rate** (`/admin/exchange-rate`) has **"Update now from the Bank of Tanzania"** and a field to type the rate by hand (B8). The site always shows the date of the rate in use.
+- **Failed emails** (with or without cron): Super admin > Email lists emails that failed 3 times, with the mail server's reason and **Try again**.
 
 ### 2.9 First login and checks
 1. **Give the Super admin a password (DEC-082).** The seeded account `admin@masakigreenrealty.co.tz` has no password, because the repository is public.
