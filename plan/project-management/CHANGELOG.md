@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F10 photos — in review)
+## 2026-11-26 (F11 Insights — in review)
+- F10 merged into main (PR #12).
+- Approved DEC-079 (branded article covers; currency sample article hidden until the lawyer answers).
+- Built F11 on branch `section/a-f11-insights` (DEC-058): new ArticleCover component (navy or green by category, category icon and name) on the Insights list, lead card, article pages and the home page Insights cards, replacing the drawn illustrations and their "Illustration" tag. Category buttons in one row that scrolls sideways (fade at the edge), search on the same line on desktop and above the row on phones. Article share buttons use the real Facebook and X icons. The article "Need help with…?" button uses a category-to-service map that can point to any of the 8 services (articles may override). Sample article "Understanding property prices listed in TZS and USD" hidden everywhere (lists, related, home, direct link); its category chip disappears as it has no other articles. Articles stay labelled as samples; no new articles written.
+- Before/after screenshots in plan/docs/build-evidence/f11/.
+
+## 2026-11-26 (F10 photos — merged)
 - F9 merged into main (PR #11).
 - Approved DEC-078: one-time WebP conversion with scripts/photos_to_webp.py, no new package.
 - Built F10 on branch `section/a-f10-photos` (DEC-054): 61 listing photos converted to WebP at 800 px (all) and 1600 px (54 large enough), never enlarged. PropertyImage now uses srcset + sizes (default: full width on phones, half the screen on larger screens; main gallery 66vw; thumbnails 160px; full-screen view 100vw). Originals moved to plan/assets/photos-original/ and no longer shipped. Phone set totals 3.1 MB and desktop set 4.8 MB, against 8.4 MB of JPGs before; visitors download one size per photo. README and CPANEL_DEPLOYMENT photo instructions updated.
