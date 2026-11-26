@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F13 newsletter — in review)
+## 2026-11-26 (F14 enquiry type — in review)
+- F13 merged into main (PR #15).
+- Approved DEC-080 (keep the 7 enquiry choices and map them to mailboxes).
+- Built F14 on branch `section/a-f14-enquiry-type` (DEC-049): form label "What is this about?" on the contact and service forms; `ENQUIRY_ROUTES` (choice → route key) and `PROPERTY_ROUTES` (sale/rent) added to `src/data/company.js` for the backend (B10, F23). Mailbox addresses are not in the frontend; routing table added to BRAND_AND_CONTACTS §5.1. Checked that only info@ is shown on the site (legal@ on the Privacy Policy only). support@ choice left as an open question.
+- Screenshot in plan/docs/build-evidence/f14/.
+
+## 2026-11-26 (F13 newsletter — merged)
 - F12 merged into main (PR #14).
 - Built F13 on branch `section/a-f13-newsletter` (DEC-052): newsletter sign-up section added to the home page (between Insights and Contact), using the footer's existing wording and the same form. Both forms still say sign-up is "coming soon" until the backend stores subscribers (F24). Added a short privacy line with a Privacy Policy link under both forms, and readable message colours on light backgrounds. No new decisions.
 - Screenshots in plan/docs/build-evidence/f13/.
