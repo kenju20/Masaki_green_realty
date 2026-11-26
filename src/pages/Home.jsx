@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { useCompany } from '../lib/company'
 import { Link, useNavigate } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { SectionHead } from '../components/Layout'
 import { usePageTitle } from '../lib/usePageTitle'
 import { NewsletterForm, PropertyCard } from '../components/Widgets'
-import { COMPANY, SERVICES, waLink } from '../data/company'
+import { SERVICES } from '../data/company'
 import { CATEGORIES } from '../data/properties'
 import { useApi } from '../lib/useApi'
 import { toListing } from '../lib/listings'
@@ -84,6 +85,7 @@ function HeroSearch() {
 }
 
 export default function Home() {
+  const { COMPANY, waLink } = useCompany()
   usePageTitle(null, 'Masaki Green Realty — property sales, rentals, management and investment advisory in Tanzania. Based in Masaki, Dar es Salaam.')
   // Listings and category counts come from the database (F17)
   const latest = useApi('/properties', { sort: 'featured', per_page: 12 })
@@ -281,7 +283,7 @@ export default function Home() {
             <a href={COMPANY.phoneHref} className="ccard"><Icon name="phone" /><span><small>Call us</small>{COMPANY.phoneDisplay}</span></a>
             <a href={waLink('Hello Masaki Green Realty, I would like to discuss my property.')} target="_blank" rel="noopener noreferrer" className="ccard"><Icon name="whatsapp" /><span><small>WhatsApp</small>{COMPANY.whatsappDisplay}</span></a>
             <a href={`mailto:${COMPANY.email}`} className="ccard"><Icon name="mail" /><span><small>Email</small>{COMPANY.email}</span></a>
-            <Link to="/contact" className="ccard"><Icon name="pin" /><span><small>Visit</small>190 Kimweri Road, Masaki</span></Link>
+            <Link to="/contact" className="ccard"><Icon name="pin" /><span><small>Visit</small>{COMPANY.address.slice(0, 2).join(', ')}</span></Link>
           </div>
         </div>
       </section>

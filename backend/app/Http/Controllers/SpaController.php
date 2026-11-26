@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Api\ContentController;
 use App\Http\Controllers\Api\InsightController;
+use App\Http\Controllers\Api\SettingsController as ApiSettingsController;
 use App\Models\BlogPost;
 use App\Support\Locales;
 use Illuminate\Http\Request;
@@ -90,6 +91,13 @@ class SpaController extends Controller
         $page = $usePrerendered ? self::prerenderedPath($path) : $shell;
         $html = file_get_contents($page);
 
+        // The "needs JavaScript" message with the company details from Settings (F26b)
+        if ($known) {
+            $c = config('company');
+            $msg = e("This website needs JavaScript enabled. Contact {$c['name']} on {$c['phone']} or {$c['email']}.");
+            $html = preg_replace_callback('#<noscript>.*?</noscript>#s', fn () => "<noscript>{$msg}</noscript>", $html, 1);
+        }
+
         // Content from the database the page needs, put into the page so it shows at once (F26a)
         if ($known && ($data = self::initialData($path))) {
             $json = json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -105,7 +113,8 @@ class SpaController extends Controller
 
     /**
      * The API answers a page asks for first, keyed exactly like the React useApi requests
-     * ('/faq?', '/insights?per_page=50'), so the page needs no request after loading (F26a).
+     * ('/faq?', '/insights?per_page=50'), so the page needs no request after loading (F26a),
+     * plus the company details on every page (F26b).
      *
      * @return array<string, mixed>
      */
@@ -113,8 +122,10 @@ class SpaController extends Controller
     {
         $insights = fn (int $n) => app(InsightController::class)->index(Request::create('/api/insights', 'GET', ['per_page' => $n]))->getData(true);
         $content = app(ContentController::class);
+        // Company details from Settings on every page (F26b, DEC-115)
+        $settings = ['/settings?' => app(ApiSettingsController::class)->show()->getData(true)];
 
-        return match (true) {
+        return $settings + match (true) {
             $path === '' => ['/insights?per_page=3' => $insights(3)],
             $path === 'insights' => ['/insights?per_page=50' => $insights(50)],
             (bool) preg_match('#^insights/([a-z0-9-]+)$#', $path, $m) => [

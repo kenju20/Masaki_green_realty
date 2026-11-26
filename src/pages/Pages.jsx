@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
+import { useCompany } from '../lib/company'
 import { Link, useParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs, PageHero, SectionHead } from '../components/Layout'
 import { canonicalUrl, usePageTitle } from '../lib/usePageTitle'
 import { Accordion, EnquiryForm, Empty } from '../components/Widgets'
-import { COMPANY, MORE_SERVICES, SERVICES, waLink } from '../data/company'
+import { MORE_SERVICES, SERVICES } from '../data/company'
 
 const ALL_SERVICES = [...SERVICES, ...MORE_SERVICES]
 
@@ -21,6 +22,7 @@ import { fmtDate } from '../lib/format'
 const jump = (slug) => (e) => { e.preventDefault(); document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth' }) }
 
 export function Services() {
+  const { waLink } = useCompany()
   usePageTitle('Our Services', 'Property sales, rentals, management, investment advisory, consultation, legal inputs, joint ventures and marketing opportunities in Tanzania.')
   const [interest, setInterest] = useState({ type: SERVICES[0].interest, message: '' })
   const [formKey, setFormKey] = useState(0)
@@ -101,6 +103,7 @@ export function Services() {
 
 /* ================= ABOUT ================= */
 export function About() {
+  const { COMPANY, waLink } = useCompany()
   usePageTitle('About Us', 'Masaki Green Realty is a Tanzania-based real estate company headquartered in Masaki, Dar es Salaam.')
   return (
     <>
@@ -335,6 +338,7 @@ export function Article() {
 
 /* ================= FAQ ================= */
 export function FAQ() {
+  const { waLink } = useCompany()
   usePageTitle('Frequently Asked Questions', 'Answers to common questions about buying, renting and investing in property in Tanzania, including guidance for international buyers and tenants.')
   const [group, setGroup] = useState(0)
   // Questions from Admin > FAQ (F26a, DEC-112)
@@ -376,7 +380,8 @@ export function FAQ() {
 
 /* ================= CONTACT ================= */
 export function Contact() {
-  usePageTitle('Contact Us', 'Contact Masaki Green Realty: 190 Kimweri Road, Masaki, Dar es Salaam. Telephone and WhatsApp +255 657 633 698.')
+  const { COMPANY, waLink } = useCompany()
+  usePageTitle('Contact Us', `Contact ${COMPANY.name}: ${COMPANY.addressLine}. Telephone ${COMPANY.phoneDisplay}, WhatsApp ${COMPANY.whatsappDisplay}.`)
   return (
     <>
       <PageHero eyebrow="Contact us" title="Let’s talk property" crumbs={[['Home', '/'], ['Contact']]}
@@ -443,6 +448,7 @@ export function Blocks({ blocks }) {
 
 /* About page team from Admin > Team (F26a, DEC-112) */
 function TeamGrid() {
+  const { COMPANY } = useCompany()
   const { data, error, loading, reload } = useApi('/team')
   if (loading) return <CardSkeletons n={2} className="team-grid" />
   if (error) return <LoadError error={error} onRetry={reload} title="We could not load the team" />

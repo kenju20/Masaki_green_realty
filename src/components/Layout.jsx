@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useCompany } from '../lib/company'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../lib/useAuth'
 import logoColor from '../assets/brand/masaki-logo-full-color-180w.webp'
 import logoColor2x from '../assets/brand/masaki-logo-full-color-360w.webp'
 import logoWhite from '../assets/brand/masaki-logo-full-white-180w.webp'
 import logoWhite2x from '../assets/brand/masaki-logo-full-white-360w.webp'
-import { COMPANY, SERVICE_LINKS, SOCIAL, waLink } from '../data/company'
+import { SERVICE_LINKS, SOCIAL } from '../data/company'
 import { useStore } from '../lib/useStore'
 import Icon from './Icon'
 import Newsletter from './Newsletter'
@@ -26,6 +27,7 @@ const NAV = [
 // The preview banner (DemoBar) was removed in F17: listings now come from the database.
 
 export function Header() {
+  const { COMPANY, waLink } = useCompany()
   const { saved, compare } = useStore()
   const { user } = useAuth()
   const [scrolled, setScrolled] = useState(false)
@@ -92,6 +94,7 @@ export function Header() {
 }
 
 export function Footer() {
+  const { COMPANY, waLink } = useCompany()
   return (
     <footer className="footer">
       <div className="container">
@@ -106,10 +109,14 @@ export function Footer() {
           <div className="footer-brand">
             <Link to="/" className="footer-logo"><img src={logoWhite} srcSet={`${logoWhite} 1x, ${logoWhite2x} 2x`} alt="Masaki Green Realty" width="180" height="114" loading="lazy" /></Link>
             <p>{COMPANY.promise} Property sales, rentals, management and investment advisory, from Masaki, Dar es Salaam, serving clients across Tanzania.</p>
-            {/* Icons only: the accounts are not linked yet (DEC-057) */}
-            <ul className="footer-social" aria-label="Social media, links coming soon">
-              {SOCIAL.map((s) => <li key={s.icon} title={`${s.name} (coming soon)`}><Icon name={s.icon} size={18} title={s.name} /></li>)}
-            </ul>
+            {/* Only networks with a page address in Super admin > Settings (DEC-113, F26b) */}
+            {SOCIAL.some((s) => COMPANY.social?.[s.key]) && (
+              <ul className="footer-social" aria-label="Social media">
+                {SOCIAL.filter((s) => COMPANY.social?.[s.key]).map((s) => (
+                  <li key={s.key}><a href={COMPANY.social[s.key]} target="_blank" rel="noopener noreferrer" aria-label={`${COMPANY.name} on ${s.name}`}><Icon name={s.icon} size={18} /></a></li>
+                ))}
+              </ul>
+            )}
           </div>
           <div>
             <h4>Company</h4>
@@ -146,6 +153,7 @@ export function Footer() {
 }
 
 export function FloatingWhatsApp() {
+  const { waLink } = useCompany()
   return (
     <a className="wa-float" href={waLink('Hello Masaki Green Realty, I have a property enquiry.')} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
       <Icon name="whatsapp" size={28} />

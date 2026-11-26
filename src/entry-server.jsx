@@ -6,6 +6,7 @@ import { StaticRouter } from 'react-router-dom'
 import App from './App'
 import { StoreProvider } from './lib/store'
 import { AuthProvider } from './lib/auth'
+import { CompanyProvider } from './lib/company'
 import { HeadContext } from './lib/usePageTitle'
 
 // Every public address to pre-render. Compare and Saved are left out: they only show
@@ -26,11 +27,13 @@ export function render(url) {
     <StrictMode>
       <HeadContext.Provider value={collector}>
         <StaticRouter location={url}>
-          <AuthProvider>
-            <StoreProvider>
-              <App />
-            </StoreProvider>
-          </AuthProvider>
+          <CompanyProvider>
+            <AuthProvider>
+              <StoreProvider>
+                <App />
+              </StoreProvider>
+            </AuthProvider>
+          </CompanyProvider>
         </StaticRouter>
       </HeadContext.Provider>
     </StrictMode>

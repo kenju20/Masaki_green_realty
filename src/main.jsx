@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { StoreProvider } from './lib/store'
 import { AuthProvider } from './lib/auth'
+import { CompanyProvider } from './lib/company'
 import './styles.css'
 
 // Normal page addresses (e.g. /properties), DEC-047. The Laravel app serves this
@@ -11,11 +12,13 @@ import './styles.css'
 const app = (
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <StoreProvider>
-          <App />
-        </StoreProvider>
-      </AuthProvider>
+      <CompanyProvider>
+        <AuthProvider>
+          <StoreProvider>
+            <App />
+          </StoreProvider>
+        </AuthProvider>
+      </CompanyProvider>
     </BrowserRouter>
   </StrictMode>
 )

@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F26a content pages from the database — in review)
+## 2026-11-26 (F26b company details from Settings — in review)
+- F26a merged into main (PR #42).
+- Recorded DEC-115 (company details from Settings on every page; approved with "GO").
+- Built F26b on branch `section/e-f26b-company-details`: `CompanyProvider`/`useCompany` give every component the Settings values (14 components; header strip, footer, contact, property page, agent card, Home, become-an-agent, page titles, Contact search description); all WhatsApp buttons use the Settings number; footer social icons only for networks with an address; Laravel embeds the details on every page and fills in the "needs JavaScript" message; hard-coded address on Home fixed.
+- Tests: 249 Laravel tests passing (1 new, covering 8 page types); lint 0 warnings; release build; browser check with changed phone, WhatsApp, address and a Facebook link (all pages and WhatsApp links follow; only the Facebook icon shows), then restored (original details, no icons).
+- Docs: BUILD_PLAN, PROGRESS (next: B14), MASTER_CHECKLIST, KNOWN_ISSUES (K-026 fixed, new K-029), backend README.
+
+## 2026-11-26 (F26a content pages from the database — merged)
 - B13c merged into main (PR #41).
 - Approved DEC-114 (F26 split into F26a/F26b; Insights launch with what the team publishes; F26a approach as defaults, confirmed on merge).
 - Built F26a on branch `section/e-f26a-content-from-backend`: Insights list and articles (photo or branded cover, read time, related, "Articles coming soon"), Home "Latest insights" (hidden when none), FAQ (groups, notes, answers with lists), Privacy/Terms/Cookies (review notice follows its switch; "Last updated" otherwise), About team (photos from uploads), all from the API; Laravel embeds each page's content (`window.__MGR_DATA__`) so pages show at once without extra requests; unpublished article addresses are 404; sample-article notes removed; code copies (`articles.js`, `faqs.js`, `legal.js`, `TEAM`) deleted; pre-rendered pages now 7.

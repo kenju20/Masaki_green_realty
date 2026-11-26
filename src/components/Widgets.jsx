@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
+import { useCompany } from '../lib/company'
 import { Link } from 'react-router-dom'
-import { COMPANY, ENQUIRY_TYPES, waLink } from '../data/company'
+import { ENQUIRY_TYPES } from '../data/company'
 import { apiSend } from '../lib/api'
 import { approxPrice, bedsText, formatPrice, location, priceTag, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
@@ -63,6 +64,7 @@ const phoneOk = (v) => /^\+?[0-9\s()-]{9,}$/.test(v)
 const FIELDS = ['name', 'phone', 'email', 'type', 'message', 'consent']
 
 export function EnquiryForm({ property, defaultType, defaultMessage = '', compact = false, title = 'Send an enquiry', source = 'contact_form' }) {
+  const { COMPANY, waLink } = useCompany()
   const [f, setF] = useState({
     name: '', email: '', phone: '',
     type: defaultType || (property ? (property.tx === 'sale' ? 'Buying a property' : 'Renting a property') : 'General enquiry'),

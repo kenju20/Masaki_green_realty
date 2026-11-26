@@ -113,6 +113,7 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - `SpaController::initialData()` puts the API answers a page needs into the HTML it sends (`window.__MGR_DATA__`, keyed like the React `useApi` requests, e.g. `/faq?`, `/insights?per_page=50`), safely escaped. Home, Insights, each article, FAQ, the legal pages and About.
 - Unpublished or unknown articles (`/insights/{slug}`) get status 404.
 - Insights, FAQ and the legal pages aren't pre-rendered any more (they change in the admin); search-engine HTML for them comes in B14.
+- Every page also carries `/settings?` (company details, F26b); the React `CompanyProvider` (`src/lib/company.jsx`) applies them after loading. The `<noscript>` message is filled in from Settings.
 
 ## Site settings (B13c, DEC-113)
 

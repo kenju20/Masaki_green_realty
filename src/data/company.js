@@ -29,8 +29,7 @@ export const COMPANY = {
   ],
 }
 
-export const waLink = (text) =>
-  `https://wa.me/${COMPANY.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+// WhatsApp links use the number from Settings: useCompany().waLink (src/lib/company.jsx, F26b).
 
 export const SERVICES = [
   {
@@ -167,12 +166,13 @@ export const MORE_SERVICES = [
 // Every service the footer lists (DEC-057)
 export const SERVICE_LINKS = [...SERVICES, ...MORE_SERVICES].map(({ slug, name }) => ({ slug, name }))
 
-// Social media shown in the footer as icons only, with no links yet (DEC-057).
+// Social networks the footer can show (DEC-057). Only those with a page address in
+// Super admin > Settings get an icon (DEC-113, F26b); `key` matches the Settings keys.
 export const SOCIAL = [
-  { icon: 'facebook', name: 'Facebook' },
-  { icon: 'instagram', name: 'Instagram' },
-  { icon: 'xsocial', name: 'X' },
-  { icon: 'linkedin', name: 'LinkedIn' },
+  { key: 'facebook', icon: 'facebook', name: 'Facebook' },
+  { key: 'instagram', icon: 'instagram', name: 'Instagram' },
+  { key: 'x', icon: 'xsocial', name: 'X' },
+  { key: 'linkedin', icon: 'linkedin', name: 'LinkedIn' },
 ]
 
 // The About page team now comes from Admin > Team (F26a, DEC-112); the photos in src/assets/team are the import source.

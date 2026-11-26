@@ -2,8 +2,8 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-114). Live build status: plan/PROGRESS.md.
-Updated 2026-11-26: Phase A (F1–F14) merged. Phase B (B1–B3, F15, F16) merged. Phase C (B4–B8, F17–F22) merged. Phase D merged. Phase E: B13a–c merged; F26a in review.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-115). Live build status: plan/PROGRESS.md.
+Updated 2026-11-26: Phase A (F1–F14) merged. Phase B (B1–B3, F15, F16) merged. Phase C (B4–B8, F17–F22) merged. Phase D merged. Phase E: B13a–c and F26a merged; F26b in review.
 
 ---
 
@@ -17,7 +17,7 @@ Updated 2026-11-26: Phase A (F1–F14) merged. Phase B (B1–B3, F15, F16) merge
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). Phases A–D and B13a–c merged; F26a in review.
+9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). Phases A–D, B13a–c and F26a merged; F26b in review.
 10. ~~**Lawyer's advice on currency** (DEC-075)~~ ✅ Go-ahead given (DEC-095); written advice to be filed. Still open: a lawyer check of the FAQ legal answers (F7) and legal pages (F8).
 11. **Data protection (F8):** PDPC registration number; hosting server country; create the legal@ mailbox.
 
@@ -112,7 +112,8 @@ Updated 2026-11-26: Phase A (F1–F14) merged. Phase B (B1–B3, F15, F16) merge
 - ✅ F22 Agent details on the property page: merged 2026-11-26 (PR #32, DEC-103). Phase C complete
 - ✅ F23 Enquiry forms send to the backend: merged 2026-11-26 (PR #37, DEC-108)
 - ✅ F24 Newsletter sign-up: merged 2026-11-26 (PR #38, DEC-109). Phase D complete
-- 🔍 F26a Insights, FAQ, legal pages and team from the database: pull request open (DEC-114)
+- ✅ F26a Insights, FAQ, legal pages and team from the database: merged 2026-11-26 (PR #42, DEC-114)
+- 🔍 F26b Company details and social icons from Settings: pull request open (DEC-115)
 - ⬜ Match the pages to the plan: properties, detail, search, About/team, contact, blog
 - ⬜ Plan for pre-rendering, language switching, currency display and WhatsApp links
 - ✅ Dashboards: Laravel pages (DEC-065)

@@ -93,9 +93,25 @@ class PageContentTest extends TestCase
         $this->assertStringContainsString('Guide </script><script>alert(1)</script>', $this->data($html)['/insights?per_page=50']['data'][0]['title']);
     }
 
-    public function test_no_legal_page_yet_sends_the_page_without_data(): void
+    public function test_no_legal_page_yet_sends_the_page_without_its_text(): void
     {
-        $html = $this->get('/terms')->assertOk()->getContent();
-        $this->assertStringNotContainsString('__MGR_DATA__', $html);
+        $data = $this->data($this->get('/terms')->assertOk()->getContent());
+        $this->assertArrayNotHasKey('/pages/terms?', $data);
+        $this->assertArrayHasKey('/settings?', $data);
+    }
+
+    public function test_every_page_carries_the_company_details_from_settings(): void
+    {
+        $this->seed(\Database\Seeders\SettingSeeder::class);
+        \App\Models\Setting::put('phone', '+255 700 111 222');
+        \App\Models\Setting::put('social_links', ['facebook' => 'https://www.facebook.com/example', 'instagram' => null, 'x' => null, 'linkedin' => null], 'json');
+        \App\Models\Setting::applyToConfig();
+        foreach (['/', '/about', '/contact', '/properties', '/faq', '/insights', '/account/login', '/property/some-listing'] as $path) {
+            $company = $this->data($this->get($path)->getContent())['/settings?']['company'];
+            $this->assertSame('+255 700 111 222', $company['phone'], $path);
+            $this->assertSame(['facebook' => 'https://www.facebook.com/example'], $company['social'], $path);
+        }
+        // pages that aren't the website get no data
+        $this->get('/no-such-page')->assertNotFound()->assertDontSee('__MGR_DATA__', false);
     }
 }

@@ -1,5 +1,5 @@
 import Icon from './Icon'
-import { COMPANY } from '../data/company'
+import { useCompany } from '../lib/company'
 import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
 
 /*
@@ -8,6 +8,7 @@ import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
   show "Listed by Masaki Green Realty". Contact buttons stay the company's (DEC-038).
 */
 export default function AgentCard({ agent }) {
+  const { COMPANY } = useCompany()
   if (!agent) {
     return (
       <div className="agent-card company">
