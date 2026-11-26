@@ -845,3 +845,11 @@ a.cinfo:hover { border-color: var(--green); }
   body:not(.printing-brochure) .topbar, body:not(.printing-brochure) .header, body:not(.printing-brochure) .footer, body:not(.printing-brochure) .wa-float, body:not(.printing-brochure) .compare-tray, body:not(.printing-brochure) .demobar, body:not(.printing-brochure) .mobile-cta { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Both prices, TZS and USD (F19, DEC-097) */
+.pcard-price .approx { flex-basis: 100%; display: block; font-size: .82rem; color: var(--muted, #5b6676); font-weight: 500; margin-top: 2px; }
+.pcard-price .approx em { font-style: normal; opacity: .85; }
+.price-approx { margin: 6px 0 10px; font-size: .95rem; color: var(--navy, #07274e); }
+.price-approx strong { display: block; font-weight: 600; }
+.price-approx small { display: block; margin-top: 3px; font-size: .78rem; color: var(--muted, #5b6676); line-height: 1.4; }
+.br-price .br-approx { display: block; font-size: .8rem; font-weight: 500; color: #5b6676; margin-top: 2px; }

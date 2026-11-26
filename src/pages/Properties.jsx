@@ -127,7 +127,7 @@ export default function Properties() {
           <input type="number" min="0" inputMode="numeric" aria-label="Maximum price" placeholder={f.cur ? `Max ${f.cur}` : 'Max price'} disabled={!f.cur}
             defaultValue={f.max} key={`max${f.max}${f.cur}`} onBlur={(e) => e.currentTarget.value !== f.max && update({ max: e.currentTarget.value })} onKeyDown={(e) => e.key === 'Enter' && update({ max: e.currentTarget.value })} />
         </div>
-        <p className="fhint">{f.cur ? `Prices in ${f.cur}, as listed. Rentals use the listed rent.` : 'Choose a currency to set a price range. Prices are shown as listed.'}</p>
+        <p className="fhint">{f.cur ? `Listings priced in ${f.cur}, using the listed price. Rentals use the listed rent.` : 'Choose a currency to set a price range. Each listing shows its listed price and an approximate amount in the other currency.'}</p>
       </div>
 
       <div className="fgroup frow">
@@ -229,7 +229,7 @@ export default function Properties() {
             )}
 
             {mixedPriceSort && (
-              <p className="notice-inline"><Icon name="info" size={16} /> Sorted by price within each currency (TZS first, then USD). Prices are shown as listed.</p>
+              <p className="notice-inline"><Icon name="info" size={16} /> Sorted by listed price within each currency (TZS first, then USD). Converted amounts are approximate and not used for sorting.</p>
             )}
 
             {search.error ? (

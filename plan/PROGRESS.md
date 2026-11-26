@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
-| Section | F18 Price display per listing |
-| Status | in review (PR #28 on `section/c-f18-price-display`) |
-| Next | F19 Approx. converted price (both TZS and USD), after F18 is approved and merged |
+| Section | F19 Both prices: TZS and USD |
+| Status | in review (pull request on `section/c-f19-both-prices`) |
+| Next | F20 Client register and login pages, after F19 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -41,11 +41,12 @@ Status values: planned · in progress · in review · done.
 | C | B7 Search and discovery API | done (merged 2026-11-26) | section/c-b7-search-api, PR #25 | Read-only public API for F17; no decisions needed |
 | C | B8 Currency | done (merged 2026-11-26) | section/c-b8-currency, PR #26 | DEC-095 (lawyer go-ahead), DEC-096 (BoT rate, manual fallback) |
 | C | F17 Site reads listings from the database | done (merged 2026-11-26) | section/c-f17-listings-api, PR #27 | DEC-098: listings only; articles, FAQ, pages in F26 after B13 |
-| C | F18 Price display per listing | in review | section/c-f18-price-display, PR #28 | DEC-099 (recommended options applied: no Fixed tag on cards; admin list) |
-| C–E | F19–F26, B9–B20 | planned | | See BUILD_PLAN.md |
+| C | F18 Price display per listing | done (merged 2026-11-26) | section/c-f18-price-display, PR #28 | DEC-099 (recommended options applied: no Fixed tag on cards; admin list) |
+| C | F19 Both prices: TZS and USD | in review | section/c-f19-both-prices | DEC-100 (full amounts on cards applied); FAQ, Terms and article wording drafts |
+| C–E | F20–F26, B9–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for F18.
+- None for F19.
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

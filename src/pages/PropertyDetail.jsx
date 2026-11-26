@@ -9,7 +9,7 @@ import { COMPANY, waLink } from '../data/company'
 import { useApi } from '../lib/useApi'
 import { toListing } from '../lib/listings'
 import { LoadError } from '../components/ApiState'
-import { bedsText, formatPrice, fmtDate, fullLocation, priceTag, priceTerms, rentSuffix, sizeLabel, txLabel } from '../lib/format'
+import { approxPrice, bedsText, formatPrice, fmtDate, fullLocation, priceTag, priceTerms, rateNote, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
 
@@ -113,7 +113,7 @@ function Brochure({ p, onClose }) {
           <div className="br-thumbs">{p.gallery.slice(1, 4).map((g, i) => <PropertyImage key={i} img={g} alt="" label={false} />)}</div>
           <div className="br-title">
             <div><h2>{p.title}</h2><p><Icon name="pin" size={14} /> {fullLocation(p)}</p></div>
-            <div className="br-price">{formatPrice(p)}<small>{rentSuffix(p)}</small></div>
+            <div className="br-price">{formatPrice(p)}<small>{rentSuffix(p)}</small>{approxPrice(p) && <span className="br-approx">{approxPrice(p)}{p.approx && rentSuffix(p)} (approx.)</span>}</div>
           </div>
           <div className="br-cols">
             <div>
@@ -134,6 +134,7 @@ function Brochure({ p, onClose }) {
                 {p.land && <><dt>Land size</dt><dd>{p.land.toLocaleString()} m²</dd></>}
                 {p.floors && <><dt>Floors</dt><dd>{p.floors}</dd></>}
                 <dt>Status</dt><dd>{p.status}</dd>
+                {rateNote(p.approx) && <><dt>Conversion</dt><dd>{rateNote(p.approx)}</dd></>}
               </dl>
             </div>
           </div>
@@ -246,6 +247,7 @@ export default function PropertyDetail() {
                   <div><dt>Property type</dt><dd>{p.category}</dd></div>
                   <div><dt>Transaction</dt><dd>{txLabel(p.tx)}</dd></div>
                   <div><dt>Price</dt><dd>{formatPrice(p)}{rentSuffix(p)}</dd></div>
+                  {approxPrice(p) && <div><dt>{p.approx ? `Approx. in ${p.approx.currency}` : 'Other currency'}</dt><dd>{approxPrice(p)}{p.approx && rentSuffix(p)}</dd></div>}
                   {p.unitRate && <div><dt>Rate</dt><dd>{p.unitRate}</dd></div>}
                   <div><dt>Currency</dt><dd>{p.currency === 'TZS' ? 'Tanzanian Shilling (TZS)' : 'US Dollar (USD)'}</dd></div>
                   <div><dt>Price terms</dt><dd>{priceTerms(p)}</dd></div>
@@ -287,6 +289,7 @@ export default function PropertyDetail() {
                 <small>{txLabel(p.tx)} · {p.currency}</small>
                 <div className="price-big">{formatPrice(p)}<span>{rentSuffix(p)}</span></div>
                 {priceTag(p) && <span className="neg">{priceTag(p)}</span>}
+                {approxPrice(p) && <p className="price-approx"><strong>{approxPrice(p)}{p.approx && rentSuffix(p)}</strong>{rateNote(p.approx) && <small>{rateNote(p.approx)}</small>}</p>}
                 {p.unitRate && <p className="unit-rate">{p.unitRate}</p>}
                 <div className={`status-line s-${p.status.toLowerCase()}`}><span className="sdot" /> {p.status}</div>
                 <div className="price-card-actions">
