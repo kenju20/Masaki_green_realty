@@ -32,6 +32,7 @@ Neutral greys only where needed for borders, muted text and subtle backgrounds. 
 | Item | Value |
 | --- | --- |
 | Business name | Masaki Green Realty |
+| Legal name (legal pages) | Masaki Green Realty Limited (DEC-076) |
 | Tagline | Buy. Sell. Invest. |
 | Website | https://masakigreenrealty.co.tz |
 | Phone / WhatsApp | +255 657 633 698 |
@@ -47,6 +48,7 @@ Neutral greys only where needed for borders, muted text and subtle backgrounds. 
 | management@masakigreenrealty.co.tz | Property management |
 | support@masakigreenrealty.co.tz | Customer assistance |
 | admin@masakigreenrealty.co.tz | Administration |
+| legal@masakigreenrealty.co.tz | Data protection requests under the PDPA 2022; shown on the Privacy Policy only (DEC-077). Mailbox to be confirmed as created |
 
 Passwords are **never** written in docs, code, Git or chat logs. On the server they go only into `.env` (see docs/DEPLOYMENT.md §2.6).
 

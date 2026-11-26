@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | A — Frontend design and content |
-| Section | F7 FAQ rewrite |
-| Status | in review (PR #9 on `section/a-f7-faq`) |
-| Next | F8 Privacy, Terms and Cookies, after F7 is approved and merged |
+| Section | F8 Privacy, Terms and Cookies |
+| Status | in review (PR #10 on `section/a-f8-legal-pages`) |
+| Next | F9 Price wording, after F8 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -22,8 +22,8 @@ Status values: planned · in progress · in review · done.
 | A | F4 Modern hero | done (merged 2026-11-26) | section/a-f4-modern-hero, PR #5 | DEC-058, DEC-070 (same image, new layout, quick links, WebP hero) |
 | A | F5 Services page | done (merged 2026-11-26) | section/a-f5-services, PR #7 | DEC-056, DEC-058, DEC-072 (no Mortgage & Financing). Source: plan/source/ profile (DEC-071) |
 | A | F6 Team section | done (merged 2026-11-26) | section/a-f6-team, PR #8 | DEC-043 to DEC-046, DEC-073, DEC-074 |
-| A | F7 FAQ rewrite | in review | section/a-f7-faq, PR #9 | DEC-048, DEC-061. Legal answers are drafts for a lawyer; payment currency left out (DEC-075) |
-| A | F8 Privacy, Terms, Cookies | planned | | Drafts; lawyer check advised |
+| A | F7 FAQ rewrite | done (merged 2026-11-26) | section/a-f7-faq, PR #9 | DEC-048, DEC-061. Legal answers are drafts for a lawyer; payment currency left out (DEC-075) |
+| A | F8 Privacy, Terms, Cookies | in review | section/a-f8-legal-pages, PR #10 | DEC-055, DEC-076, DEC-077. Drafts; lawyer check required; 2 PENDING CONFIRMATION items |
 | A | F9 Price wording | planned | | Depends on the lawyer's answer on currency (DEC-075) |
 | A | F10 Photos (WebP) | planned | | Question 3 |
 | A | F11 Insights / blog | planned | | Question 6 |
@@ -45,5 +45,8 @@ Status values: planned · in progress · in review · done.
 5. ~~F6 Mseba bio~~ Answered: fix the three typos (DEC-073).
 6. F11: what is wrong with Insights today?
 8. ~~About mission, vision, values~~ Answered: keep the current ones (DEC-074).
-9. F8: the final profile says "Masaki Green Realty Limited … registered company under the Laws of the United Republic of Tanzania". Use "Limited" on legal pages?
+9. ~~F8 legal name~~ Answered: Masaki Green Realty Limited (DEC-076).
+10. PDPC registration: is Masaki Green Realty Limited registered with the Personal Data Protection Commission? Registration number for the Privacy Policy.
+11. Hosting server country: if outside Tanzania, a PDPC permit may be needed for transfers abroad.
+12. Confirm the legal@ mailbox exists (DEC-077).
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

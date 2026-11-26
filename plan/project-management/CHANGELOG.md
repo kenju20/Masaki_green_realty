@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F7 FAQ rewrite — in review)
+## 2026-11-26 (F8 legal pages — in review)
+- F7 merged into main (PR #9).
+- Approved DEC-076 (legal name Masaki Green Realty Limited on legal pages) and DEC-077 (data requests to legal@, shown on the Privacy Policy only; adds to DEC-036). Updated BRAND_AND_CONTACTS.
+- Built F8 on branch `section/a-f8-legal-pages` (DEC-055): Privacy Policy rewritten for the Personal Data Protection Act 2022 (controller, data collected today, purposes and basis, sharing incl. approved agents, transfers abroad, retention, security, rights, complaints to the PDPC, browser storage). Terms rewritten (operator, approved agents and listing approval, property information, prices as listed with no "not converted" wording per DEC-075, images, enquiries, use, IP, liability, Tanzanian law). Cookies page updated (no analytics; consent before any analytics). Each page shows "Draft, last updated" and a lawyer-review note. PDPC registration and server location marked PENDING CONFIRMATION. `COMPANY.legalName` and `COMPANY.legalEmail` added.
+- Added data protection items to the "Waiting on Alex" list (item 11) and section 8 of the master checklist.
+- Screenshots in plan/docs/build-evidence/f8/.
+
+## 2026-11-26 (F7 FAQ rewrite — merged)
 - F6 merged into main (PR #8).
 - Found during research: Tanzania's Foreign Currency Usage Regulations (GN 198 of 2025) require prices in TZS. Approved DEC-075 (interim: keep TZS or USD per listing until a lawyer advises). Risk added to PROJECT_SCOPE §3, blocker added to PROGRESS and BUILD_PLAN, item 10 added to the "Waiting on Alex" list.
 - Built F7 on branch `section/a-f7-faq` (DEC-048, DEC-061): FAQ rewritten in six groups (Working with us; Buying in Tanzania; Renting; International buyers and tenants; Property owners and agents; Using this website), 27 questions. Covers right of occupancy, official search, lawyers, taxes (no figures), leases, foreigners and the Land Act s.20 / TIC derivative right, inheritance, diaspora proposals (not law), residence permit classes, viewing from abroad, approved agents and listing approval. Legal groups show a "general information, not legal advice" note. "Never converted" wording removed from the FAQ. Payment currency not answered (DEC-075). FAQ intro and meta description updated.
