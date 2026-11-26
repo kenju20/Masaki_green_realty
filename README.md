@@ -2,13 +2,13 @@
 
 > **Project plan and AI working rules:** start with [AGENTS.md](AGENTS.md), then [plan/README.md](plan/README.md). Nothing in the plan is built until Alex approves it.
 
-A frontend-only client presentation of the Masaki Green Realty website, built with React + Vite. It has no backend, no database and no API. Everything that looks interactive runs in the browser on sample data.
+The Masaki Green Realty website: React + Vite (repo root) with a Laravel backend in `backend/`. Since F17 the listings come from the backend's API; articles, FAQ and page text are still built in until F26.
 
 ## Commands
 
 ```bash
 npm install       # once
-npm run dev       # local development server
+npm run dev       # local development server (start the backend too: cd backend && php artisan serve; /api is forwarded to it)
 npm run build     # production build -> dist/
 npm run preview   # serve dist/ locally to test it
 npm run build:release  # build, pre-render every public page and copy into the Laravel app (backend/)

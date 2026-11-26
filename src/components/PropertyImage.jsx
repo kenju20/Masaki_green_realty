@@ -10,6 +10,9 @@ import { useId } from 'react'
   <key>-1600.webp (e.g. mgr-0001-1-800.webp), made by scripts/photos_to_webp.py from
   the originals in plan/assets/photos-original/. The browser picks the size it needs
   from srcset + sizes. A key with no photo falls back to the illustration.
+
+  Listing photos from the server (F17, B6): pass the API image object
+  { url_800, url_1600, alt } and the same srcset is used.
 */
 const files = import.meta.glob('../assets/photos/*.webp', { eager: true, import: 'default' })
 const PHOTOS = {}
@@ -187,6 +190,12 @@ const SCENES = {
 export default function PropertyImage({ img, alt = '', className = '', eager = false, label = true, sizes = DEFAULT_SIZES }) {
   const key = typeof img === 'string' ? img : img?.key
   const gid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  if (typeof img === 'object' && img?.url_800) {
+    return (
+      <img src={img.url_800} srcSet={`${img.url_800} 800w, ${img.url_1600} 1600w`} sizes={sizes} alt={alt}
+        className={`pimg ${className}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    )
+  }
   if (typeof img === 'object' && img?.src) return <img src={img.src} alt={alt} className={`pimg ${className}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   const set = PHOTOS[key]
   if (set) {

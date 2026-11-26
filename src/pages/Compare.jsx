@@ -4,14 +4,17 @@ import PropertyImage from '../components/PropertyImage'
 import { PageHero } from '../components/Layout'
 import { usePageTitle } from '../lib/usePageTitle'
 import { Empty, PropertyCard } from '../components/Widgets'
-import { byRef } from '../data/properties'
+import { useApi } from '../lib/useApi'
+import { toListing } from '../lib/listings'
+import { CardSkeletons, LoadError } from '../components/ApiState'
 import { bedsText, formatPrice, fullLocation, rentSuffix, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 
 export default function Compare() {
   usePageTitle('Compare Properties')
   const { compare, toggleCompare, clearCompare } = useStore()
-  const items = compare.map(byRef).filter(Boolean)
+  const res = useApi(compare.length ? '/properties/compare' : null, { refs: compare.join(',') })
+  const items = (res.data?.data ?? []).map(toListing)
   const currencies = [...new Set(items.map((p) => p.currency))]
   const txs = [...new Set(items.map((p) => p.tx))]
   const amenities = [...new Set(items.flatMap((p) => p.amenities))].sort()
@@ -37,7 +40,11 @@ export default function Compare() {
         text="View up to four properties side by side. Each price is shown in its own listed currency." />
       <section className="section-tight">
         <div className="container">
-          {items.length === 0 ? (
+          {res.error ? (
+            <LoadError error={res.error} onRetry={res.reload} />
+          ) : res.loading ? (
+            <CardSkeletons n={2} />
+          ) : items.length === 0 ? (
             <Empty icon="compare" title="No properties selected" text="Select “Compare” on any property card or property page to add it here.">
               <Link className="btn btn-green" to="/properties">Browse properties</Link>
             </Empty>
@@ -102,14 +109,19 @@ export default function Compare() {
 export function Saved() {
   usePageTitle('Saved Properties')
   const { saved, clearSaved } = useStore()
-  const items = saved.map(byRef).filter(Boolean)
+  const res = useApi(saved.length ? '/properties/by-refs' : null, { refs: saved.join(',') })
+  const items = (res.data?.data ?? []).map(toListing)
   return (
     <>
       <PageHero eyebrow="Saved" title="Saved properties" crumbs={[['Home', '/'], ['Saved']]}
         text="Properties you have saved are kept in this browser on this device. No account needed." />
       <section className="section-tight">
         <div className="container">
-          {items.length === 0 ? (
+          {res.error ? (
+            <LoadError error={res.error} onRetry={res.reload} />
+          ) : res.loading ? (
+            <CardSkeletons n={3} className="grid-3" />
+          ) : items.length === 0 ? (
             <Empty icon="heart" title="You have not saved any properties yet" text="Tap the heart on any property to keep it here for later.">
               <Link className="btn btn-green" to="/properties">Browse properties</Link>
             </Empty>

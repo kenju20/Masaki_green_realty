@@ -6,7 +6,9 @@ import { Breadcrumbs } from '../components/Layout'
 import { canonicalUrl, usePageTitle } from '../lib/usePageTitle'
 import { EnquiryForm, Empty, PropertyCard } from '../components/Widgets'
 import { COMPANY, waLink } from '../data/company'
-import { findProperty, similarProperties, PUBLIC_STATUSES } from '../data/properties'
+import { useApi } from '../lib/useApi'
+import { toListing } from '../lib/listings'
+import { LoadError } from '../components/ApiState'
 import { bedsText, formatPrice, fmtDate, fullLocation, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
@@ -150,12 +152,23 @@ function Brochure({ p, onClose }) {
 
 export default function PropertyDetail() {
   const { slug } = useParams()
-  const p = findProperty(slug)
+  // The listing comes from the database (F17, B7); its search-engine page is made by Laravel in B14
+  const res = useApi(`/properties/${slug}`)
+  const p = res.data ? toListing(res.data.property) : null
+  const notFound = res.error?.status === 404
   const { saved, compare, toggleSaved, toggleCompare, addRecent } = useStore()
   const [brochure, setBrochure] = useState(false)
-  usePageTitle(p ? `${p.title} in ${p.area} — ${p.ref}` : 'Property not found', p ? `${p.short} ${txLabel(p.tx)} in ${p.area}, ${p.city}.` : undefined)
-  useEffect(() => { if (p && PUBLIC_STATUSES.includes(p.status)) addRecent(p.ref) }, [p, addRecent])
+  usePageTitle(p ? `${p.title} in ${p.area} — ${p.ref}` : notFound ? 'Property not found' : 'Property', p ? `${p.short} ${txLabel(p.tx)} in ${p.area}, ${p.city}.` : undefined)
+  const ref = p?.ref
+  const isAvailable = !!p?.available
+  useEffect(() => { if (ref && isAvailable) addRecent(ref) }, [ref, isAvailable, addRecent])
 
+  if (res.loading) {
+    return <div className="container section" aria-busy="true"><div className="skeleton detail-skeleton" /><p className="sr-only">Loading property…</p></div>
+  }
+  if (res.error && !notFound) {
+    return <div className="container section"><LoadError error={res.error} onRetry={res.reload} title="We could not load this property" /></div>
+  }
   if (!p) {
     return (
       <div className="container section">
@@ -165,8 +178,8 @@ export default function PropertyDetail() {
       </div>
     )
   }
-  const available = PUBLIC_STATUSES.includes(p.status)
-  const similar = similarProperties(p)
+  const available = p.available
+  const similar = (res.data.similar ?? []).map(toListing)
   const isSaved = saved.includes(p.ref)
   const inCompare = compare.includes(p.ref)
   const waMsg = `Hello Masaki Green Realty, I am interested in ${p.title} (Ref ${p.ref}). Please share more details.`
@@ -206,7 +219,7 @@ export default function PropertyDetail() {
 
           <div className="detail-layout">
             <div className="detail-main">
-              <Gallery p={p} />
+              <Gallery key={p.ref} p={p} />
               {(p.sample || p.imageNote) && <p className="illus-note"><Icon name="info" size={14} /> {p.imageNote || 'Images are illustrations for this sample listing.'}</p>}
 
               <div className="spec-bar">

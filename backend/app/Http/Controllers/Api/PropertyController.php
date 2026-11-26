@@ -58,6 +58,24 @@ class PropertyController extends Controller
         ]);
     }
 
+    public const MAX_BY_REFS = 50;
+
+    /**
+     * Listings by reference, in the order asked (F17): the site's Saved list and "recently
+     * viewed". Up to 50; public listings only, any availability (a sold one shows as sold).
+     */
+    public function byRefs(Request $request): JsonResponse
+    {
+        $refs = collect(explode(',', (string) $request->query('refs')))->map(fn ($r) => strtoupper(trim($r)))->filter()->unique()->values();
+        abort_if($refs->count() > self::MAX_BY_REFS, 422, 'Ask for up to '.self::MAX_BY_REFS.' references at a time.');
+        $found = $refs->isEmpty() ? collect() : Property::public()->whereIn('reference', $refs)->with(PropertyPresenter::CARD_WITH)->get()->keyBy('reference');
+
+        return response()->json([
+            'data' => $refs->filter(fn ($r) => $found->has($r))->map(fn ($r) => PropertyPresenter::card($found[$r]))->values(),
+            'not_found' => $refs->reject(fn ($r) => $found->has($r))->values(),
+        ]);
+    }
+
     /** Up to 4 listings side by side; each price keeps its own currency (DEC-009). */
     public function compare(Request $request): JsonResponse
     {

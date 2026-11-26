@@ -88,6 +88,7 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 | --- | --- |
 | `GET /api/properties` | Search. Parameters (same names as the React Properties page): `tx` (sale/rent), `cat` (slug or name), `region`, `city`, `area`, `cur` (TZS/USD), `min`/`max` (only with `cur`), `beds`/`baths` (at least), `smin`/`smax` (m², building size or else land size), `status` (available/reserved), `am` (amenities, `|`-separated, all required), `q` (words), `sort` (featured, newest, price-asc, price-desc, size-desc), `page`, `per_page` (1–48, default 12). Returns `data` (cards) and `meta` (total, page, last_page, from, to, `mixed_currency_price_sort`) |
 | `GET /api/properties/{slug}` | One listing: details, photos (800/1600), videos, amenities, the agent's allowed details (DEC-086), `similar` (3). Sold/rented listings open too (`available: false`) |
+| `GET /api/properties/by-refs?refs=…` | Up to 50 listings in the order asked, any availability (Saved, recently viewed; F17) |
 | `GET /api/properties/compare?refs=MGR-0001,MGR-0002` | Up to 4 listings; each price in its own currency; `not_found` lists unknown or hidden references |
 | `GET /api/property-filters` | Categories, locations (region → city → area), amenities, currencies, availability, sorts, each with the number of listings in search |
 

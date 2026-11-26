@@ -6,15 +6,16 @@ import { StaticRouter } from 'react-router-dom'
 import App from './App'
 import { StoreProvider } from './lib/store'
 import { HeadContext } from './lib/usePageTitle'
-import { PROPERTIES } from './data/properties'
 import { PUBLISHED } from './data/articles'
 
 // Every public address to pre-render. Compare and Saved are left out: they only show
-// the visitor's own lists. Keep in step with src/App.jsx and SpaController::PAGES.
+// the visitor's own lists. Property pages are left out since F17: listings come from the
+// database, and Laravel makes their search-engine pages in B14 (DEC-031). Listing sections
+// render their loading state here and fill in in the browser.
+// Keep in step with src/App.jsx and SpaController::PAGES.
 export const PAGES = [
   '/', '/properties', '/services', '/about', '/insights', '/faq', '/contact',
   '/privacy', '/terms', '/cookies',
-  ...PROPERTIES.map((p) => `/property/${p.slug}`),
   ...PUBLISHED.map((a) => `/insights/${a.slug}`),
 ]
 

@@ -85,11 +85,11 @@ Status: done, merged 2026-11-26 (PR #25).
 - [x] Filter options with counts — `GET /api/property-filters`; 120 requests per minute per visitor
 
 ## 8. Currency
-Status: built, in review (branch `section/c-b8-currency`, DEC-095, DEC-096).
-- [r] `exchange_rates` table (rate, source, rate date, fetched time, who entered it) — from B2
-- [r] Fetch TZS/USD from the Bank of Tanzania (DEC-021): feed checked — there is none, so the USD average is read from the Exchange Rates page table (DEC-096); `php artisan rates:fetch` (scheduled daily in B12)
-- [r] Converted price as "approx." with the rate date; agent's price stays official — API `price.approx` and `GET /api/exchange-rate`; shown on the site in F19
-- [r] Fallbacks: "Update now" button and manual rate entry for Super admin (`/admin/exchange-rate`); failed fetch keeps the last good rate
+Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
+- [x] `exchange_rates` table (rate, source, rate date, fetched time, who entered it) — from B2
+- [x] Fetch TZS/USD from the Bank of Tanzania (DEC-021): feed checked — there is none, so the USD average is read from the Exchange Rates page table (DEC-096); `php artisan rates:fetch` (scheduled daily in B12)
+- [x] Converted price as "approx." with the rate date; agent's price stays official — API `price.approx` and `GET /api/exchange-rate`; shown on the site in F19
+- [x] Fallbacks: "Update now" button and manual rate entry for Super admin (`/admin/exchange-rate`); failed fetch keeps the last good rate
 
 ## 9. Multilingual (DEC-040)
 - [ ] Interface text in language files (English at launch; ready for more, DEC-063)
