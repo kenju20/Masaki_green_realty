@@ -17,8 +17,8 @@ Updated 2026-11-26: building started. F1–F6 merged; F7 in review.
 6. **Google Translate:** confirm the method (translate on save, admin edits) and set up a Google Cloud account with billing.
 7. **Team photos (optional):** sharper photo of Ms. Massawe; plain-background photo of Mr. Mseba.
 8. **Email password:** change it and use a different one per mailbox (it was shared in chat).
-10. **Lawyer's advice on currency** (DEC-075): may listings show USD prices under GN 198 of 2025? Also a lawyer check of the FAQ legal answers (F7) and legal pages (F8).
 9. ~~Go-ahead to start building~~ ✅ Given 2026-11-26 by Kennedy (DEC-066). F1–F6 merged; F7 in review.
+10. **Lawyer's advice on currency** (DEC-075): may listings show USD prices under GN 198 of 2025? Also a lawyer check of the FAQ legal answers (F7) and legal pages (F8).
 
 ---
 
