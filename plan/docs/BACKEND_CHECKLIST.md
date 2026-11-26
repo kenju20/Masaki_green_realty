@@ -107,9 +107,9 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] WhatsApp click-to-chat links use the company number with the property reference (DEC-038) — checked in B10, already in place
 
 ## 11. Emails
-- [ ] SMTP through info@ (password only in `.env` on the server)
-- [ ] Templates (both languages): enquiry received (visitor), new lead (staff and agent), application received / approved / rejected / more info, listing approved / sent back, password reset, email verification
-- [ ] Database queue sent by cron; send immediately if cron is unavailable
+- [x] SMTP through info@ (password only in `.env` on the server); Super admin > Email shows the settings in use (never the password) and sends a test email (DEC-105)
+- [x] Templates: enquiry received (visitor), new lead (staff and agent), application received / approved / rejected / more info, listing submitted / approved / sent back, password reset, email verification — branded layout with logo and company footer. English only for now; text is translatable for B9 (DEC-105)
+- [ ] Database queue sent by cron; send immediately if cron is unavailable — B11 sends immediately and logs failures without losing the saved data; the queue switch is B12
 
 ## 12. Scheduled jobs
 - [ ] Laravel schedule: daily exchange rate (09:00 EAT, retry 12:00), queued emails every run, weekly clean-up

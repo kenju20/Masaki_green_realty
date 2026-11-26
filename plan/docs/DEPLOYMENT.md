@@ -73,12 +73,13 @@ There is no SSH, so `php artisan storage:link` can't be run. Instead, the app sa
    - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://masakigreenrealty.co.tz`
    - `APP_KEY=` the key supplied with the release (generated on the build computer, unique per site, never shared)
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.5
-   - Mail: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.masakigreenrealty.co.tz`, `MAIL_PORT=465`, `MAIL_ENCRYPTION=ssl`, `MAIL_USERNAME=info@masakigreenrealty.co.tz`, `MAIL_PASSWORD=` (type the mailbox password here on the server only), `MAIL_FROM_ADDRESS=info@masakigreenrealty.co.tz`, `MAIL_FROM_NAME="Masaki Green Realty"`. Check host and port in cPanel > Email Accounts > Connect Devices. Routing addresses are in docs/BRAND_AND_CONTACTS.md §5
+   - Mail: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.masakigreenrealty.co.tz`, `MAIL_PORT=465`, `MAIL_SCHEME=smtps` (encrypted; use `smtp` only if the host gives port 587), `MAIL_USERNAME=info@masakigreenrealty.co.tz`, `MAIL_PASSWORD=` (type the mailbox password here on the server only), `MAIL_FROM_ADDRESS=info@masakigreenrealty.co.tz`, `MAIL_FROM_NAME="Masaki Green Realty"`. Check host and port in cPanel > Email Accounts > Connect Devices. Routing addresses are in docs/BRAND_AND_CONTACTS.md §5
    - `QUEUE_CONNECTION=database`
    - `UPLOADS_PATH=/home/CPUSER/public_html/uploads` and `UPLOADS_URL=https://masakigreenrealty.co.tz/uploads` (§2.4)
    - Keep `APP_TIMEZONE=Africa/Dar_es_Salaam`, `LOG_CHANNEL=daily`, `LOG_LEVEL=warning`, `SESSION_SECURE_COOKIE=true` and `SANCTUM_STATEFUL_DOMAINS=masakigreenrealty.co.tz,www.masakigreenrealty.co.tz` from the template (sign-in needs HTTPS, §2.7)
    - Every setting, with comments, is in `backend/.env.example`
 2. Set `.env` permission to **640**.
+3. **Check emails (B11, DEC-105).** After the first login (§2.9), go to Super admin > **Email** (`/admin/email`). It shows the mail settings in use (never the password); click **Send test email**. If it fails, the page shows the mail server's reason: fix the `MAIL_` lines in `.env` and try again. If the email arrives in spam, open cPanel > Email > **Email Deliverability** and repair SPF and DKIM for the domain.
 
 ### 2.7 SSL
 cPanel > Security > **SSL/TLS Status**: run AutoSSL for the domain and `www`. Then confirm the site forces `https://` (handled in `.htaccess` shipped with the release).
@@ -117,7 +118,8 @@ What the schedule runs (set in the code):
    - [ ] Home, listings, a property page, blog, contact, FAQ and legal pages load over https
    - [ ] View page source of a property page: title, description and price are in the HTML (DEC-031)
    - [ ] Search, filters, comparison and PDF brochure work
-   - [ ] Enquiry form sends an email and appears in Admin > **Enquiries** (`/admin/enquiries`); an enquiry on an agent's listing also appears in that agent's **My leads**, without the visitor's phone or email (DEC-104)
+   - [ ] Super admin > Email > **Send test email** arrives (§2.6 step 3)
+   - [ ] Enquiry form sends an email to the right mailbox (and a confirmation to the visitor) and appears in Admin > **Enquiries** (`/admin/enquiries`); an enquiry on an agent's listing also appears in that agent's **My leads**, without the visitor's phone or email (DEC-104)
    - [ ] Agent application, admin approval, agent listing, admin listing approval all work
    - [ ] Client register / login / logout / password reset work (DEC-033)
    - [ ] Photo and video upload work; files appear under `public_html/uploads/properties/<reference>/` (photos as `-800.webp` and `-1600.webp`)

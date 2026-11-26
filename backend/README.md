@@ -101,6 +101,13 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Each lead stores its mailbox route (`Enquiry::MAILBOXES`); emails are sent in B11.
 - Pages: `/admin/enquiries` (all leads, contact details, filters, reassign, CSV export) and `/agent/enquiries` (leads on the agent's listings and leads assigned to them; status and notes; no visitor phone or email). Record checks in `App\Policies\EnquiryPolicy`. Leads are closed, never deleted.
 
+## Emails (B11, DEC-105)
+
+- Sent with Laravel notifications through SMTP (`MAIL_` settings in `.env`; locally `MAIL_MAILER=log`). `App\Support\Mailer::send()` sends straight away and logs a failure instead of breaking the page; B12 moves sending to the queue.
+- Emails (`app/Notifications`): `NewLead` (routed mailbox, Reply-To the visitor), `LeadForAgent` (no visitor phone or email, DEC-104), `EnquiryReceived` (visitor), `StaffAlert` (admin@: agent applications, listings waiting for approval), `ListingReviewed` (agent: approved / sent back), `AgentApplicationUpdate` (applicant), `TestEmail`.
+- Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
+- Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
+
 ## Exchange rate (B8, DEC-020, DEC-021, DEC-095, DEC-096)
 
 - `App\Support\ExchangeRates`: reads the USD average from the Bank of Tanzania Exchange Rates page (`BOT_RATES_URL`; no data feed exists), one row per trading date; refuses misreads (outside 1,000–10,000 TZS/USD, bad date) and keeps the last good rate. `php artisan rates:fetch` (daily via cron in B12).

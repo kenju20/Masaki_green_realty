@@ -9,10 +9,10 @@ use App\Models\AgentProfile;
 use App\Models\User;
 use App\Notifications\AgentApplicationUpdate;
 use App\Support\ActivityLog;
+use App\Support\Mailer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Illuminate\View\View;
 
@@ -125,6 +125,6 @@ class AgentApplicationController extends Controller
 
     private function notify(AgentApplication $application, string $event, ?string $link = null): void
     {
-        Notification::route('mail', $application->email)->notify(new AgentApplicationUpdate($application, $event, $link));
+        Mailer::send($application->email, new AgentApplicationUpdate($application, $event, $link));
     }
 }

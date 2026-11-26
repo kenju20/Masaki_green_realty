@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Enquiry;
 use App\Models\EnquiryNote;
 use App\Models\User;
+use App\Notifications\LeadForAgent;
 use App\Support\ActivityLog;
+use App\Support\Mailer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -90,6 +92,9 @@ class EnquiryController extends Controller
         $enquiry->assigned_to = $data['assigned_to'] ?? null;
         $enquiry->save();
         ActivityLog::record($request->user(), 'enquiry.reassigned', $enquiry, ['from' => $from, 'to' => $enquiry->assigned_to]);
+        if ($enquiry->assigned_to && $enquiry->assigned_to !== $from && $enquiry->assignee->isAgent()) {
+            Mailer::send($enquiry->assignee, new LeadForAgent($enquiry->load('property'), assigned: true));
+        }
 
         return back()->with('status', $enquiry->assigned_to ? 'Lead assigned to '.$enquiry->assignee->name.'.' : 'Lead unassigned.');
     }
