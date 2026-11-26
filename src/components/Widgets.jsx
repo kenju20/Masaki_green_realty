@@ -208,25 +208,42 @@ export function EnquiryForm({ property, defaultType, defaultMessage = '', compac
   )
 }
 
-/* ---------------- Newsletter (frontend demonstration) ---------------- */
+/* ---------------- Newsletter (F24: double opt-in, DEC-052, DEC-109) ---------------- */
 export function NewsletterForm({ dark }) {
-  const [email, setEmail] = useState('')
+  const [f, setF] = useState({ email: '', consent: false, website: '' })
   const [msg, setMsg] = useState(null)
-  function submit(e) {
+  const [sending, setSending] = useState(false)
+  const id = dark ? 'nl-f' : 'nl'
+  const set = (k) => (e) => { setF((x) => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })); setMsg(null) }
+  async function submit(e) {
     e.preventDefault()
-    if (!emailOk(email.trim())) return setMsg({ tone: 'err', text: 'Please enter a valid email address.' })
-    setMsg({ tone: 'ok', text: 'Thank you. Newsletter sign-up is coming soon, so no subscription has been created yet.' })
-    setEmail('')
+    if (!emailOk(f.email.trim())) return setMsg({ tone: 'err', text: 'Please enter a valid email address.' })
+    if (!f.consent) return setMsg({ tone: 'err', text: 'Please tick the box to agree to receive our emails.' })
+    setSending(true)
+    try {
+      const d = await apiSend('POST', '/newsletter', { email: f.email.trim(), consent: true, source: dark ? 'footer' : 'home', website: f.website })
+      setMsg({ tone: 'ok', text: d.message })
+      setF({ email: '', consent: false, website: '' })
+    } catch (err) {
+      setMsg({ tone: 'err', text: err.status === 429 ? 'You have tried several times in the last few minutes. Please wait a little and try again.' : err.status === 422 ? err.message : 'We couldn\'t sign you up just now. Please check your connection and try again.' })
+    } finally {
+      setSending(false)
+    }
   }
   return (
     <form className={`newsletter ${dark ? 'dark' : ''}`} onSubmit={submit} noValidate>
-      <label htmlFor={dark ? 'nl-f' : 'nl'} className="sr-only">Email address</label>
+      <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label></div>
+      <label htmlFor={id} className="sr-only">Email address</label>
       <div className="newsletter-row">
-        <input id={dark ? 'nl-f' : 'nl'} type="email" placeholder="Your email address" value={email} onChange={(e) => { setEmail(e.target.value); setMsg(null) }} />
-        <button className="btn btn-green" type="submit">Subscribe</button>
+        <input id={id} type="email" placeholder="Your email address" value={f.email} onChange={set('email')} autoComplete="email" />
+        <button className="btn btn-green" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Subscribe'}</button>
       </div>
+      <label className="check nl-consent">
+        <input type="checkbox" checked={f.consent} onChange={set('consent')} />
+        <span>I agree to receive news and property updates from Masaki Green Realty by email.</span>
+      </label>
       {msg && <p className={`nl-msg ${msg.tone}`} role="status">{msg.text}</p>}
-      <p className="nl-note">We’ll only use your email for these updates. See our <Link to="/privacy">Privacy Policy</Link>.</p>
+      <p className="nl-note">We'll email you a link to confirm. Unsubscribe at any time. See our <Link to="/privacy">Privacy Policy</Link>.</p>
     </form>
   )
 }

@@ -8,6 +8,7 @@ import Compare, { Saved } from './pages/Compare'
 import { About, Article, Contact, FAQ, Insights, Legal, NotFound, Services } from './pages/Pages'
 import { AccountHome, ForgotPassword, Login, Register, ResetPassword } from './pages/Account'
 import BecomeAgent, { UpdateAgentApplication } from './pages/BecomeAgent'
+import { NewsletterConfirmed, NewsletterUnsubscribe } from './pages/Newsletter'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -51,6 +52,8 @@ export default function App() {
           <Route path="/account/reset-password" element={<ResetPassword />} />
           <Route path="/become-an-agent" element={<BecomeAgent />} />
           <Route path="/become-an-agent/update/:id" element={<UpdateAgentApplication />} />
+          <Route path="/newsletter/confirmed" element={<NewsletterConfirmed />} />
+          <Route path="/newsletter/unsubscribe" element={<NewsletterUnsubscribe />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

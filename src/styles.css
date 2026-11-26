@@ -900,3 +900,7 @@ a.cinfo:hover { border-color: var(--green); }
 .form-done .muted { color: var(--muted); font-size: .92rem; }
 .done-icon.warn { background: #fff4d6; color: #7a5300; }
 .form-failed .link-btn { display: block; margin: .9rem auto 0; }
+
+/* Newsletter consent (F24) */
+.nl-consent { margin-top: .6rem; font-size: .86rem; align-items: flex-start; }
+.newsletter.dark .nl-consent { color: rgba(255,255,255,.85); }

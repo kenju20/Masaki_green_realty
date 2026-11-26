@@ -16,7 +16,7 @@ import { PUBLISHED } from './data/articles'
 // Keep in step with src/App.jsx and SpaController::PAGES.
 export const PAGES = [
   '/', '/properties', '/services', '/about', '/insights', '/faq', '/contact',
-  '/privacy', '/terms', '/cookies', '/become-an-agent',
+  '/privacy', '/terms', '/cookies', '/become-an-agent', '/newsletter/confirmed',
   ...PUBLISHED.map((a) => `/insights/${a.slug}`),
 ]
 

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AgentApplicationController;
 use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\EmailTestController;
+use App\Http\Controllers\Admin\NewsletterController;
 use App\Http\Controllers\Admin\ExchangeRateController;
 use App\Http\Controllers\Admin\ListingController as AdminListingController;
 use App\Http\Controllers\Admin\ListsController;
@@ -86,6 +87,12 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         Route::get('/', [ExchangeRateController::class, 'index'])->name('index');
         Route::post('fetch', [ExchangeRateController::class, 'fetch'])->middleware('throttle:10,1,rate-fetch')->name('fetch');
         Route::post('/', [ExchangeRateController::class, 'store'])->name('store');
+    });
+
+    // Newsletter subscribers (F24, DEC-109): Super admin only
+    Route::prefix('newsletter')->name('admin.newsletter.')->middleware('can:manage-settings')->group(function () {
+        Route::get('/', [NewsletterController::class, 'index'])->name('index');
+        Route::get('export', [NewsletterController::class, 'export'])->name('export');
     });
 
     // Test email (B11, DEC-105): Super admin checks the SMTP settings without SSH

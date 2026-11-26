@@ -59,8 +59,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B11 Emails (SMTP via info@; templates) (DEC-105). Branded emails for leads, agent copies, visitor confirmation, applications, listings; Super admin test-email page.
 - [x] B12 Scheduled jobs (rate update, email queue, clean-up incl. rejected agent applications after 1 month, DEC-088) + fallbacks (DEC-106).
 - [x] B9 Multilingual groundwork (DEC-040, DEC-063, DEC-107): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
-- [r] F23 Enquiry and contact forms send to the backend (DEC-011, DEC-108); WhatsApp stays as click-to-chat (DEC-038).
-- [ ] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052).
+- [x] F23 Enquiry and contact forms send to the backend (DEC-011, DEC-108); WhatsApp stays as click-to-chat (DEC-038).
+- [r] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052, DEC-109). Double opt-in; Super admin list and CSV.
 
 ## Phase E — Content, SEO, dashboards, release
 - [ ] B13 Content management (pages, team, blog, settings).

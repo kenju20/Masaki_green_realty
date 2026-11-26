@@ -139,7 +139,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 1. **Back up first:** cPanel > Files > **Backup** (home folder + database), or at least phpMyAdmin > Export of the database and a zip of `public_html/uploads`.
 2. Upload the new `masaki-app.zip` to a new folder, e.g. `/home/CPUSER/masaki-app-new`, and extract it.
 3. Copy the existing `.env` from `masaki-app` into `masaki-app-new`.
-4. In phpMyAdmin, import **only** `upgrade-<version>.sql`.
+4. In phpMyAdmin, import **only** `upgrade-<version>.sql`. A database installed before F24 also needs `upgrade-f24-newsletter.sql` once (newsletter double opt-in); a first installation from the current `schema.sql` doesn't.
 5. Rename `masaki-app` to `masaki-app-old`, then `masaki-app-new` to `masaki-app`.
 6. Copy the new `public` contents into `public_html`, **without** touching `public_html/uploads`, and redo the two `index.php` path edits if `index.php` was replaced.
 7. Clear caches: Super admin > Settings > **"Clear cache"** button (replaces `php artisan optimize:clear`, which needs SSH).

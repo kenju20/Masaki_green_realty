@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F23 enquiry forms — in review)
+## 2026-11-26 (F24 newsletter — in review)
+- F23 merged into main (PR #37).
+- Approved DEC-109 (double opt-in, required consent tick box, Super admin only list).
+- Built F24 on branch `section/d-f24-newsletter`: newsletter API (sign up, signed confirmation link, unsubscribe), confirmation email with unsubscribe link, Super admin > Newsletter (counts, list, CSV of confirmed subscribers with unsubscribe links); home and footer forms with the consent tick box; `/newsletter/confirmed` and `/newsletter/unsubscribe` pages; Privacy Policy newsletter wording (for the lawyer's review, K-018). Database: `confirmed_at` by migration, regenerated `schema.sql`/`seed.sql`, and `upgrade-f24-newsletter.sql` (tested: a B2-installed database ends identical to a fresh install).
+- Tests: 225 Laravel tests passing (10 new); lint 0 warnings; release build (18 pages); browser check (home and footer sign-up, missing consent, confirm from the emailed link, invalid link, unsubscribe and bad link, Super admin page and CSV, Admin forbidden, phone).
+- Docs: BUILD_PLAN, DATABASE_SCHEMA, sql README, DEPLOYMENT §3, PROGRESS (next: Phase E; question 17), MASTER_CHECKLIST, KNOWN_ISSUES (K-025), backend README.
+
+## 2026-11-26 (F23 enquiry forms — merged)
 - B9 merged into main (PR #36).
 - Approved DEC-108 (support@ choice added; failure screen with Try again and WhatsApp).
 - Built F23 on branch `section/d-f23-enquiry-forms`: the enquiry form (property, contact and services pages) posts to `/api/enquiries` with the listing reference or the visitor's choice and the page it came from; backend messages shown next to fields; "Thank you" screen (mentions the confirmation email); "too many" and "couldn't send" screens with Try again and Send on WhatsApp instead (pre-filled); 8th choice for support@. WhatsApp click-to-chat unchanged. Fixes K-020, closes T-005.
