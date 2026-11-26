@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\Auth\StaffAuthController;
+use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
 
-// Public pages are served by the React site (F15 wires Laravel to serve it).
+// Public pages are the React site, served by the fallback route at the end (F15).
 // Health check: GET /up (bootstrap/app.php).
 
 // Staff sign-in (DEC-065, DEC-083): Super admins and Admins at /admin, agents at /agent.
@@ -29,3 +30,6 @@ Route::middleware('guest')->group(function () {
     Route::get('reset-password/{token}', [StaffAuthController::class, 'showReset'])->name('password.reset');
     Route::post('reset-password', [StaffAuthController::class, 'reset'])->name('password.update');
 });
+
+// Every other address: the React public site (F15, DEC-047). Must stay last.
+Route::fallback(SpaController::class);

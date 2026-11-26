@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B3 sign-in and permissions — in review)
+## 2026-11-26 (F15 real page addresses — in review)
+- B3 merged into main (PR #19).
+- Approved DEC-084 (Laravel serves the React site; canonical per page; old `#/` links not redirected).
+- Built F15 on branch `section/b-f15-real-addresses`: React uses normal addresses (BrowserRouter, assets from `/`); Services jump links updated; each page sets its canonical address. Laravel `SpaController` fallback serves the page shell (200 for known pages, 404 otherwise; never cached; 503 if not built); `/admin`, `/agent`, `/api`, `/up` unaffected. Caching and security rules moved from the old frontend `.htaccess` into Laravel's (`assets/` cached a year, icons a week). New `npm run build:release` (scripts/build-release.mjs, no new packages); copied build files git-ignored. Laravel's robots.txt now matches the site's.
+- Tests: 75 passing (adds every page address, 404s, non-React areas, no-cache, missing build). Browser check: direct links, refresh, menu clicks, Back button, Services jump links, 404 page, phone.
+- Docs: DEPLOYMENT.md build step 2, CPANEL_DEPLOYMENT.md marked superseded, README, backend README, BUILD_PLAN, BACKEND_CHECKLIST §3 done, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-003 updated, K-006, K-007).
+
+## 2026-11-26 (B3 sign-in and permissions — merged)
 - B2 merged into main (PR #18); DEC-082 confirmed.
 - Approved DEC-083 (admins at /admin/login, agents at /agent/login; Laravel Sanctum approved; client API).
 - Built B3 on branch `section/b-b3-auth-roles`: Laravel Sanctum 4.5 (no new tables: cookie sessions, not tokens). Role helpers on User; abilities defined once (Super admin only; Admin; own listings; own profile), suspended accounts have none; `role:` middleware. Staff sign-in pages (branded, noindex) with logout, forgot/reset password, 5-attempt lockout, session renewal, last sign-in time and activity log; placeholder dashboards. Client JSON API under /api/auth (register with privacy consent, verify email, sign in/out, me, profile, password, forgot/reset) with reset links pointing to the React page. Password minimum 10 characters.

@@ -44,6 +44,14 @@ php artisan test                  # run the tests
 - Sign-in locks for a minute after 5 failed attempts (per email and IP). Passwords need at least 10 characters. Clients must verify their email before signing in.
 - Staff sign-ins and password resets are written to `activity_log`.
 
+## Public site (F15, DEC-047)
+
+The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `robots.txt`, `site.webmanifest`. These copies are git-ignored.
+
+- `app/Http/Controllers/SpaController.php` is the last route (`Route::fallback`). Known page addresses (listed in `SpaController::PAGES`, matching `src/App.jsx`) return 200; anything else returns the same page with 404, so React shows "Page not found". Keep the list in step when React pages are added (e.g. `/account` in F20).
+- `/admin`, `/agent`, `/api`, `/up` and `/reset-password` are never the React site.
+- Without a build, public addresses answer 503 with "run npm run build:release".
+
 ## Releases
 
 A release zip is the contents of this folder **with** `vendor/` (built with `composer install --no-dev --optimize-autoloader`), plus `.sql` files. The build script arrives in B20. Never include `.env`, logs, cached config or `node_modules`.

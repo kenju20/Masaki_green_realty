@@ -44,11 +44,11 @@ export function Services() {
       <nav className="container svc-jump-wrap" aria-label="Services on this page">
         <div className="svc-jump-group">
           <span className="svc-jump-label">Core services</span>
-          <div className="svc-jump">{SERVICES.map((s) => <a key={s.slug} href={`#/services#${s.slug}`} onClick={jump(s.slug)}><Icon name={s.icon} size={18} /> {s.name}</a>)}</div>
+          <div className="svc-jump">{SERVICES.map((s) => <a key={s.slug} href={`/services#${s.slug}`} onClick={jump(s.slug)}><Icon name={s.icon} size={18} /> {s.name}</a>)}</div>
         </div>
         <div className="svc-jump-group">
           <span className="svc-jump-label">Advisory &amp; opportunities</span>
-          <div className="svc-jump">{MORE_SERVICES.map((s) => <a key={s.slug} href={`#/services#${s.slug}`} onClick={jump(s.slug)}><Icon name={s.icon} size={18} /> {s.name}</a>)}</div>
+          <div className="svc-jump">{MORE_SERVICES.map((s) => <a key={s.slug} href={`/services#${s.slug}`} onClick={jump(s.slug)}><Icon name={s.icon} size={18} /> {s.name}</a>)}</div>
         </div>
       </nav>
 

@@ -19,7 +19,9 @@ class SetupTest extends TestCase
 
     public function test_default_welcome_page_is_removed(): void
     {
-        $this->get('/')->assertNotFound();
+        // Since F15 the home address serves the React site, never Laravel's welcome page
+        $this->assertFileDoesNotExist(resource_path('views/welcome.blade.php'));
+        $this->get('/')->assertDontSee('Laravel has an incredibly rich ecosystem');
     }
 
     public function test_errors_show_no_details_to_visitors_and_are_logged(): void

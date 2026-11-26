@@ -1,4 +1,6 @@
-# Masaki Green Realty — cPanel Deployment
+# Masaki Green Realty — cPanel Deployment (static prototype, superseded)
+
+> **Superseded since F15 (2026-11-26).** Pages now have normal addresses (`/properties`, not `/#/properties`) and are served by the Laravel app, so uploading only the `dist` folder no longer works: a direct link or refresh on any page except the home page would fail. Deploy with [plan/docs/DEPLOYMENT.md](plan/docs/DEPLOYMENT.md). This file is kept for the history of the prototype.
 
 This is a static website: HTML, CSS, JavaScript, fonts and images. It needs no PHP, no database and no Node.js on the server.
 
@@ -38,11 +40,7 @@ To build `dist` yourself: run `npm install` once, then `npm run build`.
 
 ## 4. Client-side routing
 
-The site uses hash-based addresses, for example `/#/properties` and `/#/property/family-villa-with-pool-masaki`.
-
-- Page refreshes and direct links work on any static host.
-- **No rewrite rules are needed.**
-- The included `.htaccess` only adds caching and security headers. If it causes a 500 error on your host, delete it; the site works without it.
+The prototype used hash-based addresses (`/#/properties`). Since F15 the site uses normal addresses (`/properties`) served by the Laravel app, which needs its rewrite rules (`backend/public/.htaccess`). See plan/docs/DEPLOYMENT.md.
 
 ## 5. Verify after upload
 
