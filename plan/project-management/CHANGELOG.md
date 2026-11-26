@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B5 properties and approval — in review)
+## 2026-11-26 (B6 photos and videos — in review)
+- B5 merged into main (PR #23).
+- Approved DEC-093 (photos 30 × 15 MB; videos 3 × 100 MB) and DEC-094 (agent media changes on a live listing need approval). DEC-091 marked done.
+- Built B6 on branch `section/c-b6-media`: `ImageProcessor` (GD → WebP 800 + 1600, never enlarged, EXIF orientation, 40 MP cap); photo upload, cover, order, caption, ALT and delete; video upload and delete; same actions for agents (own, not archived) and admins; files removed with the photo or video; disk usage on the Super admin dashboard; agent photos as WebP 400 + 800; `listings:import-real` imports MGR-0001 to MGR-0008 with 61 photos as published company listings and exports `real-listings.sql` + photos for the first installation. Addresses no longer repeat the area when the title already has it, and keep decimals readable ("6-4-acre"). No database changes.
+- Tests: 133 passing (10 new). Generated SQL tested on a fresh database built from schema.sql + seed.sql (8 listings, 61 photos, lookups resolved; a second import stops safely). Browser check of the imported photos, upload, cover, order, caption, video and delete, phone view.
+- Docs: DEPLOYMENT.md (release step 5, install step 2.5.4, PHP settings, checklist), backend README, BACKEND_CHECKLIST §5 done / §6 in review, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-009 fixed, K-013, K-014).
+
+## 2026-11-26 (B5 properties and approval — merged)
 - B4 merged into main (PR #22); DEC-088 recorded before merging.
 - Approved DEC-089 (address = title + area + reference), DEC-090 (live edits), DEC-091 (8 real listings imported in B6; new references from MGR-0009) and DEC-092 (category rules, admins publish drafts directly, Super admin deletes).
 - Built B5 on branch `section/c-b5-properties`: models Property, PropertyTranslation, Category, Amenity, Location, PriceDisplayOption; listing form with category-aware rules (also hides fields in the browser); agent pages (own listings, save draft, send for approval, availability at once on live listings, other live edits back to review, archived read-only, admin comments shown); admin pages (status tabs, search, add for company or agent, edit, approve/publish, send back with comment, archive, publish again, featured, SEO, Super admin delete); admin lists for categories, amenities and locations (add, edit, switch off); `Property::public()` hides suspended agents' listings; activity log for every step. No database changes.

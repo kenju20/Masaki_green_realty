@@ -55,23 +55,26 @@ Status: done, merged 2026-11-26 (PR #22, DEC-086 to DEC-088).
 - [x] Agent public profile; admin chooses which agent details show, per agent (DEC-019, DEC-086) — `GET /api/agents/{slug}`; admin pages `/admin/agents`
 
 ## 5. Properties and approval
-Status: built, in review (branch `section/c-b5-properties`, DEC-089 to DEC-092).
-- [r] Property fields (category, sale/rent and term, location, price, currency, price display, bedrooms, bathrooms, building and land size, floors, amenities, English text and highlights), category-aware validation (DEC-092)
-- [r] Unique reference number (MGR-0009 onwards, DEC-091) and address from title + area + reference, fixed after first publishing (DEC-089)
-- [r] Categories, amenities and locations managed by admin (`/admin/lists/…`; switched off, never deleted)
-- [r] Availability: Available, Reserved, Sold, Rented, Unavailable; agents change it on live listings at once (DEC-090)
-- [r] Publication: Draft, Pending review, Published, Archived; **every listing approved by admin** (DEC-023), send back with comments; other edits to a live listing send it back for approval (DEC-090)
-- [r] Price, currency (TZS or USD) and per-listing price display option (DEC-039, DEC-051)
-- [r] Featured flag (admin only); SEO fields per listing (admin)
-- [r] Translatable title and description (DEC-040): English stored per language; other languages later (DEC-063)
-- [r] Activity log of who created, edited, submitted, approved, sent back, archived, deleted
-- [r] Public rule `Property::public()`: published, not deleted, agent not suspended (used by B7 and B14)
+Status: done, merged 2026-11-26 (PR #23, DEC-089 to DEC-092).
+- [x] Property fields (category, sale/rent and term, location, price, currency, price display, bedrooms, bathrooms, building and land size, floors, amenities, English text and highlights), category-aware validation (DEC-092)
+- [x] Unique reference number (MGR-0009 onwards, DEC-091) and address from title + area + reference, fixed after first publishing (DEC-089)
+- [x] Categories, amenities and locations managed by admin (`/admin/lists/…`; switched off, never deleted)
+- [x] Availability: Available, Reserved, Sold, Rented, Unavailable; agents change it on live listings at once (DEC-090)
+- [x] Publication: Draft, Pending review, Published, Archived; **every listing approved by admin** (DEC-023), send back with comments; other edits to a live listing send it back for approval (DEC-090)
+- [x] Price, currency (TZS or USD) and per-listing price display option (DEC-039, DEC-051)
+- [x] Featured flag (admin only); SEO fields per listing (admin)
+- [x] Translatable title and description (DEC-040): English stored per language; other languages later (DEC-063)
+- [x] Activity log of who created, edited, submitted, approved, sent back, archived, deleted
+- [x] Public rule `Property::public()`: published, not deleted, agent not suspended (used by B7 and B14)
 
 ## 6. Photos and videos
-- [ ] Photo upload: type and size checks, resize and compress (GD), cover photo, order, captions, ALT text
-- [ ] Video upload stored on hosting (DEC-034) with a size cap matching the PHP limits; no processing (no FFmpeg)
-- [ ] No watermarking (DEC-030)
-- [ ] Files removed when a property or image is deleted; disk usage visible to Super admin
+Status: built, in review (branch `section/c-b6-media`, DEC-093, DEC-094).
+- [r] Photo upload: type and size checks (JPG/PNG/WebP, 15 MB, 30 per listing, 15 at a time), resize and compress with GD to WebP 800 + 1600 px (never enlarged, EXIF orientation), cover photo, order, captions, ALT text
+- [r] Video upload stored on hosting (DEC-034): 3 per listing, 100 MB each, MP4/WebM/MOV (DEC-093); no processing (no FFmpeg)
+- [r] No watermarking (DEC-030)
+- [r] Files removed when an image or video is deleted (a soft-deleted listing keeps its files so it can be restored); disk usage visible to Super admin on the dashboard
+- [r] Agent photos resized to WebP 400 + 800 px (K-009)
+- [r] The 8 real listings imported with their 61 photos (DEC-091): `php artisan listings:import-real --export=…` → `real-listings.sql` + `uploads/properties/`
 
 ## 7. Search and discovery API
 - [ ] Filters: sale/rent, category, region, city, neighbourhood, min/max price, currency, bedrooms, bathrooms, size, amenities, availability (Req §7)

@@ -54,6 +54,14 @@ class Property extends Model
     public function priceOption(): BelongsTo { return $this->belongsTo(PriceDisplayOption::class, 'price_display_option_id'); }
     public function translations(): HasMany { return $this->hasMany(PropertyTranslation::class); }
     public function amenities(): BelongsToMany { return $this->belongsToMany(Amenity::class, 'property_amenity'); }
+    public function images(): HasMany { return $this->hasMany(PropertyImage::class)->orderBy('sort_order')->orderBy('id'); }
+    public function videos(): HasMany { return $this->hasMany(PropertyVideo::class)->orderBy('sort_order')->orderBy('id'); }
+
+    /** Folder for this listing's photos and videos on the uploads disk (B6). */
+    public function mediaDir(): string
+    {
+        return 'properties/'.strtolower($this->reference);
+    }
 
     public function text(string $locale = self::LOCALE): ?PropertyTranslation
     {
@@ -96,7 +104,12 @@ class Property extends Model
     public static function makeSlug(string $title, ?string $area, string $reference): string
     {
         $ref = Str::slug($reference);
-        $base = Str::limit(Str::slug(trim($title.' '.$area)), 200 - strlen($ref) - 1, '');
+        $slugify = fn ($t) => Str::slug(preg_replace('/(\d)\.(\d)/', '$1-$2', (string) $t)); // "6.4 acres" → "6-4-acres"
+        $titleSlug = $slugify($title);
+        $areaSlug = $slugify($area);
+        // Add the area unless the title already says it
+        $words = $areaSlug !== '' && ! str_contains('-'.$titleSlug.'-', '-'.$areaSlug.'-') ? $titleSlug.'-'.$areaSlug : $titleSlug;
+        $base = Str::limit($words, 200 - strlen($ref) - 1, '');
 
         return trim($base, '-').'-'.$ref;
     }

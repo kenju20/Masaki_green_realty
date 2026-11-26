@@ -72,6 +72,14 @@ php artisan test                  # run the tests
 - `App\Support\PropertyInput`: the form rules, including category rules from `Category::NOT_ALLOWED` (keyed by category slug, which never changes).
 - Agent edits to a live listing: availability only → applies at once; anything else → back to Pending review (hidden).
 
+## Photos and videos (B6, DEC-030, DEC-034, DEC-078, DEC-093, DEC-094)
+
+- On the agent and admin listing pages: upload photos (JPG/PNG/WebP, 15 MB, 30 per listing, 15 at a time), cover, order, caption, ALT text; videos (MP4/WebM/MOV, 100 MB, 3 per listing).
+- `App\Support\ImageProcessor` (GD, no packages) saves `properties/<reference>/<name>-800.webp` and `-1600.webp` (never enlarged; EXIF orientation); `property_images.path` is the 1600 copy. Agent photos: `-400`/`-800`.
+- An agent's media change on a live listing sends it back for approval; admin changes don't.
+- Super admin dashboard shows disk space used by uploads (`App\Support\DiskUsage`).
+- `php artisan listings:import-real [--export=DIR]` imports the 8 real listings from `database/data/real-listings.json` and `../plan/assets/photos-original/`; with `--export` it writes `real-listings.sql` (lists looked up by slug) and the photo files for the first installation (DEPLOYMENT.md).
+
 ## Public site (F15, DEC-047)
 
 The React site (repo root) is served by Laravel for every public address. `npm run build:release` copies the build in: `resources/spa/index.html` (the page shell) and `public/assets/`, icons, share image, `robots.txt`, `site.webmanifest`. These copies are git-ignored.

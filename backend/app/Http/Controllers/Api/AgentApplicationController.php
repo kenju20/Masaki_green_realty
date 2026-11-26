@@ -7,10 +7,10 @@ use App\Models\AgentApplication;
 use App\Models\User;
 use App\Notifications\AgentApplicationUpdate;
 use App\Support\ActivityLog;
+use App\Support\ImageProcessor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -19,7 +19,7 @@ use Illuminate\Validation\ValidationException;
  */
 class AgentApplicationController extends Controller
 {
-    /** Photo: JPG, PNG or WebP up to 5 MB, stored as uploaded until photo processing (B6). */
+    /** Photo: JPG, PNG or WebP up to 5 MB, saved as WebP 400 + 800 px (B6, K-009). */
     private const PHOTO_RULES = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'];
 
     private function rules(): array
@@ -56,7 +56,7 @@ class AgentApplicationController extends Controller
         ]);
         $application->status = 'submitted';
         if ($request->hasFile('photo')) {
-            $application->photo_path = $request->file('photo')->store('agents/applications', 'uploads');
+            $application->photo_path = $this->savePhoto($request);
         }
         $application->save();
 
@@ -89,10 +89,8 @@ class AgentApplicationController extends Controller
         $application->fill(collect($data)->only(['name', 'phone', 'bio', 'areas', 'specialty'])->all());
         if ($request->hasFile('photo')) {
             $old = $application->photo_path;
-            $application->photo_path = $request->file('photo')->store('agents/applications', 'uploads');
-            if ($old) {
-                Storage::disk('uploads')->delete($old);
-            }
+            $application->photo_path = $this->savePhoto($request);
+            ImageProcessor::delete($old, ImageProcessor::AGENT_SIZES);
         }
         $application->status = 'submitted';
         $application->save(); // changes updated_at, so the link stops working (one use)
@@ -101,6 +99,11 @@ class AgentApplicationController extends Controller
         Notification::route('mail', $application->email)->notify(new AgentApplicationUpdate($application, 'submitted'));
 
         return response()->json(['message' => 'Thank you. Your updated application is back with our team.']);
+    }
+
+    private function savePhoto(Request $request): string
+    {
+        return ImageProcessor::store($request->file('photo')->getRealPath(), 'agents/applications', ImageProcessor::AGENT_SIZES)['path'];
     }
 
     private function authorizeLink(Request $request, AgentApplication $application): void

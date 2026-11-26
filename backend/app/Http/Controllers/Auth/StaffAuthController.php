@@ -132,6 +132,9 @@ class StaffAuthController extends Controller
 
     public function dashboard(string $area): View
     {
-        return view('staff.dashboard', ['area' => $area]);
+        // Upload disk usage for the Super admin (B6): keeps an eye on the Basic plan's disk limit
+        $usage = $area === 'admin' && auth()->user()->isSuperAdmin() ? \App\Support\DiskUsage::summary() : null;
+
+        return view('staff.dashboard', ['area' => $area, 'usage' => $usage]);
     }
 }

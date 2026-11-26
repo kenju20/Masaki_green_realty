@@ -31,5 +31,10 @@
             @endif
         </div>
     </form>
+    @if ($listing->exists)
+        @include('listings._media', ['area' => 'agent'])
+    @else
+        <p class="muted">Save the listing first, then add photos and videos.</p>
+    @endif
 @endif
 @endsection

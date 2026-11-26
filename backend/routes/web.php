@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ListingController as AdminListingController;
 use App\Http\Controllers\Admin\ListsController;
 use App\Http\Controllers\Agent\ListingController as AgentListingController;
 use App\Http\Controllers\Auth\StaffAuthController;
+use App\Http\Controllers\ListingMediaController;
 use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
 
@@ -84,6 +85,20 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
             Route::put('{id}', [ListsController::class, 'update'])->whereNumber('id')->name('update');
         });
 });
+
+// Listing photos and videos (B6), same actions for agents (own listings) and admins
+foreach (['agent' => ['role:agent', 'can:manage-own-listings'], 'admin' => ['role:super_admin,admin', 'can:manage-own-listings']] as $area => $mw) {
+    Route::prefix("{$area}/listings/{listing}")->name("{$area}.listings.")->whereNumber(['listing', 'photo', 'video'])
+        ->middleware(['auth', ...$mw])->group(function () use ($area) {
+            Route::post('photos', [ListingMediaController::class, 'storePhotos'])->defaults('area', $area)->name('photos.store');
+            Route::put('photos/{photo}', [ListingMediaController::class, 'updatePhoto'])->defaults('area', $area)->name('photos.update');
+            Route::post('photos/{photo}/cover', [ListingMediaController::class, 'coverPhoto'])->defaults('area', $area)->name('photos.cover');
+            Route::post('photos/{photo}/move', [ListingMediaController::class, 'movePhoto'])->defaults('area', $area)->name('photos.move');
+            Route::delete('photos/{photo}', [ListingMediaController::class, 'destroyPhoto'])->defaults('area', $area)->name('photos.destroy');
+            Route::post('videos', [ListingMediaController::class, 'storeVideo'])->defaults('area', $area)->name('videos.store');
+            Route::delete('videos/{video}', [ListingMediaController::class, 'destroyVideo'])->defaults('area', $area)->name('videos.destroy');
+        });
+}
 
 // Staff password reset page (the link in the reset email). Clients reset on the React site (F20).
 Route::middleware('guest')->group(function () {
