@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | B5 Properties and approval |
-| Status | in review (pull request on `section/c-b5-properties`) |
+| Status | in review (PR #23 on `section/c-b5-properties`) |
 | Next | B6 Photos and videos (and the 8 real listings), after B5 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -36,7 +36,7 @@ Status values: planned · in progress · in review · done.
 | B | F15 Real page addresses | done (merged 2026-11-26) | section/b-f15-real-addresses, PR #20 | DEC-047, DEC-084. Laravel serves React; canonical per page; old # links not redirected |
 | B | F16 Pre-rendering | done (merged 2026-11-26) | section/b-f16-prerendering, PR #21 | DEC-027, DEC-085. 29 finished pages; no new packages |
 | C | B4 Agents | done (merged 2026-11-26) | section/c-b4-agents, PR #22 | DEC-086 (details per agent), DEC-087 (private update link). Admin pages /admin/agents |
-| C | B5 Properties and approval | in review | section/c-b5-properties | DEC-089 to DEC-092. Agent and admin listing pages, approval, lists |
+| C | B5 Properties and approval | in review | section/c-b5-properties, PR #23 | DEC-089 to DEC-092. Agent and admin listing pages, approval, lists |
 | C–E | F17–F25, B6–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
