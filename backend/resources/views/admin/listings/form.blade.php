@@ -20,6 +20,7 @@
         @include('listings._form')
         <div class="form-actions"><button class="btn btn-inline" type="submit">{{ $listing->exists ? 'Save changes' : 'Save draft' }}</button></div>
     </form>
+    @if (! $listing->exists)<p class="muted">Save the listing first, then add photos and videos.</p>@endif
     @if ($listing->exists)
         <aside class="panel actions sticky">
             <h2 class="h2">Approval</h2>
@@ -53,4 +54,7 @@
         </aside>
     @endif
 </div>
+@if ($listing->exists)
+    <div class="media-wrap">@include('listings._media', ['area' => 'admin'])</div>
+@endif
 @endsection

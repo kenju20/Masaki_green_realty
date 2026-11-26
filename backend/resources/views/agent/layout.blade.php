@@ -20,6 +20,7 @@
     </nav>
     <main class="page wide">
         @if (session('status'))<div class="alert alert-ok" role="status">{{ session('status') }}</div>@endif
+        @if (session('warning'))<div class="alert alert-warn" role="status">{{ session('warning') }}</div>@endif
         @if ($errors->any())
             <div class="alert alert-err" role="alert">@foreach ($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
         @endif

@@ -86,3 +86,20 @@ fieldset.panel { margin: 0; min-width: 0; } fieldset.panel legend { float: left;
 .add-row { display: flex; gap: 8px; flex-wrap: wrap; } .add-row input { flex: 1 1 180px; } .narrow { max-width: 100px; }
 tr.off td { opacity: .55; }
 form.inline { margin: 0; } form.inline select { min-width: 130px; }
+/* Photos and videos (B6) */
+.media { margin-top: 18px; } .media-wrap { max-width: 100%; }
+.upload-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .upload-row input[type=file] { flex: 1 1 260px; }
+.upload-row input:not([type=file]) { flex: 1 1 200px; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.photo-grid { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.photo-card { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.photo-card.cover { border-color: var(--green); box-shadow: 0 0 0 2px rgba(35,132,17,.25); }
+.photo-card img { display: block; width: 100%; height: 150px; object-fit: cover; background: var(--soft); }
+.photo-tools { display: flex; align-items: center; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); } .photo-tools form { margin: 0; } .spacer { flex: 1; }
+.photo-text { display: grid; gap: 6px; padding: 8px; } .photo-text input { padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: .88rem; }
+button.link { background: none; border: 0; padding: 0; color: var(--green-dk); text-decoration: underline; cursor: pointer; font: inherit; font-size: .88rem; justify-self: start; }
+button.icon { background: #fff; border: 1px solid var(--line); border-radius: 6px; width: 30px; height: 30px; cursor: pointer; } button.icon:disabled { opacity: .35; cursor: default; }
+.danger { color: #b3261e !important; }
+.video-row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; margin-top: 14px; } .video-row video { max-width: 100%; border-radius: 6px; background: #000; }
+.usage { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+.usage div { background: var(--soft); border-radius: 8px; padding: 10px 12px; } .usage strong { display: block; font-size: 1.15rem; color: var(--navy); }
+.photo-card { min-width: 0; } .photo-text input { width: 100%; min-width: 0; }

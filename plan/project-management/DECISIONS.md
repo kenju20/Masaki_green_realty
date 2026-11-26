@@ -104,8 +104,10 @@ Rules (from the original register):
 | DEC-088 | Rejected agent applications and their photos are deleted 1 month after rejection | Approved | 2026-11-26 | Kennedy: "make it 1 month". Clean-up job in B12; Privacy Policy wording added with the agent application page (F21) |
 | DEC-089 | Listing web address = title + area + reference, e.g. /property/5-bedroom-all-en-suite-house-mbezi-beach-mgr-0002; it follows the title until the listing is first published, then stays fixed | Approved | 2026-11-26 | Kennedy, B5 option 1A. Applies DEC-047 |
 | DEC-090 | Editing a live listing: an availability change (e.g. Sold) by the agent applies at once; any other agent change sends it back to Pending review and hides it until an admin approves. Admin edits keep the status | Approved | 2026-11-26 | Kennedy, B5 option 2A |
-| DEC-091 | The 8 real listings (MGR-0001 to MGR-0008) are imported in B6 with their photos, keeping their references; new listings start at MGR-0009 | Approved | 2026-11-26 | Kennedy, B5 option 3B |
+| DEC-091 | The 8 real listings (MGR-0001 to MGR-0008) are imported in B6 with their photos, keeping their references; new listings start at MGR-0009 | Approved | 2026-11-26 | Kennedy, B5 option 3B. Done in B6 as published company listings (`listings:import-real`, real-listings.sql) |
 | DEC-092 | Listing form rules by category: Land has no bedrooms, bathrooms, building size or floors and needs a land size; Commercial, Offices, Retail and Industrial have no bedrooms; other categories use every field. Rentals need per month or per year; the price is required unless "Price on request". Admins may publish a draft directly; only the Super admin deletes (soft delete) | Approved | 2026-11-26 | Proposed in the B5 plan; Kennedy said "GO" without changes |
+| DEC-093 | Listing media limits (B6): photos up to 30 per listing, 15 MB each (JPG, PNG, WebP), saved as WebP 800 + 1600 px, never enlarged; videos up to 3 per listing, **100 MB each** (MP4, WebM, MOV), stored as uploaded | Approved | 2026-11-26 | Kennedy: option 1A with 100 MB instead of 200 MB |
+| DEC-094 | An agent's photo or video change (add, remove, reorder, cover, caption) on a live listing sends it back for approval and hides it, like other edits (DEC-090); admin changes keep the status | Approved | 2026-11-26 | Kennedy: option 2A |
 
 ## Pending decisions
 

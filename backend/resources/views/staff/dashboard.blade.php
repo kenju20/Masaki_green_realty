@@ -25,6 +25,19 @@
                 <p><a href="{{ route('agent.listings.index') }}">My listings</a> · <a href="{{ route('agent.listings.create') }}">Add a listing</a></p>
             @endif
         </div>
+        @if ($usage)
+            @php $h = fn ($b) => \App\Support\DiskUsage::human($b); @endphp
+            <div class="panel" style="margin-top:18px">
+                <h2 class="h2" style="margin-top:0">Disk space used by uploads</h2>
+                <div class="usage">
+                    <div><strong>{{ $h($usage['total']) }}</strong>Total ({{ number_format($usage['files']) }} files)</div>
+                    <div><strong>{{ $h($usage['photos']) }}</strong>Listing photos</div>
+                    <div><strong>{{ $h($usage['videos']) }}</strong>Listing videos</div>
+                    <div><strong>{{ $h($usage['agents']) }}</strong>Agent photos</div>
+                </div>
+                <p class="muted small">Compare with the disk limit on the cPanel home page. Database and backups are not included.</p>
+            </div>
+        @endif
     </main>
 </body>
 </html>

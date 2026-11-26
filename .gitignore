@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Release files built locally (DEPLOYMENT.md §1), never committed
+/release
