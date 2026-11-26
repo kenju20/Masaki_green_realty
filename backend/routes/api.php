@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AgentApplicationController;
 use App\Http\Controllers\Api\AgentProfileController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\EnquiryController;
+use App\Http\Controllers\Api\NewsletterController;
 use App\Http\Controllers\Api\PropertyController;
 use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
@@ -52,3 +53,8 @@ Route::post('enquiries', [EnquiryController::class, 'store'])->middleware('throt
 
 // Languages for the website's switcher (B9, DEC-107); hidden while English only
 Route::get('languages', fn () => response()->json(Locales::forSwitcher()));
+
+// Newsletter (F24, DEC-109): double opt-in; same answer whether or not someone is on the list
+Route::post('newsletter', [NewsletterController::class, 'subscribe'])->middleware('throttle:5,10,newsletter');
+Route::get('newsletter/confirm/{subscriber}', [NewsletterController::class, 'confirm'])->whereNumber('subscriber')->name('newsletter.confirm');
+Route::post('newsletter/unsubscribe', [NewsletterController::class, 'unsubscribe'])->middleware('throttle:20,10,unsubscribe');

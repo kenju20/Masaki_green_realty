@@ -49,7 +49,8 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 9 categories · 16 amenities · 11 locations · 5 price display options · 11 settings (names, contacts, WhatsApp, emails, locale, unlinked social accounts) · 1 Super admin (`admin@masakigreenrealty.co.tz`, no password).
 
 ## Added later (upgrade SQL files)
-Blog, FAQ and services translation tables (B9); anything B3–B18 need beyond this list, each recorded here when added.
+- **F24** (`upgrade-f24-newsletter.sql`): `newsletter_subscribers.confirmed_at` (double opt-in, DEC-109). Included in `schema.sql` for new installations.
+- Blog, FAQ and services translation tables come with content management (B13); anything else is recorded here when added.
 
 ## Tables and columns
 
@@ -473,7 +474,8 @@ Unique together: (page_id, locale).
 | `id` | bigint(20) unsigned | no |  | primary key |
 | `email` | varchar(255) | no |  | unique |
 | `consent_at` | timestamp | no |  |  |
-| `source` | varchar(40) | yes |  |  |
+| `confirmed_at` | timestamp | yes |  | double opt-in: counted only once confirmed (F24, DEC-109) |
+| `source` | varchar(40) | yes |  | home, footer |
 | `unsubscribe_token` | varchar(64) | no |  | unique |
 | `unsubscribed_at` | timestamp | yes |  |  |
 | `created_at` | timestamp | yes |  |  |

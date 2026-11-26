@@ -36,7 +36,7 @@ class SpaTest extends TestCase
             '/services', '/about', '/insights', '/insights/buying-property-in-tanzania', '/faq',
             '/contact', '/privacy', '/terms', '/cookies',
             '/account', '/account/login', '/account/register', '/account/forgot-password', '/account/reset-password',
-            '/become-an-agent', '/become-an-agent/update/12',
+            '/become-an-agent', '/become-an-agent/update/12', '/newsletter/confirmed', '/newsletter/unsubscribe',
         ]);
     }
 

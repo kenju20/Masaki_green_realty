@@ -28,6 +28,7 @@
         @can('manage-settings')
             <a href="{{ route('admin.exchange-rate.index') }}" @class(['on' => request()->routeIs('admin.exchange-rate.*')])>Exchange rate</a>
             <a href="{{ route('admin.email.index') }}" @class(['on' => request()->routeIs('admin.email.*')])>Email</a>
+            <a href="{{ route('admin.newsletter.index') }}" @class(['on' => request()->routeIs('admin.newsletter.*')])>Newsletter</a>
         @endcan
     </nav>
     <main class="page wide">

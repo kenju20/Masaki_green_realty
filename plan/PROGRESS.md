@@ -7,10 +7,10 @@ Status values: planned · in progress · in review · done.
 ## Now
 | Item | Value |
 | --- | --- |
-| Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done) |
-| Section | F23 Enquiry forms send to the backend |
-| Status | in review (PR #37 on `section/d-f23-enquiry-forms`) |
-| Next | F24 Newsletter sign-up, after F23 is approved and merged |
+| Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done; F24 is the last item) |
+| Section | F24 Newsletter sign-up |
+| Status | in review (PR #38 on `section/d-f24-newsletter`) |
+| Next | Phase E starts with B13 Content management, after F24 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -50,11 +50,12 @@ Status values: planned · in progress · in review · done.
 | D | B11 Emails | done (merged 2026-11-26) | section/d-b11-emails, PR #34 | DEC-105 |
 | D | B12 Scheduled jobs | done (merged 2026-11-26) | section/d-b12-scheduled-jobs, PR #35 | DEC-106 |
 | D | B9 Multilingual groundwork | done (merged 2026-11-26) | section/d-b9-multilingual, PR #36 | DEC-107 |
-| D | F23 Enquiry forms send to the backend | in review | section/d-f23-enquiry-forms, PR #37 | DEC-108 |
-| D–E | F24–F26, B13–B20 | planned | | See BUILD_PLAN.md |
+| D | F23 Enquiry forms send to the backend | done (merged 2026-11-26) | section/d-f23-enquiry-forms, PR #37 | DEC-108 |
+| D | F24 Newsletter sign-up | in review | section/d-f24-newsletter, PR #38 | DEC-109. Last item of Phase D |
+| E | F25, F26, B13–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for F23. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for F24. Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
@@ -74,4 +75,5 @@ Status values: planned · in progress · in review · done.
 13. ~~support@ enquiry choice~~ Answered: added (DEC-108).
 15. ~~Rejected agent applications retention~~ Answered: 1 month (DEC-088).
 16. ~~Lawyer's conditions~~ Answered: always show both TZS and USD prices (DEC-097). Written advice still welcome for the file (T-003).
+17. Newsletter sign-ups that are never confirmed: keep them (they're never emailed) or delete them after, say, 30 days? Not decided; nothing is deleted until you choose (asked in PR #38).
 7. Footer social icons: Facebook, Instagram, X, LinkedIn used (no links). Change the list if the company uses other networks.

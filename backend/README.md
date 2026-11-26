@@ -108,6 +108,13 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
 - Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
 
+## Newsletter (F24, DEC-109)
+
+- `POST /api/newsletter` (`email`, `consent` required, `source` home/footer; spam-trap `website`; 5 per 10 minutes): always the same answer. New or returning people get `NewsletterConfirm` (signed link, 7 days, `GET /api/newsletter/confirm/{id}` → `/newsletter/confirmed`). No second email within 10 minutes.
+- `POST /api/newsletter/unsubscribe` (`token`, 48 characters) from the website page `/newsletter/unsubscribe?token=…`, which every subscriber has (`NewsletterSubscriber::unsubscribeUrl()`).
+- Super admin `/admin/newsletter`: counts, list, CSV of confirmed subscribers with their unsubscribe links (formulas escaped).
+- Database: `confirmed_at` (migration `2026_11_26_000700`; `database/sql/upgrade-f24-newsletter.sql` for databases installed before F24).
+
 ## Languages (B9, DEC-107)
 
 - `config/languages.php`: switched-on languages from `SITE_LANGUAGES` (default `en`), names, `GOOGLE_TRANSLATE_KEY`.

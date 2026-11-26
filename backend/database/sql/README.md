@@ -7,6 +7,7 @@ The server has no SSH, so `php artisan migrate` can't run there. Instead, each r
 | `schema.sql` | First installation only | All tables, no data. No `DROP TABLE` lines: importing it again on a live site stops with an error instead of wiping data |
 | `seed.sql` | First installation only, right after `schema.sql` | Starting data: 9 categories, 16 amenities, 11 search areas, 5 price display options, site settings, first Super admin (no password, DEC-082), and the `migrations` list |
 | `upgrade-<version>.sql` | Each later release that changes the database | Only the changes since the previous release |
+| `upgrade-f24-newsletter.sql` | Only for a database installed from the B2 files (before F24) | Adds `newsletter_subscribers.confirmed_at` (DEC-109) |
 
 ## Rebuilding `schema.sql` and `seed.sql`
 
