@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | B — Backend foundation + indexable addresses (Phase A done) |
 | Section | B3 Login, roles and permissions |
-| Status | in review (pull request on `section/b-b3-auth-roles`) |
+| Status | in review (PR #19 on `section/b-b3-auth-roles`) |
 | Next | F15 Real page addresses, after B3 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -32,7 +32,7 @@ Status values: planned · in progress · in review · done.
 | A | F14 Contact details + enquiry type | done (merged 2026-11-26) | section/a-f14-enquiry-type, PR #16 | DEC-049, DEC-080. Only info@ shown (legal@ on Privacy only) |
 | B | B1 Project setup (Laravel) | done (merged 2026-11-26) | section/b-b1-laravel-setup, PR #17 | DEC-026, DEC-081. Laravel 13 in backend/ |
 | B | B2 Database and SQL files | done (merged 2026-11-26) | section/b-b2-database, PR #18 | DEC-022, DEC-082. 32 tables; schema.sql + seed.sql tested on MariaDB 10.11 |
-| B | B3 Login, roles and permissions | in review | section/b-b3-auth-roles | DEC-083. /admin/login, /agent/login, client API, Sanctum |
+| B | B3 Login, roles and permissions | in review | section/b-b3-auth-roles, PR #19 | DEC-083. /admin/login, /agent/login, client API, Sanctum |
 | B | F15 Real page addresses | planned | | |
 | B | F16 Pre-rendering | planned | | |
 | C–E | F17–F25, B4–B20 | planned | | See BUILD_PLAN.md |
