@@ -9,7 +9,7 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | C — Listings, agents and clients (Phases A and B done) |
 | Section | B8 Currency |
-| Status | in review (pull request on `section/c-b8-currency`) |
+| Status | in review (PR #26 on `section/c-b8-currency`) |
 | Next | F17 Frontend reads listings from the API, after B8 is approved and merged |
 | Last updated | 2026-11-26 |
 
@@ -39,7 +39,7 @@ Status values: planned · in progress · in review · done.
 | C | B5 Properties and approval | done (merged 2026-11-26) | section/c-b5-properties, PR #23 | DEC-089 to DEC-092. Agent and admin listing pages, approval, lists |
 | C | B6 Photos and videos | done (merged 2026-11-26) | section/c-b6-media, PR #24 | DEC-093 (limits), DEC-094 (live changes). 8 real listings imported (DEC-091) |
 | C | B7 Search and discovery API | done (merged 2026-11-26) | section/c-b7-search-api, PR #25 | Read-only public API for F17; no decisions needed |
-| C | B8 Currency | in review | section/c-b8-currency | DEC-095 (lawyer go-ahead), DEC-096 (BoT rate, manual fallback) |
+| C | B8 Currency | in review | section/c-b8-currency, PR #26 | DEC-095 (lawyer go-ahead), DEC-096 (BoT rate, manual fallback) |
 | C–E | F17–F25, B9–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
