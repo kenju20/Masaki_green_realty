@@ -5,7 +5,7 @@ This folder is the full plan for the Masaki Green Realty website: a company-run 
 **AI agents and developers: read [`../AGENTS.md`](../AGENTS.md) first.** Alex is the only person who approves decisions.
 
 ## Status (2026-11-26)
-- Planning: done. Decisions DEC-001 to DEC-070 approved.
+- Planning: done. Decisions DEC-001 to DEC-071 approved.
 - Building: started. Phase A, F1 (logo set) in review. Live status in [PROGRESS.md](PROGRESS.md).
 - Backend: planned, not started.
 
@@ -35,6 +35,7 @@ plan/
   project-management/     decisions, changelog, master checklist
   assets/brand/           approved logo set (logo/README.md lists every file and the HTML head tags)
   assets/team/            team photos (originals + web sizes)
+  source/                 final company profile PDF (DEC-071)
 ```
 
 ## Still to write (during the build)
@@ -42,4 +43,7 @@ PROJECT_REQUIREMENTS.md v1.2 (requirements updated with DEC-014 onwards), DATABA
 
 ## Not in this repo
 - Passwords and API keys (they go only in `.env` on the server).
-- Alex's original draft PDFs (company profiles, requirements v1.1, developer quotation). Their confirmed content is already in the decisions and docs.
+- Alex's other draft PDFs (the older company profile, requirements v1.1, developer quotation). Their confirmed content is already in the decisions and docs.
+
+## Source documents
+- [source/Masaki_Green_Realty_profile_Final.pdf](source/Masaki_Green_Realty_profile_Final.pdf): the final company profile, the content source for About, Team and Services (DEC-024, DEC-071). It lacks Ms. Joy Samuel Massawe's page; her text is in docs/TEAM.md (DEC-045). Team section shows only two people (DEC-044).

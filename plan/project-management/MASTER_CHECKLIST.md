@@ -2,7 +2,7 @@
 
 Status as of 2026-11-25 (late night). Everything done so far, plus what's left, in one place.
 Key: ✅ Done · ⏳ Waiting on Alex · ⬜ Not started · ⛔ Blocked
-Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-070). Live build status: plan/PROGRESS.md.
+Details live in the linked docs. Decisions: project-management/DECISIONS.md (DEC-001 to DEC-071). Live build status: plan/PROGRESS.md.
 Updated 2026-11-26: building started. F1–F3 merged; F4 in review.
 
 ---

@@ -2,6 +2,9 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-26 (final company profile added)
+- Approved DEC-071: added the final company profile PDF at plan/source/Masaki_Green_Realty_profile_Final.pdf (source for About, Team and Services, DEC-024). Referenced from plan/README.md. No other PDFs added.
+
 ## 2026-11-26 (F4 modern hero — in review)
 - F3 merged into main (PR #4).
 - Approved DEC-070: keep the hero image, modernise the layout.
