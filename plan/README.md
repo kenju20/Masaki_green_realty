@@ -4,15 +4,15 @@ This folder is the full plan for the Masaki Green Realty website: a company-run 
 
 **AI agents and developers: read [`../AGENTS.md`](../AGENTS.md) first.** Alex is the only person who approves decisions.
 
-## Status (2026-11-25)
-- Planning: done. Decisions DEC-001 to DEC-062 approved.
-- Frontend: prototype exists in the repo root; changes planned, not started.
+## Status (2026-11-26)
+- Planning: done. Decisions DEC-001 to DEC-068 approved.
+- Building: started. Phase A, F1 (logo set) in review. Live status in [PROGRESS.md](PROGRESS.md).
 - Backend: planned, not started.
-- Next: Alex answers the open questions and says when to start Phase A of the build plan.
 
 ## Read in this order
 | # | File | What it holds |
 | --- | --- | --- |
+| 0 | [PROGRESS.md](PROGRESS.md) | Live build status: current section, blockers, questions for the owner |
 | 1 | [project-management/DECISIONS.md](project-management/DECISIONS.md) | Every approved decision and the pending ones. Overrides everything else |
 | 2 | [project-management/MASTER_CHECKLIST.md](project-management/MASTER_CHECKLIST.md) | Everything done and waiting, by area, with the "Waiting on Alex" list |
 | 3 | [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) | In scope, out of scope, hosting risks |

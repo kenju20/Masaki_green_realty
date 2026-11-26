@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import logo from '../assets/logo-520.jpg'
+import logoColor from '../assets/brand/masaki-logo-full-color-180w.webp'
+import logoColor2x from '../assets/brand/masaki-logo-full-color-360w.webp'
+import logoWhite from '../assets/brand/masaki-logo-full-white-180w.webp'
+import logoWhite2x from '../assets/brand/masaki-logo-full-white-360w.webp'
 import { COMPANY, SERVICES, waLink } from '../data/company'
 import { CATEGORIES } from '../data/properties'
 import { useStore } from '../lib/store'
@@ -59,7 +62,7 @@ export function Header() {
       <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container header-in">
           <Link to="/" className="brand" aria-label="Masaki Green Realty — home">
-            <img src={logo} alt="Masaki Green Realty" width="520" height="340" />
+            <img src={logoColor} srcSet={`${logoColor} 1x, ${logoColor2x} 2x`} alt="Masaki Green Realty" width="180" height="114" />
           </Link>
           <nav className={`nav ${menu ? 'open' : ''}`} aria-label="Main">
             <button className="icon-btn nav-close" onClick={() => setMenu(false)} aria-label="Close menu"><Icon name="x" /></button>
@@ -103,7 +106,7 @@ export function Footer() {
         </div>
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link to="/" className="footer-logo"><img src={logo} alt="Masaki Green Realty" width="520" height="340" loading="lazy" /></Link>
+            <Link to="/" className="footer-logo"><img src={logoWhite} srcSet={`${logoWhite} 1x, ${logoWhite2x} 2x`} alt="Masaki Green Realty" width="180" height="114" loading="lazy" /></Link>
             <p>{COMPANY.promise} Property sales, rentals, management and investment advisory, from Masaki, Dar es Salaam, serving clients across Tanzania.</p>
           </div>
           <div>

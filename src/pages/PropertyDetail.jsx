@@ -8,7 +8,7 @@ import { COMPANY, waLink } from '../data/company'
 import { findProperty, similarProperties, PUBLIC_STATUSES } from '../data/properties'
 import { bedsText, formatPrice, fmtDate, fullLocation, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/store'
-import logo from '../assets/logo-520.jpg'
+import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
 
 const imgAlt = (p, i) => `${p.title}, ${p.area} — image ${i + 1} of ${p.gallery.length}`
 
@@ -102,7 +102,7 @@ function Brochure({ p, onClose }) {
         </div>
         <article className="brochure" id="brochure">
           <header className="br-head">
-            <img src={logo} alt="Masaki Green Realty" />
+            <img src={logo} alt="Masaki Green Realty" width="360" height="228" />
             <div><span>{txLabel(p.tx)}</span><strong>Ref {p.ref}</strong></div>
           </header>
           <div className="br-hero"><PropertyImage img={p.gallery[0]} alt={p.title} /></div>

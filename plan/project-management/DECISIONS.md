@@ -79,6 +79,9 @@ Rules (from the original register):
 | DEC-063 | The website launches in English only. It is still built multilingual (DEC-040) so other languages can be added later with Google Translate (DEC-042) | Approved | 2026-11-25 | Closes PND-013. Swahili and other languages are not at launch |
 | DEC-064 | Search locations start with Dar es Salaam areas; admin adds more regions and areas later | Approved | 2026-11-25 | Closes PND-014. Area list seeded in backend section 2 |
 | DEC-065 | Admin and agent dashboards are built as Laravel server pages; the public site, client login and agent application form stay in React | Approved | 2026-11-25 | Closes PND-012. Simpler on cPanel, keeps the public site light |
+| DEC-066 | Kennedy Karanja approves changes, sections and decisions on the owner's behalf; his approval counts as the owner's | Approved | 2026-11-26 | Kennedy, 2026-11-26. AGENTS.md §1 updated. Building started the same day (go-ahead for Phase A, F1) |
+| DEC-067 | Header logo shown at about 140 px wide (88 px tall), meeting the 140 px minimum in docs/BRAND_AND_CONTACTS.md; header made taller to fit (desktop 84 → 104 px, phones 74 → 100 px). Header uses the full-colour logo because the header is white; footer uses the white logo, 88 px tall, with no white box | Approved | 2026-11-26 | Kennedy chose option B (taller header) over A (keep size) and C (icon mark on phones). Applied in F1 |
+| DEC-068 | Working cycle per section: plan → owner says "go" → build on branch `section/<phase>-<name>` → pull request with report → plan files (PROGRESS.md, CHANGELOG, MASTER_CHECKLIST, new decisions) updated in the same pull request → wait for the owner to approve and merge. Never push to main. plan/PROGRESS.md tracks live status | Approved | 2026-11-26 | Kennedy's development brief, 2026-11-26. Extends DEC-035. Recorded in AGENTS.md §2–3 |
 
 ## Pending decisions
 

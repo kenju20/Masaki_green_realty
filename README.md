@@ -23,7 +23,8 @@ See **CPANEL_DEPLOYMENT.md** for how to upload to cPanel.
 | `src/data/properties.js` | **Sample** property listings, the 9 approved categories and the statuses |
 | `src/data/articles.js` | **Sample** Insights articles |
 | `src/data/faqs.js` | FAQ content |
-| `src/assets/logo*.jpg` | The supplied logo (only resized proportionally) |
+| `src/assets/brand/` | Header and footer logos from the approved logo set (`plan/assets/brand/logo/`, DEC-060) |
+| `public/` favicons, `site.webmanifest`, `images/brand/` | Browser icons, app icons and the social share image (same logo set) |
 | `src/assets/photos/` | Drop real photos here (see below) |
 | `src/components/` | Header, footer, property card, forms, image component, icons |
 | `src/pages/` | All pages |

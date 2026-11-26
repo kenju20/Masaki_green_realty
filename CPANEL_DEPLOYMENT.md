@@ -8,7 +8,8 @@ Upload the **contents** of the `dist` folder, not the `dist` folder itself:
 
 ```
 index.html
-favicon.png
+favicon.ico, favicon.svg, favicon-*.png, apple-touch-icon.png, android-chrome-*.png, maskable-icon-512x512.png, mstile-150x150.png, site.webmanifest
+images/          (share image)
 robots.txt
 .htaccess        (hidden file, optional but recommended)
 assets/          (whole folder: CSS, JS, fonts, logo, property photos)
