@@ -2,7 +2,13 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F5 services page — in review)
+## 2026-11-26 (F6 team section — in review)
+- F5 merged into main (PR #7).
+- Approved DEC-073 (fix three typos in Mr. Mseba's bio) and DEC-074 (About keeps its current mission, vision and values).
+- Built F6 on branch `section/a-f6-team`: "Our team" section on the About page, after Core values, with Ms. Joy Samuel Massawe (Real Estate Practitioner) and Mr. Shabani Mseba Hassani (no title). Bios from docs/TEAM.md; Ms. Massawe's word for word, Mr. Mseba's with only the three typo fixes. Round photos (WebP 400/800 px from plan/assets/team/web/, lazy loaded). `TEAM` added to `src/data/company.js`. Updated docs/TEAM.md.
+- Screenshots in plan/docs/build-evidence/f6/.
+
+## 2026-11-26 (F5 services page — merged)
 - F4 merged into main (PR #5).
 - Approved DEC-072: Mortgage & Financing is not offered; removed from the Services page, footer and plan. DEC-056 marked Partly superseded.
 - Built F5 on branch `section/a-f5-services`: Services page in two groups with a jump-link row at the top. Core services (Sales, Rentals, Management, Investment & Advisory) keep their text and layout. New "Advisory & opportunities" cards: Property Consultation, Legal Inputs, Joint Ventures & Partnerships, Sales & Marketing Opportunities, with text reworded from plan/source/Masaki_Green_Realty_profile_Final.pdf only (the profile's "best team" claim left out). Each card has Send an enquiry (pre-fills the service form) and WhatsApp.

@@ -4,7 +4,13 @@ import Icon from '../components/Icon'
 import PropertyImage from '../components/PropertyImage'
 import { Breadcrumbs, PageHero, SectionHead, usePageTitle } from '../components/Layout'
 import { Accordion, EnquiryForm, Empty } from '../components/Widgets'
-import { COMPANY, MORE_SERVICES, SERVICES, waLink } from '../data/company'
+import { COMPANY, MORE_SERVICES, SERVICES, TEAM, waLink } from '../data/company'
+import joy400 from '../assets/team/joy-massawe-400.webp'
+import joy800 from '../assets/team/joy-massawe-800.webp'
+import seb400 from '../assets/team/shabani-mseba-hassani-400.webp'
+import seb800 from '../assets/team/shabani-mseba-hassani-800.webp'
+
+const TEAM_PHOTOS = { 'joy-massawe': [joy400, joy800], 'shabani-mseba-hassani': [seb400, seb800] }
 import { ARTICLES, ARTICLE_CATEGORIES, findArticle } from '../data/articles'
 import { FAQ_GROUPS } from '../data/faqs'
 import { fmtDate } from '../lib/format'
@@ -137,6 +143,28 @@ export function About() {
             {COMPANY.values.map((v, i) => (
               <div className="why" key={v.name}><span className="why-n">0{i + 1}</span><h3>{v.name}</h3><p>{v.text}</p></div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-soft" id="team">
+        <div className="container">
+          <SectionHead eyebrow="Our team" title="The people behind Masaki Green Realty" center />
+          <div className="team-grid">
+            {TEAM.map((m) => {
+              const [sm, lg] = TEAM_PHOTOS[m.slug]
+              return (
+                <article className="team-card" key={m.slug}>
+                  <img className="team-photo" src={sm} srcSet={`${sm} 400w, ${lg} 800w`} sizes="(max-width: 700px) 120px, 160px" width="400" height="400" loading="lazy" decoding="async"
+                    alt={[m.name, m.role, COMPANY.name].filter(Boolean).join(', ')} />
+                  <div>
+                    <h3 className={m.role ? undefined : 'no-role'}>{m.name}</h3>
+                    {m.role && <p className="team-role">{m.role}</p>}
+                    {m.bio.map((t, k) => <p key={k}>{t}</p>)}
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
