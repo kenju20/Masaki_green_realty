@@ -107,3 +107,15 @@ button.icon { background: #fff; border: 1px solid var(--line); border-radius: 6p
 .big-rate { font-size: 1.6rem; font-weight: 700; color: var(--navy); margin: 4px 0; }
 input.field { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 .inline-check { margin: 0; align-self: center; }
+/* Enquiries and leads (B10) */
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.filter-row input[type=search] { flex: 1 1 260px; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.filter-row select { width: auto; flex: 0 1 220px; }
+tr.unread td:first-child strong { color: var(--navy); } tr.unread td:first-child { box-shadow: inset 3px 0 0 var(--green); }
+.clip { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge-lead-new { background: #e7eef8; color: var(--navy); } .badge-lead-pending_follow_up { background: #fff4d6; color: #7a5300; }
+.badge-lead-contacted { background: #eaf0fb; color: #284a8a; } .badge-lead-qualified { background: #fde9d9; color: #8a3d00; }
+.badge-lead-converted { background: #e8f3e5; color: #1b5e0d; } .badge-lead-closed { background: #eef1f4; color: #5b6676; }
+.lead-note { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin-top: 12px; }
+.gap-top { margin-top: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

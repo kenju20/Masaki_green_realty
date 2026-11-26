@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F22 agent details — in review)
+## 2026-11-26 (B10 enquiries and leads — in review)
+- F22 merged into main (PR #32). Phase C complete.
+- Approved DEC-104 (spam-trap field and rate limit; agents don't see the visitor's phone or email).
+- Built B10 on branch `section/d-b10-enquiries`: `POST /api/enquiries` (validation, consent, spam trap, 5 per 10 minutes, mailbox route by choice or listing, agent linked from the listing); `Enquiry` and `EnquiryNote` models; `EnquiryPolicy`; admin **Enquiries** (filters by status, mailbox, agent, search; detail with contact details, status, notes, reassign; CSV export with formula escaping) and agent **My leads** (own and assigned leads, status and notes, no contact details). Activity log for every change. No database change.
+- Tests: 184 Laravel tests passing (19 new); browser check of the admin and agent pages on computer and phone. WhatsApp links checked: already use the company number with the reference.
+- Docs: BUILD_PLAN, BACKEND_CHECKLIST §10, PROGRESS (next: B11), MASTER_CHECKLIST, KNOWN_ISSUES (K-020), DEPLOYMENT check, backend README.
+
+## 2026-11-26 (F22 agent details — merged)
 - F21 merged into main (PR #31).
 - Approved DEC-103 ("Listed by Masaki Green Realty" for company listings).
 - Built F22 on branch `section/c-f22-agent-details`: `AgentCard` in the property page's side column ("Your agent" with only the allowed details, phone/email links when switched on; "Listed by Masaki Green Realty" with logo and address for company listings); brochure "Agent" / "Listed by" line (`src/lib/agent.js`). No backend changes.

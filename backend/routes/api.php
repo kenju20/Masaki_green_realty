@@ -3,12 +3,13 @@
 use App\Http\Controllers\Api\AgentApplicationController;
 use App\Http\Controllers\Api\AgentProfileController;
 use App\Http\Controllers\Api\ClientAuthController;
+use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\PropertyController;
 use Illuminate\Support\Facades\Route;
 
 // Rate limits: the third throttle parameter gives each its own counter (F20 fix).
 // Client accounts for the React site (DEC-033). Cookie sessions via Sanctum (same domain).
-// Listing, search and enquiry endpoints come in B7, B10 and B17.
+// Listing and search endpoints (B7), enquiries (B10); API notes in B17.
 Route::prefix('auth')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::post('register', [ClientAuthController::class, 'register'])->middleware('throttle:6,1,register');
@@ -44,3 +45,6 @@ Route::middleware('throttle:120,1,listings')->group(function () {
     Route::get('property-filters', [PropertyController::class, 'filters']);
     Route::get('exchange-rate', [PropertyController::class, 'exchangeRate']);
 });
+
+// Website enquiries (B10, DEC-104): 5 per 10 minutes per connection, plus a spam-trap field
+Route::post('enquiries', [EnquiryController::class, 'store'])->middleware('throttle:5,10,enquiries');

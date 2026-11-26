@@ -95,6 +95,12 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Search lists Available and Reserved listings, as the current site does. Prices are returned exactly as entered; "Price on request" hides the amount. No conversion here (B8).
 - Code: `App\Support\PublicListings` (filters, sorting, similar), `App\Support\PropertyPresenter` (JSON shapes).
 
+## Enquiries and leads (B10, DEC-017, DEC-049, DEC-080, DEC-104)
+
+- `POST /api/enquiries` (5 per 10 minutes per connection): `name`, `email` and/or `phone`, `message`, `consent` (must be true), and either `type` (the visitor's "What is this about?" choice, `Enquiry::TYPES`) or `property` (a public listing's reference; the listing decides sales@/rentals@ and links its agent). Optional `source` (`contact_form`, `service_form`). A filled hidden `website` field is treated as spam: answered 201, nothing kept.
+- Each lead stores its mailbox route (`Enquiry::MAILBOXES`); emails are sent in B11.
+- Pages: `/admin/enquiries` (all leads, contact details, filters, reassign, CSV export) and `/agent/enquiries` (leads on the agent's listings and leads assigned to them; status and notes; no visitor phone or email). Record checks in `App\Policies\EnquiryPolicy`. Leads are closed, never deleted.
+
 ## Exchange rate (B8, DEC-020, DEC-021, DEC-095, DEC-096)
 
 - `App\Support\ExchangeRates`: reads the USD average from the Bank of Tanzania Exchange Rates page (`BOT_RATES_URL`; no data feed exists), one row per trading date; refuses misreads (outside 1,000–10,000 TZS/USD, bad date) and keeps the last good rate. `php artisan rates:fetch` (daily via cron in B12).

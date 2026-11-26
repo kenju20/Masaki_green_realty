@@ -52,10 +52,10 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F19 **Approx. converted price** shown with the rate date (DEC-100) (DEC-050); USD shown clearly for international visitors (DEC-061). Data ready since B8 (`price.approx`, `/api/exchange-rate`). Also: payment-currency FAQ answer, unhide the currency article (DEC-079), final price wording (DEC-095). **Both TZS and USD always shown** (DEC-097).
 - [x] F20 **Client register and login** pages (DEC-033, DEC-101): /account pages, header sign-in icon.
 - [x] F21 **Become an agent** application page (DEC-014, DEC-041, DEC-102). Backend ready since B4 (`/api/agent-applications`, update page `/become-an-agent/update/{id}`, DEC-087).
-- [r] F22 Agent details on the property page, as admin allows (DEC-019, DEC-103). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).
+- [x] F22 Agent details on the property page, as admin allows (DEC-019, DEC-103). Backend ready since B4 (`/api/agents/{slug}`, DEC-086).
 
 ## Phase D — Enquiries, emails, languages, newsletter
-- [ ] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049).
+- [r] B10 Enquiries and leads; routing by the visitor's chosen type (DEC-049, DEC-104). API `POST /api/enquiries` for F23; admin Enquiries and agent My leads pages.
 - [ ] B11 Emails (SMTP via info@; templates).
 - [ ] B12 Scheduled jobs (rate update, email queue, clean-up incl. rejected agent applications after 1 month, DEC-088) + fallbacks.
 - [ ] B9 Multilingual groundwork (DEC-040, DEC-063): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
