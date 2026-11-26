@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\EnquiryController;
 use App\Http\Controllers\Api\InsightController;
 use App\Http\Controllers\Api\NewsletterController;
 use App\Http\Controllers\Api\PropertyController;
+use App\Http\Controllers\Api\SettingsController as ApiSettingsController;
 use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
@@ -70,3 +71,6 @@ Route::get('insights/{slug}', [InsightController::class, 'show'])->where('slug',
 Route::get('faq', [ContentController::class, 'faq']);
 Route::get('pages/{key}', [ContentController::class, 'page'])->where('key', 'privacy|terms|cookies');
 Route::get('team', [ContentController::class, 'team']);
+
+// Public company details (B13c, DEC-113)
+Route::get('settings', [ApiSettingsController::class, 'show']);

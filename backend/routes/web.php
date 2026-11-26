@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\InsightController;
 use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\NewsletterController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\ExchangeRateController;
 use App\Http\Controllers\Admin\ListingController as AdminListingController;
@@ -138,6 +139,12 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         Route::get('{member}/edit', [TeamController::class, 'edit'])->name('edit');
         Route::put('{member}', [TeamController::class, 'update'])->name('update');
         Route::delete('{member}', [TeamController::class, 'destroy'])->name('destroy');
+    });
+    // Site settings and Clear cache (B13c, DEC-113): Super admin only
+    Route::prefix('settings')->name('admin.settings.')->middleware('can:manage-settings')->group(function () {
+        Route::get('/', [SettingsController::class, 'edit'])->name('edit');
+        Route::put('/', [SettingsController::class, 'update'])->name('update');
+        Route::post('clear-cache', [SettingsController::class, 'clearCache'])->name('clear-cache');
     });
     // Legal pages (B13b, DEC-112): Super admin only
     Route::prefix('legal')->name('admin.legal.')->middleware('can:manage-settings')->where(['key' => 'privacy|terms|cookies'])->group(function () {

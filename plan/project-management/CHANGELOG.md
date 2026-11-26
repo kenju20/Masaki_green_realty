@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (B13b FAQ, legal pages and team — in review)
+## 2026-11-26 (B13c site settings — in review)
+- B13b merged into main (PR #40).
+- Approved DEC-113 (only social icons with a link are shown; closes PROGRESS question 7).
+- Built B13c on branch `section/e-b13c-site-settings`: Super admin > Settings (company details with checks, social page addresses, activity log with old and new values), emails follow the settings with built-in fallback, public-details API for F26, Clear cache button (DEPLOYMENT.md §3). No database change.
+- Tests: 245 Laravel tests passing (6 new); browser check (settings form, validation messages, saved phone and Facebook link in the API, the new phone in a real enquiry email, Clear cache, Admin forbidden, phone).
+- Docs: BUILD_PLAN, BACKEND_CHECKLIST §13, DEPLOYMENT (§2.6 step 3, §3 step 7), PROGRESS (next: F26; question 7 closed), MASTER_CHECKLIST, KNOWN_ISSUES (K-026), backend README.
+
+## 2026-11-26 (B13b FAQ, legal pages and team — merged)
 - B13a merged into main (PR #39).
 - Approved DEC-112 (legal pages Super admin only; per-page review notice switch).
 - Built B13b on branch `section/e-b13b-faq-legal-team`: Admin > FAQ (groups with notes, questions, order, hide), Admin > Team (bio, photo, order, hide; Super admin delete), Super admin > Legal pages (sections, automatic "last updated", review notice switch); API for F26; `content:import-current` with SQL and photo export. Legal text moved unchanged from `Pages.jsx` to `src/data/legal.js` (pre-rendered Privacy and Terms pages byte-identical). Database: `faq_groups`, `faqs`, `pages.show_draft_notice` (migration, regenerated `schema.sql`/`seed.sql` (34 tables), `upgrade-b13b-content.sql`, tested against a B13a-era install).
