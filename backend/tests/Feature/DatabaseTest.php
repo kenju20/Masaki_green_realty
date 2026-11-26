@@ -22,6 +22,7 @@ class DatabaseTest extends TestCase
         'enquiries', 'enquiry_notes', 'exchange_rates', 'pages', 'page_translations',
         'blog_categories', 'blog_posts', 'tags', 'post_tag', 'testimonials', 'team_members',
         'settings', 'activity_log', 'newsletter_subscribers',
+        'faq_groups', 'faqs', // B13b (DEC-112)
     ];
 
     public function test_all_planned_tables_exist(): void

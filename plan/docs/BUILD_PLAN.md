@@ -63,8 +63,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052, DEC-109). Double opt-in; Super admin list and CSV.
 
 ## Phase E — Content, SEO, dashboards, release
-- [r] B13a Insights management (DEC-110, DEC-111): drafts, preview, publish, schedule, archive, categories, tags, covers, SEO fields; API for F26; the 6 current articles imported as drafts.
-- [ ] B13b FAQ, legal pages and team (DEC-110; adds an FAQ table).
+- [x] B13a Insights management (DEC-110, DEC-111): drafts, preview, publish, schedule, archive, categories, tags, covers, SEO fields; API for F26; the 6 current articles imported as drafts.
+- [r] B13b FAQ, legal pages and team (DEC-110, DEC-112; adds the FAQ tables; current text imported word for word).
 - [ ] B13c Site settings: contacts and social links (Super admin; DEC-110).
 - [ ] F26 **Articles, FAQ and page text** read from the backend (DEC-098; split from F17).
 - [ ] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054).

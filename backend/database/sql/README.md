@@ -9,6 +9,7 @@ The server has no SSH, so `php artisan migrate` can't run there. Instead, each r
 | `upgrade-<version>.sql` | Each later release that changes the database | Only the changes since the previous release |
 | `upgrade-f24-newsletter.sql` | Only for a database installed from the B2 files (before F24) | Adds `newsletter_subscribers.confirmed_at` (DEC-109) |
 | `upgrade-b13a-insights.sql` | Only for a database installed before B13a (after the F24 upgrade) | Adds `blog_categories.is_active` and the 7 Insights categories (DEC-111) |
+| `upgrade-b13b-content.sql` | Only for a database installed before B13b (after the B13a upgrade) | Adds the `faq_groups` and `faqs` tables and `pages.show_draft_notice` (DEC-112) |
 
 ## Rebuilding `schema.sql` and `seed.sql`
 

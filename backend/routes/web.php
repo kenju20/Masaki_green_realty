@@ -3,8 +3,11 @@
 use App\Http\Controllers\Admin\AgentApplicationController;
 use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\EmailTestController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\InsightController;
+use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\NewsletterController;
+use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\ExchangeRateController;
 use App\Http\Controllers\Admin\ListingController as AdminListingController;
 use App\Http\Controllers\Admin\ListsController;
@@ -116,6 +119,31 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         Route::post('{insight}/archive', [InsightController::class, 'archive'])->name('archive');
         Route::post('{insight}/draft', [InsightController::class, 'draft'])->name('draft');
         Route::delete('{insight}', [InsightController::class, 'destroy'])->name('destroy');
+    });
+
+    // FAQ and team (B13b, DEC-112): Admins and Super admin; team permanent delete Super admin only
+    Route::prefix('faq')->name('admin.faq.')->middleware('can:manage-content')->whereNumber(['faq', 'group'])->group(function () {
+        Route::get('/', [FaqController::class, 'index'])->name('index');
+        Route::post('groups', [FaqController::class, 'storeGroup'])->name('groups.store');
+        Route::put('groups/{group}', [FaqController::class, 'updateGroup'])->name('groups.update');
+        Route::get('new', [FaqController::class, 'create'])->name('create');
+        Route::post('/', [FaqController::class, 'store'])->name('store');
+        Route::get('{faq}/edit', [FaqController::class, 'edit'])->name('edit');
+        Route::put('{faq}', [FaqController::class, 'update'])->name('update');
+    });
+    Route::prefix('team')->name('admin.team.')->middleware('can:manage-content')->whereNumber('member')->group(function () {
+        Route::get('/', [TeamController::class, 'index'])->name('index');
+        Route::get('new', [TeamController::class, 'create'])->name('create');
+        Route::post('/', [TeamController::class, 'store'])->name('store');
+        Route::get('{member}/edit', [TeamController::class, 'edit'])->name('edit');
+        Route::put('{member}', [TeamController::class, 'update'])->name('update');
+        Route::delete('{member}', [TeamController::class, 'destroy'])->name('destroy');
+    });
+    // Legal pages (B13b, DEC-112): Super admin only
+    Route::prefix('legal')->name('admin.legal.')->middleware('can:manage-settings')->where(['key' => 'privacy|terms|cookies'])->group(function () {
+        Route::get('/', [LegalPageController::class, 'index'])->name('index');
+        Route::get('{key}', [LegalPageController::class, 'edit'])->name('edit');
+        Route::put('{key}', [LegalPageController::class, 'update'])->name('update');
     });
 
     Route::prefix('lists/{list}')->name('admin.lists.')->middleware('can:manage-content')

@@ -24,12 +24,15 @@
         @endcan
         @can('manage-content')
             <a href="{{ route('admin.insights.index') }}" @class(['on' => request()->routeIs('admin.insights.*')])>Insights</a>
+            <a href="{{ route('admin.faq.index') }}" @class(['on' => request()->routeIs('admin.faq.*')])>FAQ</a>
+            <a href="{{ route('admin.team.index') }}" @class(['on' => request()->routeIs('admin.team.*')])>Team</a>
             <a href="{{ route('admin.lists.index', 'categories') }}" @class(['on' => request()->routeIs('admin.lists.*')])>Lists</a>
         @endcan
         @can('manage-settings')
             <a href="{{ route('admin.exchange-rate.index') }}" @class(['on' => request()->routeIs('admin.exchange-rate.*')])>Exchange rate</a>
             <a href="{{ route('admin.email.index') }}" @class(['on' => request()->routeIs('admin.email.*')])>Email</a>
             <a href="{{ route('admin.newsletter.index') }}" @class(['on' => request()->routeIs('admin.newsletter.*')])>Newsletter</a>
+            <a href="{{ route('admin.legal.index') }}" @class(['on' => request()->routeIs('admin.legal.*')])>Legal pages</a>
         @endcan
     </nav>
     <main class="page wide">

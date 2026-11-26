@@ -134,3 +134,13 @@ details summary { cursor: pointer; margin-top: 16px; font-weight: 600; color: va
 .insight-hero { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: 10px; margin-bottom: 14px; }
 .insight-hero.branded { display: grid; place-items: center; background: linear-gradient(135deg, #07274e, #238411); color: #fff; font-weight: 700; }
 .insight-preview .tags span { display: inline-block; background: #eef3ee; color: #1b5e0d; border-radius: 999px; padding: 2px 10px; margin: 0 6px 6px 0; font-size: .85rem; }
+/* FAQ, legal pages and team (B13b) */
+.faq-group { margin-bottom: 18px; }
+.faq-group-head { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.faq-group-fields { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.faq-group-fields .field { flex: 1 1 260px; width: auto; }
+.faq-group-fields .field.order { flex: 0 0 90px; }
+.legal-section { margin-bottom: 12px; }
+.legal-section.empty { border-style: dashed; opacity: .85; }
+.team-thumb { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+tr.muted td { color: var(--muted); }

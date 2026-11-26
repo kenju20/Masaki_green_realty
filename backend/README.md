@@ -108,6 +108,14 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
 - Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
 
+## FAQ, legal pages and team (B13b, DEC-112)
+
+- Admin `/admin/faq` and `/admin/team` (`manage-content`); `/admin/legal` (`manage-settings`: Super admin only). Team permanent delete needs `delete-permanently`.
+- FAQ: `faq_groups` (name, note, order, shown) and `faqs` (question, answer in the simple editor, order, shown). API `GET /api/faq`: shown groups with shown questions, each `{q, a, blocks}`.
+- Legal pages: `pages` (`privacy`, `terms`, `cookies`; `show_draft_notice`) + `page_translations.content` = `{intro, updated, sections: [{title, body}]}`; saving sets `updated` to today. API `GET /api/pages/{key}`.
+- Team: `team_members` (bio paragraphs separated by blank lines; photo 400/800 WebP in `uploads/team/`). API `GET /api/team`.
+- `php artisan content:import-current [--export=dir]`: today's FAQ, legal text and team from `database/data/current-content.json` and `src/assets/team`, plus `content.sql` and `uploads/team/` for the server. Legal text now lives in `src/data/legal.js` (moved unchanged from `Pages.jsx`).
+
 ## Insights (B13a, DEC-110, DEC-111)
 
 - Admin `/admin/insights` (`manage-content`: Admins and Super admin): drafts, preview, publish now / schedule (`status=scheduled`, live once `published_at` passes, no cron), archive, back to draft; permanent delete needs `delete-permanently`. Slug follows the title until first published. Cover photos via `ImageProcessor` (800/1600 WebP) in `uploads/insights/`.
