@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F21 become an agent — in review)
+## 2026-11-26 (F22 agent details — in review)
+- F21 merged into main (PR #31).
+- Approved DEC-103 ("Listed by Masaki Green Realty" for company listings).
+- Built F22 on branch `section/c-f22-agent-details`: `AgentCard` in the property page's side column ("Your agent" with only the allowed details, phone/email links when switched on; "Listed by Masaki Green Realty" with logo and address for company listings); brochure "Agent" / "Listed by" line (`src/lib/agent.js`). No backend changes.
+- Tests: 165 Laravel tests passing; lint 0 warnings; browser check with the default settings, phone and email on, name/photo/bio hidden, a company listing, a suspended agent (listing not found) and phone view.
+- Docs: BUILD_PLAN, PROGRESS (next: Phase D), MASTER_CHECKLIST.
+
+## 2026-11-26 (F21 become an agent — merged)
 - F20 merged into main (PR #30).
 - Approved DEC-102 (footer link; agree to the site's Terms and Privacy Policy).
 - Built F21 on branch `section/c-f21-become-agent`: `src/pages/BecomeAgent.jsx` — "how it works", application form (basic details, photo preview with type/size checks, terms agreement), thank-you; private update page from the "more info" email (admin note, filled-in form, used/expired link message, noindex); `apiSendForm` for forms with files; footer link; Privacy Policy line on deleting unsuccessful applications after one month; page pre-rendered (17 pages). Backend: the two addresses served (K-008 fixed).

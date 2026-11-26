@@ -12,6 +12,8 @@ import { LoadError } from '../components/ApiState'
 import { approxPrice, bedsText, formatPrice, fmtDate, fullLocation, priceTag, priceTerms, rateNote, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
+import AgentCard from '../components/AgentCard'
+import { agentLine } from '../lib/agent'
 
 const imgAlt = (p, i) => `${p.title}, ${p.area} — image ${i + 1} of ${p.gallery.length}`
 
@@ -134,6 +136,7 @@ function Brochure({ p, onClose }) {
                 {p.land && <><dt>Land size</dt><dd>{p.land.toLocaleString()} m²</dd></>}
                 {p.floors && <><dt>Floors</dt><dd>{p.floors}</dd></>}
                 <dt>Status</dt><dd>{p.status}</dd>
+                <dt>{p.agent ? 'Agent' : 'Listed by'}</dt><dd>{agentLine(p.agent)}</dd>
                 {rateNote(p.approx) && <><dt>Conversion</dt><dd>{rateNote(p.approx)}</dd></>}
               </dl>
             </div>
@@ -300,6 +303,7 @@ export default function PropertyDetail() {
                 <button className="link-btn brochure-link" onClick={() => setBrochure(true)}><Icon name="file" size={16} /> View property brochure</button>
                 <ShareBox p={p} />
               </div>
+              <AgentCard agent={p.agent} />
               <div className="side-note">
                 <Icon name="shield" size={20} />
                 <p>Quote reference <strong>{p.ref}</strong> when you contact us so we can identify this property straight away.</p>
