@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-26 (F24 newsletter — in review)
+## 2026-11-26 (B13a Insights management — in review)
+- F24 merged into main (PR #38). Phase D complete.
+- Approved DEC-110 (B13 split into B13a–c; Home/About/Services text stays in code; simple editor; Admins manage Insights) and DEC-111 (B13a details; import the 6 current articles as drafts).
+- Built B13a on branch `section/e-b13a-insights`: Admin > Insights (list with status tabs and search; form with category, tags, summary, simple editor, optional cover photo, search fields; preview; publish now, schedule, archive, back to draft; permanent delete for the Super admin); Insights categories in Admin > Lists; published-only API for F26; `insights:import-drafts` with an SQL export. Database: `blog_categories.is_active` (migration, regenerated `schema.sql`/`seed.sql` with the 7 categories, `upgrade-b13a-insights.sql`, tested against an F24-era install).
+- Tests: 235 Laravel tests passing (10 new); the 6 articles round-trip exactly through the editor format; browser check (6 drafts listed, write, cover, preview, schedule, publish, API, archive, Lists, Super admin delete, phone).
+- Docs: BUILD_PLAN (B13a–c), BACKEND_CHECKLIST §13, DATABASE_SCHEMA, sql README, DEPLOYMENT (release contents, §2.5, §3), PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-026), backend README.
+
+## 2026-11-26 (F24 newsletter — merged)
 - F23 merged into main (PR #37).
 - Approved DEC-109 (double opt-in, required consent tick box, Super admin only list).
 - Built F24 on branch `section/d-f24-newsletter`: newsletter API (sign up, signed confirmation link, unsubscribe), confirmation email with unsubscribe link, Super admin > Newsletter (counts, list, CSV of confirmed subscribers with unsubscribe links); home and footer forms with the consent tick box; `/newsletter/confirmed` and `/newsletter/unsubscribe` pages; Privacy Policy newsletter wording (for the lawyer's review, K-018). Database: `confirmed_at` by migration, regenerated `schema.sql`/`seed.sql`, and `upgrade-f24-newsletter.sql` (tested: a B2-installed database ends identical to a fresh install).

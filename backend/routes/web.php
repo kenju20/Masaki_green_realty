@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AgentApplicationController;
 use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\EmailTestController;
+use App\Http\Controllers\Admin\InsightController;
 use App\Http\Controllers\Admin\NewsletterController;
 use App\Http\Controllers\Admin\ExchangeRateController;
 use App\Http\Controllers\Admin\ListingController as AdminListingController;
@@ -103,8 +104,22 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         Route::post('failed/{uuid}/retry', [EmailTestController::class, 'retry'])->whereUuid('uuid')->name('retry');
     });
 
+    // Insights articles (B13a, DEC-110, DEC-111): Admins and Super admin; permanent delete Super admin only
+    Route::prefix('insights')->name('admin.insights.')->middleware('can:manage-content')->whereNumber('insight')->group(function () {
+        Route::get('/', [InsightController::class, 'index'])->name('index');
+        Route::get('new', [InsightController::class, 'create'])->name('create');
+        Route::post('/', [InsightController::class, 'store'])->name('store');
+        Route::get('{insight}/edit', [InsightController::class, 'edit'])->name('edit');
+        Route::put('{insight}', [InsightController::class, 'update'])->name('update');
+        Route::get('{insight}/preview', [InsightController::class, 'preview'])->name('preview');
+        Route::post('{insight}/publish', [InsightController::class, 'publish'])->name('publish');
+        Route::post('{insight}/archive', [InsightController::class, 'archive'])->name('archive');
+        Route::post('{insight}/draft', [InsightController::class, 'draft'])->name('draft');
+        Route::delete('{insight}', [InsightController::class, 'destroy'])->name('destroy');
+    });
+
     Route::prefix('lists/{list}')->name('admin.lists.')->middleware('can:manage-content')
-        ->where(['list' => 'categories|amenities|locations|price-display'])->group(function () {
+        ->where(['list' => 'categories|amenities|locations|price-display|insight-categories'])->group(function () {
             Route::get('/', [ListsController::class, 'index'])->name('index');
             Route::post('/', [ListsController::class, 'store'])->name('store');
             Route::put('{id}', [ListsController::class, 'update'])->whereNumber('id')->name('update');

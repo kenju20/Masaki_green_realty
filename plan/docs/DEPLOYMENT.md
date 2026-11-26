@@ -17,7 +17,8 @@ Each release is one zip file, built on a development computer, plus SQL files:
 | `masaki-app.zip` | The full Laravel app **including the `vendor` folder** (no Composer on the server) and the built React frontend inside Laravel's `public` folder |
 | `database/sql/schema.sql` | Full database structure, 32 tables (first install only). Has no `DROP TABLE` lines |
 | `real-listings.sql` + `uploads/properties/` | **First installation only:** the 8 real listings MGR-0001 to MGR-0008 and their photos (B6, DEC-091), made by step 5 below |
-| `database/sql/seed.sql` | Starting data: 9 categories, 16 amenities, 11 search areas, 5 price display options, site settings, first Super admin (no password, DEC-082). Statuses are fixed lists in the table structure |
+| `insights-drafts.sql` | **Once:** the website's current Insights articles as drafts in Admin > Insights (B13a, DEC-111), made by step 5 below |
+| `database/sql/seed.sql` | Starting data: 9 categories, 7 Insights categories, 16 amenities, 11 search areas, 5 price display options, site settings, first Super admin (no password, DEC-082). Statuses are fixed lists in the table structure |
 | `database/sql/upgrade-<version>.sql` | Changes since the previous release (updates only; process in `backend/database/sql/README.md`) |
 | `.env.example` | Settings template, with no real passwords |
 | `RELEASE_NOTES.md` | What changed and any special steps |
@@ -27,7 +28,7 @@ Build steps on the development computer (done by the developer, not on the serve
 2. In the repo root: `npm ci` then `npm run build:release`. This builds the React site and copies it into the Laravel app: the page shell to `backend/resources/spa/index.html`, and the assets, icons, share image, `robots.txt` and `site.webmanifest` into `backend/public/` (F15). It also pre-renders every public page (F16, DEC-027) into `backend/resources/spa/pages/`, and stops with a list of problems if any page lacks its heading or title. Laravel then serves the finished page for each public address (`/properties`, `/property/…`), the shell for other known addresses and for addresses with filters, and a 404 for unknown addresses.
 3. `masaki-app.zip` = the contents of `backend/` (with `vendor`), not the repo root and not the `plan/` folder.
 4. Export `schema.sql` and `seed.sql` with `bash database/sql/build-sql.sh` (local MariaDB 10.11), and write the upgrade file (`backend/database/sql/README.md`).
-5. **First installation only:** on a fresh local database (`php artisan migrate:fresh --seed`), run `php artisan listings:import-real --export=../release/real-listings` in `backend/`. It converts the 61 original photos (plan/assets/photos-original/) to WebP and writes `real-listings.sql` and an `uploads/properties/` folder (about 9 MB). Ship both with the release; they are not committed to the repository.
+5. **First installation only:** on a fresh local database (`php artisan migrate:fresh --seed`), run `php artisan listings:import-real --export=../release/real-listings` in `backend/`. It converts the 61 original photos (plan/assets/photos-original/) to WebP and writes `real-listings.sql` and an `uploads/properties/` folder (about 9 MB). Then run `php artisan insights:import-drafts --export=../release` for `insights-drafts.sql` (B13a). Ship them with the release; they are not committed to the repository.
 6. Do **not** include `.env`, `storage/logs/*`, cached config, `node_modules` or source maps.
 
 ---
@@ -66,7 +67,8 @@ There is no SSH, so `php artisan storage:link` can't be run. Instead, the app sa
 2. cPanel > **phpMyAdmin**: select the database > Import > `masaki-app/database/sql/schema.sql`, then Import > `masaki-app/database/sql/seed.sql` (download them from File Manager first, or upload them from the release). Character set: utf8mb4.
 3. Check: the database shows 32 tables, and `users` has one row (`admin@masakigreenrealty.co.tz`, role `super_admin`, empty password).
 4. **The 8 real listings (once):** Import `real-listings.sql` (from the release), then upload the release's `uploads/properties` folder into `public_html/uploads/` (so files end up in `public_html/uploads/properties/mgr-0001/…`). Check: 8 published listings and 61 photos. The file stops with a "Duplicate entry 'MGR-0001'" error if it was already imported; that is safe.
-5. Never import `schema.sql` again on a live site. It has no `DROP TABLE` lines, so a second import stops with "table already exists" instead of wiping data; if you see that error, stop: the tables are already there.
+5. **Insights drafts (once, B13a):** Import `insights-drafts.sql`. Check: Admin > Insights > Draft shows 6 articles; nothing is public until an admin publishes them. A second import stops with "Duplicate entry".
+6. Never import `schema.sql` again on a live site. It has no `DROP TABLE` lines, so a second import stops with "table already exists" instead of wiping data; if you see that error, stop: the tables are already there.
 
 ### 2.6 Settings file (.env)
 1. In `masaki-app`, copy `.env.example` to `.env` and edit it in File Manager:
@@ -139,7 +141,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 1. **Back up first:** cPanel > Files > **Backup** (home folder + database), or at least phpMyAdmin > Export of the database and a zip of `public_html/uploads`.
 2. Upload the new `masaki-app.zip` to a new folder, e.g. `/home/CPUSER/masaki-app-new`, and extract it.
 3. Copy the existing `.env` from `masaki-app` into `masaki-app-new`.
-4. In phpMyAdmin, import **only** `upgrade-<version>.sql`. A database installed before F24 also needs `upgrade-f24-newsletter.sql` once (newsletter double opt-in); a first installation from the current `schema.sql` doesn't.
+4. In phpMyAdmin, import **only** `upgrade-<version>.sql`. A database installed before F24 also needs `upgrade-f24-newsletter.sql` once (newsletter double opt-in), and one installed before B13a needs `upgrade-b13a-insights.sql` once (then `insights-drafts.sql`), in that order; a first installation from the current `schema.sql` doesn't.
 5. Rename `masaki-app` to `masaki-app-old`, then `masaki-app-new` to `masaki-app`.
 6. Copy the new `public` contents into `public_html`, **without** touching `public_html/uploads`, and redo the two `index.php` path edits if `index.php` was replaced.
 7. Clear caches: Super admin > Settings > **"Clear cache"** button (replaces `php artisan optimize:clear`, which needs SSH).

@@ -23,6 +23,7 @@
             <a href="{{ route('admin.agents.index') }}" @class(['on' => request()->routeIs('admin.agents.index', 'admin.agents.show')])>Agents</a>
         @endcan
         @can('manage-content')
+            <a href="{{ route('admin.insights.index') }}" @class(['on' => request()->routeIs('admin.insights.*')])>Insights</a>
             <a href="{{ route('admin.lists.index', 'categories') }}" @class(['on' => request()->routeIs('admin.lists.*')])>Lists</a>
         @endcan
         @can('manage-settings')

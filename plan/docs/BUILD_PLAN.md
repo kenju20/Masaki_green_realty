@@ -60,10 +60,12 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B12 Scheduled jobs (rate update, email queue, clean-up incl. rejected agent applications after 1 month, DEC-088) + fallbacks (DEC-106).
 - [x] B9 Multilingual groundwork (DEC-040, DEC-063, DEC-107): English at launch; translation tables and Google Translate ready for later languages. Language switcher hidden until a second language is added.
 - [x] F23 Enquiry and contact forms send to the backend (DEC-011, DEC-108); WhatsApp stays as click-to-chat (DEC-038).
-- [r] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052, DEC-109). Double opt-in; Super admin list and CSV.
+- [x] F24 Newsletter sign-up stored with consent and unsubscribe (DEC-052, DEC-109). Double opt-in; Super admin list and CSV.
 
 ## Phase E — Content, SEO, dashboards, release
-- [ ] B13 Content management (pages, team, blog, settings).
+- [r] B13a Insights management (DEC-110, DEC-111): drafts, preview, publish, schedule, archive, categories, tags, covers, SEO fields; API for F26; the 6 current articles imported as drafts.
+- [ ] B13b FAQ, legal pages and team (DEC-110; adds an FAQ table).
+- [ ] B13c Site settings: contacts and social links (Super admin; DEC-110).
 - [ ] F26 **Articles, FAQ and page text** read from the backend (DEC-098; split from F17).
 - [ ] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054).
 - [ ] B15 Admin and agent dashboards as Laravel pages (DEC-065).

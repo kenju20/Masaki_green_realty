@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AgentApplicationController;
 use App\Http\Controllers\Api\AgentProfileController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\EnquiryController;
+use App\Http\Controllers\Api\InsightController;
 use App\Http\Controllers\Api\NewsletterController;
 use App\Http\Controllers\Api\PropertyController;
 use App\Support\Locales;
@@ -58,3 +59,8 @@ Route::get('languages', fn () => response()->json(Locales::forSwitcher()));
 Route::post('newsletter', [NewsletterController::class, 'subscribe'])->middleware('throttle:5,10,newsletter');
 Route::get('newsletter/confirm/{subscriber}', [NewsletterController::class, 'confirm'])->whereNumber('subscriber')->name('newsletter.confirm');
 Route::post('newsletter/unsubscribe', [NewsletterController::class, 'unsubscribe'])->middleware('throttle:20,10,unsubscribe');
+
+// Insights articles (B13a): published only; the React pages read these in F26
+Route::get('insights/categories', [InsightController::class, 'categories']);
+Route::get('insights', [InsightController::class, 'index']);
+Route::get('insights/{slug}', [InsightController::class, 'show'])->where('slug', '[a-z0-9-]+');

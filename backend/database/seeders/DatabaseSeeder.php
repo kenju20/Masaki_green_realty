@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             AmenitySeeder::class,
             LocationSeeder::class,
             PriceDisplayOptionSeeder::class,
+            BlogCategorySeeder::class,
             SettingSeeder::class,
             SuperAdminSeeder::class,
         ]);
