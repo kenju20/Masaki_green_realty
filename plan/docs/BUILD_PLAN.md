@@ -37,8 +37,8 @@ Safe to do first; the site stays a static build until Phase B.
 ## Phase B — Backend foundation + indexable addresses
 - [x] B1 Project setup (Laravel 13 in `backend/`, `.env.example`, public_html layout, logging, README; DEC-081).
 - [x] B2 Database and SQL files (32 tables incl. `newsletter_subscribers`; `price_display_options` incl. From and Price on request; schema.sql + seed.sql; DEC-082).
-- [r] B3 Login, roles and permissions (Super admin, Admin, Agent, Client; /admin/login and /agent/login; client API; DEC-083).
-- [ ] F15 **Real page addresses** (DEC-047): replace `#` routes with normal URLs; Apache rewrite to the app; Laravel serves the React app.
+- [x] B3 Login, roles and permissions (Super admin, Admin, Agent, Client; /admin/login and /agent/login; client API; DEC-083).
+- [r] F15 **Real page addresses** (DEC-047): replace `#` routes with normal URLs; Apache rewrite to the app; Laravel serves the React app. Per-page canonical; unknown addresses 404; `npm run build:release` (DEC-084).
 - [ ] F16 **Pre-rendering** of public React pages (DEC-027) in the release build.
 
 ## Phase C — Listings, agents and clients

@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// base: './' makes all asset paths relative, so the built site works from the
-// domain root or from any cPanel subfolder without changes.
+// base: '/' because pages have real addresses (/property/…), so assets must load from
+// the domain root on every page (F15). `npm run build:release` copies the build into
+// the Laravel app (scripts/build-release.mjs).
 export default defineConfig({
   plugins: [react()],
-  base: './',
+  base: '/',
   build: {
     outDir: 'dist',
     sourcemap: false,

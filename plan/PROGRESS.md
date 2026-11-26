@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | B — Backend foundation + indexable addresses (Phase A done) |
-| Section | B3 Login, roles and permissions |
-| Status | in review (PR #19 on `section/b-b3-auth-roles`) |
-| Next | F15 Real page addresses, after B3 is approved and merged |
+| Section | F15 Real page addresses |
+| Status | in review (pull request on `section/b-f15-real-addresses`) |
+| Next | F16 Pre-rendering, after F15 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -32,13 +32,13 @@ Status values: planned · in progress · in review · done.
 | A | F14 Contact details + enquiry type | done (merged 2026-11-26) | section/a-f14-enquiry-type, PR #16 | DEC-049, DEC-080. Only info@ shown (legal@ on Privacy only) |
 | B | B1 Project setup (Laravel) | done (merged 2026-11-26) | section/b-b1-laravel-setup, PR #17 | DEC-026, DEC-081. Laravel 13 in backend/ |
 | B | B2 Database and SQL files | done (merged 2026-11-26) | section/b-b2-database, PR #18 | DEC-022, DEC-082. 32 tables; schema.sql + seed.sql tested on MariaDB 10.11 |
-| B | B3 Login, roles and permissions | in review | section/b-b3-auth-roles, PR #19 | DEC-083. /admin/login, /agent/login, client API, Sanctum |
-| B | F15 Real page addresses | planned | | |
+| B | B3 Login, roles and permissions | done (merged 2026-11-26) | section/b-b3-auth-roles, PR #19 | DEC-083. /admin/login, /agent/login, client API, Sanctum |
+| B | F15 Real page addresses | in review | section/b-f15-real-addresses | DEC-047, DEC-084. Laravel serves React; canonical per page; old # links not redirected |
 | B | F16 Pre-rendering | planned | | |
 | C–E | F17–F25, B4–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B3.
+- None for F15.
 - **Legal (DEC-075):** Tanzania's foreign currency regulations (GN 198 of 2025) require prices in TZS; the plan allows USD. Owner to get a lawyer's advice. Blocks final wording in F9 and backend B8, F18, F19.
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

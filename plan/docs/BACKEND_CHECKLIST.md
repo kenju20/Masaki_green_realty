@@ -37,13 +37,13 @@ Status: done, merged 2026-11-26 (PR #18, DEC-082).
 - [x] DATABASE_SCHEMA.md written
 
 ## 3. Login, roles and permissions
-Status: built, in review (branch `section/b-b3-auth-roles`, DEC-083).
-- [r] Roles: Super admin, Admin, Agent, Client (DEC-015, DEC-016); role and status never mass-assigned
-- [r] Super admin only: admin users, site settings, permanent deletions (DEC-028) — abilities `manage-admin-users`, `manage-settings`, `delete-permanently`
-- [r] Staff sign-in pages: /admin/login (Super admin, Admin) and /agent/login (agents), logout, forgot/reset password; placeholder dashboards until B15
-- [r] Client register / log in / log out / reset password / edit profile as JSON for React (DEC-033), cookie sessions via Laravel Sanctum
-- [r] Email verification for clients; 5 attempts per minute then lockout; session renewed at sign-in; secure HttpOnly cookies
-- [r] Permission checks through abilities and the `role:` middleware, tested per role (record-level policies for listings and leads arrive with their models in B5, B10)
+Status: done, merged 2026-11-26 (PR #19, DEC-083).
+- [x] Roles: Super admin, Admin, Agent, Client (DEC-015, DEC-016); role and status never mass-assigned
+- [x] Super admin only: admin users, site settings, permanent deletions (DEC-028) — abilities `manage-admin-users`, `manage-settings`, `delete-permanently`
+- [x] Staff sign-in pages: /admin/login (Super admin, Admin) and /agent/login (agents), logout, forgot/reset password; placeholder dashboards until B15
+- [x] Client register / log in / log out / reset password / edit profile as JSON for React (DEC-033), cookie sessions via Laravel Sanctum
+- [x] Email verification for clients; 5 attempts per minute then lockout; session renewed at sign-in; secure HttpOnly cookies
+- [x] Permission checks through abilities and the `role:` middleware, tested per role (record-level policies for listings and leads arrive with their models in B5, B10)
 
 ## 4. Agents
 - [ ] Application form, basic details only (DEC-041): name, email, phone, photo, short bio, areas, specialty, agree to terms
