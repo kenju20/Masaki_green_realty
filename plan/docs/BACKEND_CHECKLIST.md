@@ -99,12 +99,12 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [ ] Missing translation falls back to English
 
 ## 10. Enquiries and leads
-- [ ] Property enquiry and general contact forms; spam protection and validation
-- [ ] Routing by type: sale to sales@, rent to rentals@, general to info@, management to management@, support to support@, agent and approval items to admin@ (docs/BRAND_AND_CONTACTS.md)
-- [ ] Copy to the listing's agent; admin sees all leads (DEC-017); reassign lead
-- [ ] Statuses: New, Pending Follow-up, Contacted, Qualified, Converted, Closed; internal notes
-- [ ] CSV export for admin
-- [ ] WhatsApp click-to-chat links use the company number with the property reference (DEC-038)
+- [x] Property enquiry and general contact forms; spam protection and validation — `POST /api/enquiries`: validation, consent, spam-trap field, 5 per 10 minutes (DEC-104). React forms connect in F23
+- [x] Routing by type: sale to sales@, rent to rentals@, general to info@, management to management@, support to support@, agent and approval items to admin@ (docs/BRAND_AND_CONTACTS.md) — mailbox stored on each lead; emails sent in B11
+- [x] Copy to the listing's agent; admin sees all leads (DEC-017); reassign lead — agents see their leads without visitor contact details (DEC-104); the email copy comes in B11
+- [x] Statuses: New, Pending Follow-up, Contacted, Qualified, Converted, Closed; internal notes
+- [x] CSV export for admin (spreadsheet formulas escaped)
+- [x] WhatsApp click-to-chat links use the company number with the property reference (DEC-038) — checked in B10, already in place
 
 ## 11. Emails
 - [ ] SMTP through info@ (password only in `.env` on the server)

@@ -7,10 +7,10 @@ Status values: planned · in progress · in review · done.
 ## Now
 | Item | Value |
 | --- | --- |
-| Phase | C — Listings, agents and clients (Phases A and B done) |
-| Section | F22 Agent details on the property page |
-| Status | in review (PR #32 on `section/c-f22-agent-details`) |
-| Next | Phase D: B10 Enquiries and leads, after F22 is approved and merged |
+| Phase | D — Enquiries, emails, languages, newsletter (Phases A–C done) |
+| Section | B10 Enquiries and leads |
+| Status | in review (pull request on `section/d-b10-enquiries`) |
+| Next | B11 Emails, after B10 is approved and merged |
 | Last updated | 2026-11-26 |
 
 ## Sections
@@ -45,11 +45,12 @@ Status values: planned · in progress · in review · done.
 | C | F19 Both prices: TZS and USD | done (merged 2026-11-26) | section/c-f19-both-prices, PR #29 | DEC-100 (full amounts on cards applied); FAQ, Terms and article wording drafts |
 | C | F20 Client register and login pages | done (merged 2026-11-26) | section/c-f20-client-accounts, PR #30 | DEC-101; also fixes shared rate-limit counters (B3) |
 | C | F21 Become an agent page | done (merged 2026-11-26) | section/c-f21-become-agent, PR #31 | DEC-102 |
-| C | F22 Agent details on the property page | in review | section/c-f22-agent-details, PR #32 | DEC-103. Last item of Phase C |
-| D–E | F23–F26, B9–B20 | planned | | See BUILD_PLAN.md |
+| C | F22 Agent details on the property page | done (merged 2026-11-26) | section/c-f22-agent-details, PR #32 | DEC-103. Phase C complete |
+| D | B10 Enquiries and leads | in review | section/d-b10-enquiries | DEC-104 |
+| D–E | F23–F26, B9, B11–B20 | planned | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for F22. Before B11 (emails): cPanel checks (cron, disk, PHP extensions; PND-003) and the SMTP details for info@.
+- None for B10. Before B11 (emails): cPanel checks (cron, disk, PHP extensions; PND-003) and the SMTP details for info@.
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

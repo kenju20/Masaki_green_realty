@@ -9,6 +9,7 @@ use App\Http\Controllers\Agent\ListingController as AgentListingController;
 use App\Http\Controllers\Auth\StaffAuthController;
 use App\Http\Controllers\ListingMediaController;
 use App\Http\Controllers\SpaController;
+use App\Http\Controllers\Staff\EnquiryController;
 use Illuminate\Support\Facades\Route;
 
 // Public pages are the React site, served by the fallback route at the end (F15).
@@ -105,6 +106,23 @@ foreach (['agent' => ['role:agent', 'can:manage-own-listings'], 'admin' => ['rol
             Route::delete('photos/{photo}', [ListingMediaController::class, 'destroyPhoto'])->defaults('area', $area)->name('photos.destroy');
             Route::post('videos', [ListingMediaController::class, 'storeVideo'])->defaults('area', $area)->name('videos.store');
             Route::delete('videos/{video}', [ListingMediaController::class, 'destroyVideo'])->defaults('area', $area)->name('videos.destroy');
+        });
+}
+
+// Enquiries and leads (B10, DEC-017, DEC-104). Admins: all leads, contact details, reassign, export.
+// Agents: leads on their own listings and leads assigned to them (record checks in EnquiryPolicy).
+Route::get('admin/enquiries/export', [EnquiryController::class, 'export'])
+    ->middleware(['auth', 'role:super_admin,admin', 'can:view-all-leads'])->name('admin.enquiries.export');
+foreach (['admin' => ['role:super_admin,admin', 'can:view-all-leads'], 'agent' => ['role:agent', 'can:manage-own-listings']] as $area => $mw) {
+    Route::prefix("{$area}/enquiries")->name("{$area}.enquiries.")->whereNumber('enquiry')
+        ->middleware(['auth', ...$mw])->group(function () use ($area) {
+            Route::get('/', [EnquiryController::class, 'index'])->defaults('area', $area)->name('index');
+            Route::get('{enquiry}', [EnquiryController::class, 'show'])->defaults('area', $area)->name('show');
+            Route::post('{enquiry}/status', [EnquiryController::class, 'status'])->defaults('area', $area)->name('status');
+            Route::post('{enquiry}/notes', [EnquiryController::class, 'note'])->defaults('area', $area)->name('note');
+            if ($area === 'admin') {
+                Route::post('{enquiry}/reassign', [EnquiryController::class, 'reassign'])->defaults('area', $area)->name('reassign');
+            }
         });
 }
 

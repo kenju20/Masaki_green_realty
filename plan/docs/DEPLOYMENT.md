@@ -117,7 +117,7 @@ What the schedule runs (set in the code):
    - [ ] Home, listings, a property page, blog, contact, FAQ and legal pages load over https
    - [ ] View page source of a property page: title, description and price are in the HTML (DEC-031)
    - [ ] Search, filters, comparison and PDF brochure work
-   - [ ] Enquiry form sends an email and appears in the admin dashboard
+   - [ ] Enquiry form sends an email and appears in Admin > **Enquiries** (`/admin/enquiries`); an enquiry on an agent's listing also appears in that agent's **My leads**, without the visitor's phone or email (DEC-104)
    - [ ] Agent application, admin approval, agent listing, admin listing approval all work
    - [ ] Client register / login / logout / password reset work (DEC-033)
    - [ ] Photo and video upload work; files appear under `public_html/uploads/properties/<reference>/` (photos as `-800.webp` and `-1600.webp`)

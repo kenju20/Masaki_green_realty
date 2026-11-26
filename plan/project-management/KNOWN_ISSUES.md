@@ -23,3 +23,4 @@ Started 2026-11-26 (B1). Problems that are known and accepted for now, with the 
 | K-017 | Removing a property from Compare or Saved reloads the list (brief loading cards) | Cosmetic | Polish later if wanted | F17 |
 | K-018 | The payment-currency FAQ answer, the updated Terms "Prices" clause and the Privacy Policy line on agent applications (F21) are drafts | Legal wording | Include them in the lawyer's check of the FAQ and legal pages before launch | F19, F21 |
 | K-019 | ~~All rate limits written as "throttle:N,M" shared one counter per visitor~~ Fixed in F20 (found in the browser test: register + resend + confirm could hit "Too many attempts"); each limit now has its own counter, with a test | — | Done | B3 |
+| K-020 | Enquiries are stored and shown in the dashboards, but nobody is emailed yet, and the website forms still prepare a WhatsApp message instead of posting to the backend | No live site yet | Emails in B11; forms connected in F23 | B10 |

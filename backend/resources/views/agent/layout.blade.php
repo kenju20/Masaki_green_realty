@@ -17,6 +17,7 @@
     <nav class="subnav" aria-label="Agent">
         <a href="{{ route('agent.dashboard') }}" @class(['on' => request()->routeIs('agent.dashboard')])>Dashboard</a>
         <a href="{{ route('agent.listings.index') }}" @class(['on' => request()->routeIs('agent.listings.*')])>My listings</a>
+        <a href="{{ route('agent.enquiries.index') }}" @class(['on' => request()->routeIs('agent.enquiries.*')])>My leads</a>
     </nav>
     <main class="page wide">
         @if (session('status'))<div class="alert alert-ok" role="status">{{ session('status') }}</div>@endif
