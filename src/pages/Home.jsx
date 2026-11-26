@@ -10,7 +10,7 @@ import { CATEGORIES } from '../data/properties'
 import { useApi } from '../lib/useApi'
 import { toListing } from '../lib/listings'
 import { CardSkeletons } from '../components/ApiState'
-import { PUBLISHED } from '../data/articles'
+import { toArticle } from '../lib/content'
 import ArticleCover from '../components/ArticleCover'
 import { fmtDate } from '../lib/format'
 // Hero image: WebP copies of mgr-0004-3 (Amber Coast Residences, artist's impression), made once for speed (F4)
@@ -252,26 +252,8 @@ export default function Home() {
         </section>
       )}
 
-      {/* INSIGHTS */}
-      <section className="section bg-soft">
-        <div className="container">
-          <SectionHead eyebrow="Insights" title="Guides for buyers, tenants and owners"
-            action={<Link to="/insights" className="btn btn-outline">All insights <Icon name="arrow" /></Link>} />
-          <div className="grid-3">
-            {PUBLISHED.slice(0, 3).map((a) => (
-              <Link to={`/insights/${a.slug}`} className="acard" key={a.slug}>
-                <div className="acard-media"><ArticleCover article={a} /></div>
-                <div className="acard-body">
-                  <span className="acard-cat">{a.category}</span>
-                  <h3>{a.title}</h3>
-                  <p>{a.summary}</p>
-                  <span className="acard-meta"><Icon name="calendar" size={14} /> {fmtDate(a.date)} · {a.readMins} min read</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* INSIGHTS: the 3 latest published articles (F26a); hidden until there are some (DEC-111) */}
+      <LatestInsights />
 
       {/* NEWSLETTER (DEC-052): sign-up stored by the backend in F24; until then the form says "coming soon" */}
       <section className="section-tight">
@@ -304,5 +286,34 @@ export default function Home() {
         </div>
       </section>
     </>
+  )
+}
+
+function LatestInsights() {
+  const { data, loading } = useApi('/insights', { per_page: 3 })
+  const list = (data?.data || []).map(toArticle)
+  if (!loading && !list.length) return null
+  return (
+    <section className="section bg-soft">
+      <div className="container">
+        <SectionHead eyebrow="Insights" title="Guides for buyers, tenants and owners"
+          action={<Link to="/insights" className="btn btn-outline">All insights <Icon name="arrow" /></Link>} />
+        {loading ? <CardSkeletons n={3} className="grid-3" /> : (
+          <div className="grid-3">
+            {list.map((a) => (
+              <Link to={`/insights/${a.slug}`} className="acard" key={a.slug}>
+                <div className="acard-media"><ArticleCover article={a} /></div>
+                <div className="acard-body">
+                  <span className="acard-cat">{a.category}</span>
+                  <h3>{a.title}</h3>
+                  <p>{a.summary}</p>
+                  <span className="acard-meta"><Icon name="calendar" size={14} /> {fmtDate(a.date)} · {a.readMins} min read</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   )
 }

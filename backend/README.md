@@ -108,6 +108,12 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - Look: `resources/views/vendor/mail` (logo `public/images/brand/masaki-logo-email-320w.png`, brand colours, company footer from `config/company.php`). Text uses `__()` so a second language can be added (B9).
 - Super admin `/admin/email`: settings in use (never the password) and "Send test email" (5 per 10 minutes).
 
+## Pages sent with their content (F26a, DEC-114)
+
+- `SpaController::initialData()` puts the API answers a page needs into the HTML it sends (`window.__MGR_DATA__`, keyed like the React `useApi` requests, e.g. `/faq?`, `/insights?per_page=50`), safely escaped. Home, Insights, each article, FAQ, the legal pages and About.
+- Unpublished or unknown articles (`/insights/{slug}`) get status 404.
+- Insights, FAQ and the legal pages aren't pre-rendered any more (they change in the admin); search-engine HTML for them comes in B14.
+
 ## Site settings (B13c, DEC-113)
 
 - Super admin `/admin/settings` (`manage-settings`): company details and social links in the `settings` table (`App\Models\Setting`, cached, cleared on save). At start-up `Setting::applyToConfig()` copies them over `config('company.*')`, so emails follow them; `config/company.php` stays the fallback.
@@ -120,7 +126,7 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 - FAQ: `faq_groups` (name, note, order, shown) and `faqs` (question, answer in the simple editor, order, shown). API `GET /api/faq`: shown groups with shown questions, each `{q, a, blocks}`.
 - Legal pages: `pages` (`privacy`, `terms`, `cookies`; `show_draft_notice`) + `page_translations.content` = `{intro, updated, sections: [{title, body}]}`; saving sets `updated` to today. API `GET /api/pages/{key}`.
 - Team: `team_members` (bio paragraphs separated by blank lines; photo 400/800 WebP in `uploads/team/`). API `GET /api/team`.
-- `php artisan content:import-current [--export=dir]`: today's FAQ, legal text and team from `database/data/current-content.json` and `src/assets/team`, plus `content.sql` and `uploads/team/` for the server. Legal text now lives in `src/data/legal.js` (moved unchanged from `Pages.jsx`).
+- `php artisan content:import-current [--export=dir]`: today's FAQ, legal text and team from `database/data/current-content.json` and `src/assets/team`, plus `content.sql` and `uploads/team/` for the server. Since F26a the website reads this content from the API; the code copies are gone, and `current-content.json` keeps the original text for the import.
 
 ## Insights (B13a, DEC-110, DEC-111)
 

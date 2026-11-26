@@ -33,7 +33,7 @@ class SpaTest extends TestCase
     {
         return array_map(fn ($p) => [$p], [
             '/', '/properties', '/property/5-bedroom-house-mbezi-beach-mgr-0002', '/compare', '/saved',
-            '/services', '/about', '/insights', '/insights/buying-property-in-tanzania', '/faq',
+            '/services', '/about', '/insights', '/faq',
             '/contact', '/privacy', '/terms', '/cookies',
             '/account', '/account/login', '/account/register', '/account/forgot-password', '/account/reset-password',
             '/become-an-agent', '/become-an-agent/update/12', '/newsletter/confirmed', '/newsletter/unsubscribe',
