@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | B16 PDF brochures |
-| Status | in review (PR #46 on `section/e-b16-brochures`) |
-| Next | B17 API notes, after B16 is approved and merged |
+| Section | B17 API notes |
+| Status | in review (PR #47 on `section/e-b17-api-notes`) |
+| Next | B18 Security and privacy, after B17 is approved and merged |
 | Last updated | 2026-11-27 |
 
 ## Sections
@@ -59,11 +59,12 @@ Status values: planned · in progress · in review · done.
 | E | F26b Company details from Settings | done (merged 2026-11-26) | section/e-f26b-company-details, PR #43 | DEC-115 |
 | E | B14 SEO | done (merged 2026-11-27) | section/e-b14-seo, PR #44 | DEC-116. Sold/rented not indexed; archived/deleted "gone" (410); robots allows search engines only on the live site |
 | E | B15 Dashboards | done (merged 2026-11-27) | section/e-b15-dashboards, PR #45 | DEC-117. Users and Activity log for the Super admin; agents edit their own details |
-| E | B16 PDF brochures | in review | section/e-b16-brochures, PR #46 | DEC-118. dompdf (new package, approved); every listing visitors can open; sold/rented labelled |
-| E | F25, B17–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
+| E | B16 PDF brochures | done (merged 2026-11-27) | section/e-b16-brochures, PR #46 | DEC-118. dompdf (new package, approved); every listing visitors can open; sold/rented labelled |
+| E | B17 API notes | in review | section/e-b17-api-notes, PR #47 | DEC-119. plan/docs/API.md; plain-words errors; English messages for now |
+| E | F25, B18–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B16. At launch: submit `https://masakigreenrealty.co.tz/sitemap.xml` in Google Search Console (DEPLOYMENT.md §2.9). Before launch: the team publishes the Insights articles it approves (Admin > Insights); until then the Insights page says "Articles coming soon". Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for B17. At launch: submit `https://masakigreenrealty.co.tz/sitemap.xml` in Google Search Console (DEPLOYMENT.md §2.9). Before launch: the team publishes the Insights articles it approves (Admin > Insights); until then the Insights page says "Articles coming soon". Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 

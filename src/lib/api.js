@@ -25,7 +25,8 @@ export async function apiGet(path, params = {}) {
   }
   if (!res.ok) {
     const data = await res.json().catch(() => null) // e.g. a "gone" listing sends similar ones (B14)
-    throw new ApiError(res.status, res.status === 404 ? 'Not found' : res.status === 410 ? 'No longer listed' : 'Something went wrong while loading. Please try again.', data)
+    // the API's plain-words message (B17, DEC-119); pages still decide by status (404, 410)
+    throw new ApiError(res.status, data?.message || 'Something went wrong while loading. Please try again.', data)
   }
   return res.json()
 }

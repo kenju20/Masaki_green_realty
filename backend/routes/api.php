@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 // Rate limits: the third throttle parameter gives each its own counter (F20 fix).
 // Client accounts for the React site (DEC-033). Cookie sessions via Sanctum (same domain).
-// Listing and search endpoints (B7), enquiries (B10); API notes in B17.
+// Listing and search endpoints (B7), enquiries (B10). API notes: plan/docs/API.md (B17); update them when adding an address.
 Route::prefix('auth')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::post('register', [ClientAuthController::class, 'register'])->middleware('throttle:6,1,register');

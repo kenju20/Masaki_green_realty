@@ -41,4 +41,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        // One plain-words error shape for the API, never internal details (B17, DEC-119)
+        $exceptions->render(fn (Throwable $e, Request $request) => \App\Exceptions\ApiErrors::render($e, $request));
     })->create();

@@ -213,3 +213,8 @@ The repository is public. Passwords and keys go only into `.env` on the server. 
 - Saved copies: `storage/app/brochures/{id}-{lang}-{fingerprint}.pdf`. The fingerprint covers everything printed, the photos and the layout file, so a change makes a new copy and the old one is deleted. `brochures:clean` removes copies unused for 30 days. Change `Brochure::LAYOUT_VERSION` after changing photo sizes in the code.
 - Tests: `tests/Feature/BrochureTest.php`.
 
+## API notes and errors (B17, DEC-119)
+
+- Every API address, its parameters, answers, limits and the page that uses it: **[plan/docs/API.md](../plan/docs/API.md)**. `ApiErrorsTest` fails if `routes/api.php` and API.md list different addresses, so update API.md with any new address.
+- Errors: `App\Exceptions\ApiErrors` (registered in `bootstrap/app.php`) gives every `/api/*` error the shape `{ "message": … }` (plus `errors` for 422 and `retry_after` for 429). Messages from `abort(404, '…')` in our code are kept; framework wording and internal details are replaced. Messages: `lang/en/api.php`; add `lang/sw/api.php` when Swahili is switched on.
+
