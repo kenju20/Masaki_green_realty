@@ -87,7 +87,9 @@ class ScheduledJobsTest extends TestCase
         $this->assertSame('0 3 * * *', $find('applications:clean')->expression);
         $this->assertSame('0 4 * * 0', $find('auth:clear-resets')->expression);
         $this->assertSame('10 4 * * 0', $find('queue:prune-failed --hours=720')->expression);
-        foreach (['rates:fetch', 'applications:clean', 'auth:clear-resets'] as $c) {
+        $this->assertSame('15 3 * * *', $find('brochures:clean')->expression); // B16
+        $this->assertSame('30 3 * * *', $find('privacy:clean')->expression);   // B18
+        foreach (['rates:fetch', 'applications:clean', 'auth:clear-resets', 'brochures:clean', 'privacy:clean'] as $c) {
             $this->assertSame('Africa/Dar_es_Salaam', $find($c)->timezone);
         }
         // queue worker runs last, so daily jobs never wait behind it
@@ -142,6 +144,22 @@ class ScheduledJobsTest extends TestCase
         Storage::disk('uploads')->assertMissing($old->photo_path);
         Storage::disk('uploads')->assertExists($recent->photo_path);
         $this->assertSame(1, DB::table('activity_log')->where('action', 'agent_application.cleaned')->count());
+    }
+
+    public function test_without_cron_the_daily_clean_up_also_covers_brochures_and_privacy(): void
+    {
+        // an old unconfirmed newsletter sign-up and an unused saved brochure (B16, B18)
+        $sub = new \App\Models\NewsletterSubscriber(['email' => 'old@example.test', 'source' => 'home']);
+        $sub->forceFill(['consent_at' => now()->subDays(40), 'unsubscribe_token' => str_repeat('a', 48), 'created_at' => now()->subDays(40)])->save();
+        \Illuminate\Support\Facades\File::ensureDirectoryExists(\App\Support\Brochure::dir());
+        $pdf = \App\Support\Brochure::dir().'/999-en-old.pdf';
+        file_put_contents($pdf, 'x');
+        touch($pdf, now()->subDays(40)->getTimestamp());
+
+        $this->actingAs($this->user('admin'))->get('/admin')->assertOk();
+
+        $this->assertModelMissing($sub);
+        $this->assertFileDoesNotExist($pdf);
     }
 
     public function test_dashboard_runs_the_clean_up_once_a_day_when_cron_is_not_running(): void

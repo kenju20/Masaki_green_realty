@@ -2,7 +2,16 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (B18 security and privacy — in review)
+## 2026-11-27 (B19 testing — in review)
+- B18 merged into main (PR #48).
+- Recorded DEC-121 (browser tests with the development-only `@playwright/test`, GitHub Actions; approved with "two choices both i pick A and go").
+- Built B19 on branch `section/e-b19-testing`: `e2e/visitor-journeys.spec.js` (13 journeys × desktop and phone), `playwright.config.js`, `scripts/e2e-prepare.sh`, `database/seeders/EndToEndSeeder.php` (refuses to run on the live site), `scripts/ci-env.sh`, `.github/workflows/tests.yml` (Laravel on PHP 8.3 and 8.5, MariaDB 10.11, lint and build, browser tests); `plan/docs/TEST_PLAN.md` (coverage by area, manual test for a new install, rehearsal record).
+- New Laravel tests: the schedule includes the brochure and privacy clean-ups, the no-cron fallback runs them, the browser-test data stays off the live site (315 tests).
+- Fixed: a video test left a 100 MB temporary file behind on every run; tests no longer depend on the developer's own `.env` (sign-in domains, secure cookies) or on a built website.
+- Rehearsed: the full Laravel suite on MariaDB 10.11 (passing); every CI job from a clean copy of the repository (passing); a server-like install built only from the release files, where all 27 checks of DEPLOYMENT §2.9 and TEST_PLAN §3 passed.
+- Docs: DECISIONS, BUILD_PLAN, BACKEND_CHECKLIST §19, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-010 marked fixed in B12; K-001, K-012 updated), README files.
+
+## 2026-11-27 (B18 security and privacy — merged)
 - B17 merged into main (PR #47).
 - Recorded DEC-120 (personal data requests, 24-month enquiry anonymising, 30-day unconfirmed sign-up deletion, content security policy; approved with "four choices i pick A for all and go"). Resolves K-025 and PROGRESS question 17.
 - Built B18 on branch `section/e-b18-security`: `Admin\PersonalDataController` and `App\Support\PersonalData` (`/admin/personal-data`, Super admin only, gate `handle-personal-data`); `Enquiry::anonymise()`; `privacy:clean` (daily 03:30 and in the no-cron fallback); `SecurityHeaders` middleware (content security policy with a per-request nonce, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS on the live site over https); staff page scripts moved to `public/js/staff.js` (`data-confirm`, `data-autosubmit`, listing form rules); `public/uploads/.htaccess`; role checks now run before record lookups, so outsiders get "not allowed" rather than a hint that a record exists.

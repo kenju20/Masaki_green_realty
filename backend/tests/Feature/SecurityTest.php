@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\SpaController;
 use App\Models\User;
+use Illuminate\Support\Facades\File;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
@@ -11,6 +13,15 @@ use Tests\TestCase;
 class SecurityTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function tearDown(): void
+    {
+        if (SpaController::$base && str_contains(SpaController::$base, 'mgr-spa-b18-')) {
+            File::deleteDirectory(SpaController::$base);
+        }
+        SpaController::$base = null;
+        parent::tearDown();
+    }
 
     private const OPEN = ['admin/login', 'admin/forgot-password', 'agent/login', 'agent/forgot-password'];
 
@@ -97,6 +108,11 @@ class SecurityTest extends TestCase
 
     public function test_pages_carry_the_protection_headers_and_a_matching_script_nonce(): void
     {
+        // the website's page as built by the release (not built in the Laravel-only test run)
+        SpaController::$base = sys_get_temp_dir().'/mgr-spa-b18-'.bin2hex(random_bytes(4));
+        mkdir(SpaController::$base.'/pages', 0755, true);
+        file_put_contents(SpaController::shellPath(), file_get_contents(base_path('../index.html')));
+
         $res = $this->get('/')->assertOk();
         $res->assertHeader('X-Frame-Options', 'SAMEORIGIN')->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
