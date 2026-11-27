@@ -159,7 +159,6 @@ export default function PropertyDetail() {
                 <span className={`badge badge-status s-${p.status.toLowerCase()}`}>{p.status}</span>
                 {p.featured && <span className="badge badge-feat"><Icon name="star" size={12} /> Featured</span>}
                 {p.isNew && <span className="badge badge-new">New</span>}
-                {p.sample && <span className="badge badge-sample">Sample listing</span>}
               </div>
               <h1>{p.title}</h1>
               <p className="detail-loc"><Icon name="pin" size={17} /> {fullLocation(p)} <span className="dot-sep">·</span> Ref <strong>{p.ref}</strong></p>
@@ -174,7 +173,7 @@ export default function PropertyDetail() {
           <div className="detail-layout">
             <div className="detail-main">
               <Gallery key={p.ref} p={p} />
-              {(p.sample || p.imageNote) && <p className="illus-note"><Icon name="info" size={14} /> {p.imageNote || 'Images are illustrations for this sample listing.'}</p>}
+              {p.imageNote && <p className="illus-note"><Icon name="info" size={14} /> {p.imageNote}</p>}
 
               <div className="spec-bar">
                 <div><small>Type</small><strong>{p.category}</strong></div>

@@ -2,7 +2,17 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (B19 testing — in review)
+## 2026-11-27 (F25 remove sample content — in review)
+- B19 merged into main (PR #49). All GitHub checks passed on the first run, including PHP 8.5.13.
+- Built F25 on branch `section/e-f25-remove-samples` (approved with "go"):
+  - `src/data/properties.js` keeps only the category list; the old built-in listing data, including the 7 SMP sample listings, is gone. Their text was still being shipped in the release script file.
+  - Bundled listing photos cut from 115 files to the 11 still used (Home, Services tiles, About); release assets went from 8.6 MB (127 files) to 2.0 MB (25 files). The originals stay in `plan/assets/photos-original/` for the real-listings import; `scripts/photos_to_webp.py` now converts only the kept photos.
+  - Removed the unused "Sample listing" badges and notes, the sample price branch and the old preview-banner and sample styles. The "Artist's impression" note stays.
+  - `scripts/build-release.mjs` now fails if sample content (SMP references, "Sample listing", the banner or the old brochure demonstration note) appears in the built site; a new browser test checks the pages and that every photo on Home, Services and About loads.
+- Tests: 315 Laravel tests and 28 browser runs pass; lint 0 warnings. Screenshots: `plan/docs/build-evidence/f25/`.
+- Docs: BUILD_PLAN, FRONTEND_REVIEW (item 13 done), PROGRESS, MASTER_CHECKLIST, README.
+
+## 2026-11-27 (B19 testing — merged)
 - B18 merged into main (PR #48).
 - Recorded DEC-121 (browser tests with the development-only `@playwright/test`, GitHub Actions; approved with "two choices both i pick A and go").
 - Built B19 on branch `section/e-b19-testing`: `e2e/visitor-journeys.spec.js` (13 journeys × desktop and phone), `playwright.config.js`, `scripts/e2e-prepare.sh`, `database/seeders/EndToEndSeeder.php` (refuses to run on the live site), `scripts/ci-env.sh`, `.github/workflows/tests.yml` (Laravel on PHP 8.3 and 8.5, MariaDB 10.11, lint and build, browser tests); `plan/docs/TEST_PLAN.md` (coverage by area, manual test for a new install, rehearsal record).

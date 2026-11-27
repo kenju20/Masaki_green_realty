@@ -11,6 +11,9 @@ and writes src/assets/photos/<name>-800.webp and <name>-1600.webp. A photo is
 never enlarged: if it is narrower than a target width, that size is skipped and
 the largest copy is made at the photo's own width. Existing outputs are rebuilt.
 After the Laravel backend exists, uploads are converted on the server (B6).
+
+Since F25 only the decorative photos in KEEP are bundled with the website (Home, Services
+and About); listing photos come from the uploads folder.
 """
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -19,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "plan" / "assets" / "photos-original"
 OUT = ROOT / "src" / "assets" / "photos"
 SIZES = [(800, 70), (1600, 72)]  # (width px, WebP quality)
+# The only photos bundled with the website (F25): Home, the Services tiles and About
+KEEP = {"mgr-0001-11", "mgr-0001-2", "mgr-0002-1", "mgr-0003-1", "mgr-0004-1", "mgr-0007-1"}
 
 
 def convert(path: Path) -> list[tuple[str, int]]:
@@ -37,7 +42,7 @@ def convert(path: Path) -> list[tuple[str, int]]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     total_in = total_out = 0
-    for path in sorted(SRC.glob("*.jp*g")) + sorted(SRC.glob("*.png")):
+    for path in [p for p in sorted(SRC.glob("*.jp*g")) + sorted(SRC.glob("*.png")) if p.stem in KEEP]:
         total_in += path.stat().st_size
         for name, size in convert(path):
             total_out += size

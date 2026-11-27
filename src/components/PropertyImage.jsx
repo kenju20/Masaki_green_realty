@@ -4,12 +4,12 @@ import { useId } from 'react'
   PropertyImage
   -------------
   Shows a real photograph when one exists, otherwise a styled architectural
-  illustration so the prototype still looks complete.
+  illustration (a listing with no photos yet).
 
-  Photos (F10, DEC-078): WebP copies in src/assets/photos/ named <key>-800.webp and
-  <key>-1600.webp (e.g. mgr-0001-1-800.webp), made by scripts/photos_to_webp.py from
-  the originals in plan/assets/photos-original/. The browser picks the size it needs
-  from srcset + sizes. A key with no photo falls back to the illustration.
+  Built-in photos (F10, DEC-078): only the few decorative ones used on Home, Services and
+  About live in src/assets/photos/ as <key>-800.webp and <key>-1600.webp, made by
+  scripts/photos_to_webp.py from the originals in plan/assets/photos-original/. The other
+  listing photos were removed in F25: listings use the uploaded photos below.
 
   Listing photos from the server (F17, B6): pass the API image object
   { url_800, url_1600, alt } and the same srcset is used.

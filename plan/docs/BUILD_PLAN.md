@@ -73,6 +73,6 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B16 PDF brochures. Built: server-made PDF with dompdf for every listing visitors can open, saved and reused, in the page language (DEC-118).
 - [x] B17 API notes for the frontend. Built: `plan/docs/API.md` checked against the routes, one plain-words error shape (DEC-119).
 - [x] B18 Security and privacy (PDPA 2022, consent, rate limits). Built: personal data requests, automatic clean-up, content security policy and headers, uploads folder rules, access sweep test, restore steps (DEC-120).
-- [r] B19 Testing. Built: browser tests (desktop and phone), GitHub Actions on PHP 8.3 and 8.5 and MariaDB, TEST_PLAN.md with the manual install test, server-like rehearsal (DEC-121).
+- [x] B19 Testing. Built: browser tests (desktop and phone), GitHub Actions on PHP 8.3 and 8.5 and MariaDB, TEST_PLAN.md with the manual install test, server-like rehearsal (DEC-121).
 - [ ] B20 Release: build zip with `vendor` + `.sql`, test install on a subdomain, go live only with Alex's approval after a backup.
-- [ ] F25 Remove sample listings, sample articles and the preview banner before launch (review item 13).
+- [r] F25 Remove sample listings, sample articles and the preview banner before launch (review item 13). Done: old built-in listing data (7 sample listings) and unused sample code removed, bundled photos cut from 115 to 11 files, release build fails if sample content returns.

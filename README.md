@@ -35,9 +35,9 @@ Pages use normal addresses (`/properties`, `/property/<slug>`); since F15 the La
 
 ## Listing photos
 
-Originals live in `plan/assets/photos-original/`, named after the image key (for example `mgr-0001-1.jpg`). They are not part of the website build. The website uses WebP copies in `src/assets/photos/` (`<key>-800.webp` and `<key>-1600.webp`), and the browser downloads only the size it needs.
+Listings and their photos are added in the admin and agent dashboards; uploaded photos are converted on the server (B6). Nothing in this folder needs changing for a new listing.
 
-To add or replace photos: put the original in `plan/assets/photos-original/`, run `python3 scripts/photos_to_webp.py` (needs Python 3 and Pillow on your computer), then rebuild. A key with no photo shows a drawn illustration. Use licensed images only, and do not present stock photos as a specific listed property. Once the Laravel backend exists, uploaded photos are converted on the server (B6).
+The website bundles only the few decorative photos used on Home, Services and About (`src/assets/photos/`, `<key>-800.webp` and `<key>-1600.webp`). To change one: put the original in `plan/assets/photos-original/`, list its key in `KEEP` in `scripts/photos_to_webp.py`, run the script (needs Python 3 and Pillow on your computer), then rebuild. The originals of the 8 real listings stay in `plan/assets/photos-original/` for the one-time import (`php artisan listings:import-real`). Use licensed images only, and do not present stock photos as a specific listed property.
 
 ## Rules this prototype follows
 
