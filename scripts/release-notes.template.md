@@ -6,7 +6,7 @@ Built {{DATE}} from commit {{COMMIT}} (https://github.com/kenju20/Masaki_green_r
 
 | Item | What to do with it |
 | --- | --- |
-| `masaki-app.zip` | The app. Upload into `/home/CPUSER/masaki-app` (or `masaki-staging` for the test install) and Extract (DEPLOYMENT §2.2). Then copy everything inside its `public` folder into `public_html` (or the subdomain's folder) and change the three paths in `index.php`. |
+| `masaki-app.zip` | The app. Upload it to your home folder `/home/CPUSER` and Extract it there: it already contains the folder `masaki-app/`, so don't extract it inside a folder of that name (DEPLOYMENT §2.2). For the test install, rename the result to `masaki-staging`. Turn on File Manager > Settings > Show Hidden Files first. Then copy everything inside its `public` folder into `public_html` (or the subdomain's folder) and change the three paths in `index.php`. |
 | `sql/schema.sql`, `sql/seed.sql` | **First installation only.** phpMyAdmin > Import, in this order (§2.5). They are also inside the app at `database/sql/`. |
 | `sql/real-listings.sql` | First installation only: the 8 real listings. Then upload `uploads/properties` into `public_html/uploads/`. |
 | `sql/content.sql` | First installation only: FAQ, legal pages and team. Then upload `uploads/team` into `public_html/uploads/`. |

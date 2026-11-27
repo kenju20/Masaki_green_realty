@@ -2,6 +2,11 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-27 (Deployment fix: where to extract the app zip — in review)
+- Found while checking the v1.0.0 release against DEPLOYMENT.md: `masaki-app.zip` already contains the folder `masaki-app/` (`scripts/release.sh` step 7, and `scripts/release-install-test.sh` extracts it in the home folder), but DEPLOYMENT §2.2 and the release notes said to create `/home/CPUSER/masaki-app` and extract inside it, which gives `masaki-app/masaki-app`. Approved by Alex ("Yes").
+- DEPLOYMENT §2.2: unzip the release first, turn on Show Hidden Files, extract `masaki-app.zip` in `/home/CPUSER`, copy `public` including `.htaccess`. §2.10 (staging) and §3 (updates) changed the same way. `scripts/release-notes.template.md` matches. No code or release changed; the v1.0.0 zip's RELEASE_NOTES.md still has the old wording until the next release.
+- No decision changed, so no new DEC entry. PROGRESS updated.
+
 ## 2026-11-27 (B20 follow-up: publish on GitHub's website — in review)
 - B20 merged into main (PR #51). Pushing the tag v1.0.0 from the development workspace was refused by GitHub (403: this workspace may not push tags); the local tag was removed and no Release was made.
 - Recorded DEC-123 (Releases are published on GitHub's website; approved with "A,go").

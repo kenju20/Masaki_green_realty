@@ -9,8 +9,8 @@ Status values: planned · in progress · in review · done.
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
 | Section | B20 follow-up: Release published on GitHub's website |
-| Status | in review (PR #52 on `section/e-b20-release-publish`) |
-| Next | After merge: Kennedy publishes Release v1.0.0 on GitHub's website (the zip is attached automatically), then the staging install (T-013) and go-live (T-014), following plan/docs/GO_LIVE.md |
+| Status | done (PR #52 merged 2026-11-27) |
+| Next | Release v1.0.0 is published (2026-11-27). Next: the staging install (T-013) and go-live (T-014), following plan/docs/GO_LIVE.md |
 | Last updated | 2026-11-27 |
 
 ## Sections
@@ -66,6 +66,9 @@ Status values: planned · in progress · in review · done.
 | E | F25 Remove sample content | done (merged 2026-11-27) | section/e-f25-remove-samples, PR #50 | Sample listing data and code removed; release assets 8.6 MB → 2.0 MB; build refuses sample content |
 | E | B20 Release | done (merged 2026-11-27) | section/e-b20-release, PR #51 |
 | E | B20 follow-up: publish on the website | in review | section/e-b20-release-publish, PR #52 | DEC-123. This workspace can't push tags; the workflow attaches the zip to a Release made on the website | DEC-122. Release zip, install test on PHP 8.5, GitHub Release on tag, GO_LIVE.md, staging address | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
+
+## Note for the build agent (2026-11-27)
+- DEPLOYMENT §2.2, §2.10, §3 and `scripts/release-notes.template.md` corrected: `masaki-app.zip` already contains `masaki-app/`, so it is extracted in `/home/CPUSER`, not inside a pre-made `masaki-app` folder (approved by Alex; see CHANGELOG 2026-11-27). Keep this wording if you touch these files, and if the zip layout ever changes, update both.
 
 ## Blockers
 - None for B20. Before go-live: everything in plan/docs/GO_LIVE.md, starting with the staging install (T-013). Also: the restore drill on the server (T-012, DEPLOYMENT.md §5). At launch: submit `https://masakigreenrealty.co.tz/sitemap.xml` in Google Search Console (DEPLOYMENT.md §2.9). Before launch: the team publishes the Insights articles it approves (Admin > Insights); until then the Insights page says "Articles coming soon". Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
