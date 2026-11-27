@@ -78,3 +78,28 @@ writeFileSync(join(pub, 'assets', '.htaccess'), `# Built files: names change whe
 `)
 
 console.log('Frontend copied into backend/ (resources/spa/index.html and public/).')
+
+// ---- No sample content in a release (F25, review item 13) ----
+// Fails the build if the old sample listings, their badges, the preview banner or the
+// brochure "demonstration" note come back into the built site.
+const FORBIDDEN = [/SMP-\d/, /Sample listing/i, /demobar/i, /sample listing/i, /Demonstration: the live website/]
+const builtFiles = []
+const walk = (dir) => {
+  for (const name of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, name.name)
+    if (name.isDirectory()) walk(p)
+    else if (/\.(js|css|html)$/.test(name.name)) builtFiles.push(p)
+  }
+}
+walk(join(pub, 'assets'))
+walk(spa)
+const found = []
+for (const file of builtFiles) {
+  const text = readFileSync(file, 'utf8')
+  for (const re of FORBIDDEN) if (re.test(text)) found.push(`${file.replace(root + '/', '')}: ${re}`)
+}
+if (found.length) {
+  console.error('Sample content found in the release:\n- ' + found.join('\n- '))
+  process.exit(1)
+}
+console.log(`Checked ${builtFiles.length} built files: no sample content.`)

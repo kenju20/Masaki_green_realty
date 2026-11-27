@@ -35,7 +35,7 @@ The other repo, kenju20/masakigreen (17 Nov), only holds two zip files from an e
 | 10 | No client login or register | Add basic register, log in, reset password, profile | DEC-016, DEC-033 |
 | 11 | No "Become an agent" page; property pages show only the company | Agent application form; show the agent's details that admin allows | DEC-014, DEC-019, DEC-041 |
 | 12 | FAQ says only Masaki Green Realty lists properties | Update for approved agents | DEC-014 |
-| 13 | Preview banner, 6 sample listings, sample articles | Remove before launch | — |
+| 13 | Preview banner, 6 sample listings, sample articles | Remove before launch | Done: banner removed in F17; sample listing data, badges and styles removed in F25 (no sample articles were left); the release build now refuses sample content |
 
 ## 4. Suggested improvements (Alex to choose)
 

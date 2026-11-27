@@ -13,7 +13,7 @@ export function formatPrice(p, { short = false } = {}) {
 // the price) or Price on request.
 export function priceTag(p) {
   if (p.priceDisplay === 'request' || p.price == null) return null
-  if (!p.priceCode) return p.negotiable ? 'Negotiable' : null // built-in sample data
+  if (!p.priceCode) return null // no price display option on the listing
   return ['fixed', 'from', 'on_request'].includes(p.priceCode) ? null : p.priceLabel
 }
 

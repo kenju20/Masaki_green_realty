@@ -25,6 +25,22 @@ test('home page shows the company and featured listings', async ({ page }) => {
   await expect(page.getByText('+255 657 633 698').first()).toBeAttached()
 })
 
+test('no sample content is left on the site (F25)', async ({ page }) => {
+  for (const path of ['/', '/properties', '/services', '/about', RENTAL]) {
+    await page.goto(path)
+    await expect(page.locator('main').first()).toBeVisible()
+    const text = await page.locator('body').innerText()
+    expect(text, path).not.toMatch(/Sample listing|SMP-\d|preview of the new website/i)
+  }
+  // the decorative photos kept on Home, Services and About still load (scroll so lazy ones load too)
+  for (const path of ['/', '/services', '/about']) {
+    await page.goto(path)
+    const height = await page.evaluate(() => document.body.scrollHeight)
+    for (let y = 0; y <= height; y += 500) await page.evaluate((yy) => window.scrollTo(0, yy), y)
+    await expect.poll(() => page.locator('img').evaluateAll((imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.currentSrc || i.src)), { message: path }).toEqual([])
+  }
+})
+
 test('search: filter by rent shows only rentals, and the address keeps the filter', async ({ page, isMobile }) => {
   await page.goto('/properties')
   await expect(page.locator('a[href^="/property/"][aria-label^="View"]').first()).toBeVisible()

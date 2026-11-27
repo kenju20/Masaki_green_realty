@@ -23,7 +23,6 @@ export function PropertyCard({ p, layout = 'grid' }) {
           {p.status === 'Reserved' && <span className="badge badge-reserved">Reserved</span>}
           {p.isNew && <span className="badge badge-new">New</span>}
         </span>
-        {p.sample && <span className="pcard-sample">Sample listing</span>}
         {p.imageNote && <span className="pcard-sample">Artist’s impression</span>}
       </Link>
       <button className={`pcard-heart ${isSaved ? 'on' : ''}`} onClick={() => toggleSaved(p.ref)} aria-pressed={isSaved} aria-label={isSaved ? 'Remove from saved' : 'Save property'}>
