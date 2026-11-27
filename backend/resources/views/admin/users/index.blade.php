@@ -32,7 +32,7 @@
                     <td>
                         @unless ($me)
                             @if ($u->isActive())
-                                <form method="POST" action="{{ route('admin.users.suspend', $u) }}" class="inline-form" onsubmit="return confirm('Suspend {{ addslashes($u->name) }}? They are signed out on their next click.')">@csrf
+                                <form method="POST" action="{{ route('admin.users.suspend', $u) }}" class="inline-form" data-confirm="Suspend {{ $u->name }}? They are signed out on their next click.">@csrf
                                     <button class="btn btn-line btn-inline btn-sm" type="submit">Suspend</button></form>
                             @else
                                 <form method="POST" action="{{ route('admin.users.reactivate', $u) }}" class="inline-form">@csrf

@@ -71,8 +71,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054); also search-engine HTML for Insights articles, FAQ and the legal pages, no longer pre-built since F26a (DEC-114, K-028). Built: Laravel page tags and structured data, readable pages, sold/rented "don't index", archived/deleted "gone" (410) with similar listings, sitemap, robots by environment, advisory checklist (DEC-116).
 - [x] B15 Admin and agent dashboards as Laravel pages (DEC-065). Built: admin and agent home pages, Users and Activity log (Super admin), My profile and password, agents edit their own details (DEC-117).
 - [x] B16 PDF brochures. Built: server-made PDF with dompdf for every listing visitors can open, saved and reused, in the page language (DEC-118).
-- [r] B17 API notes for the frontend. Built: `plan/docs/API.md` checked against the routes, one plain-words error shape (DEC-119).
-- [ ] B18 Security and privacy (PDPA 2022, consent, rate limits).
+- [x] B17 API notes for the frontend. Built: `plan/docs/API.md` checked against the routes, one plain-words error shape (DEC-119).
+- [r] B18 Security and privacy (PDPA 2022, consent, rate limits). Built: personal data requests, automatic clean-up, content security policy and headers, uploads folder rules, access sweep test, restore steps (DEC-120).
 - [ ] B19 Testing.
 - [ ] B20 Release: build zip with `vendor` + `.sql`, test install on a subdomain, go live only with Alex's approval after a backup.
 - [ ] F25 Remove sample listings, sample articles and the preview banner before launch (review item 13).

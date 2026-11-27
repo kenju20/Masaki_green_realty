@@ -117,25 +117,4 @@
         </fieldset>
     @endif
 </div>
-<script>
-(function () {
-  var box = document.getElementById('listing-form'); if (!box) return;
-  var notAllowed = JSON.parse(box.dataset.notAllowed), required = JSON.parse(box.dataset.required);
-  var slugs = JSON.parse(box.dataset.categorySlugs), hiddenPrice = JSON.parse(box.dataset.hiddenPrice);
-  function el(id) { return document.getElementById(id); }
-  function toggle() {
-    var slug = slugs[el('category_id').value] || '';
-    var off = notAllowed[slug] || [], req = required[slug] || [];
-    ['bedrooms', 'bathrooms', 'floors', 'size_m2', 'land_m2'].forEach(function (f) {
-      var wrap = box.querySelector('[data-field="' + f + '"]'), input = el(f), hide = off.indexOf(f) !== -1;
-      wrap.hidden = hide; if (hide) input.value = ''; input.required = req.indexOf(f) !== -1;
-    });
-    box.querySelector('[data-field="rent_term"]').hidden = el('transaction').value !== 'rent';
-    el('rent_term').required = el('transaction').value === 'rent';
-    var priceHidden = hiddenPrice.indexOf(parseInt(el('price_display_option_id').value, 10)) !== -1;
-    el('price').required = !priceHidden;
-  }
-  ['category_id', 'transaction', 'price_display_option_id'].forEach(function (id) { el(id).addEventListener('change', toggle); });
-  toggle();
-})();
-</script>
+{{-- show/hide rules for the fields: public/js/staff.js (B18) --}}

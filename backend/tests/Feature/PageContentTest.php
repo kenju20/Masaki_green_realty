@@ -36,7 +36,7 @@ class PageContentTest extends TestCase
 
     private function data(string $html): array
     {
-        $this->assertSame(1, preg_match('#<script>window\.__MGR_DATA__=(.*?)</script>#s', $html, $m), 'embedded data missing');
+        $this->assertSame(1, preg_match('#<script nonce="[A-Za-z0-9+/=]+">window\.__MGR_DATA__=(.*?)</script>#s', $html, $m), 'embedded data missing');
 
         return json_decode($m[1], true);
     }
@@ -88,7 +88,8 @@ class PageContentTest extends TestCase
     {
         $this->publish('Guide </script><script>alert(1)</script>', ['summary' => "It's \"quoted\" & <b>bold</b>"]);
         $html = $this->get('/insights')->assertOk()->getContent();
-        $this->assertSame(1, substr_count($html, '<script>'));
+        $this->assertSame(1, substr_count($html, '<script nonce=')); // only our data script (with this page's nonce, B18)
+        $this->assertSame(0, substr_count($html, '<script>'));
         $this->assertStringNotContainsString('<script>alert(1)', $html);
         $this->assertStringContainsString('Guide </script><script>alert(1)</script>', $this->data($html)['/insights?per_page=50']['data'][0]['title']);
     }

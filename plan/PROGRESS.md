@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | B17 API notes |
-| Status | in review (PR #47 on `section/e-b17-api-notes`) |
-| Next | B18 Security and privacy, after B17 is approved and merged |
+| Section | B18 Security and privacy |
+| Status | in review (PR #48 on `section/e-b18-security`) |
+| Next | B19 Testing, after B18 is approved and merged |
 | Last updated | 2026-11-27 |
 
 ## Sections
@@ -60,11 +60,12 @@ Status values: planned · in progress · in review · done.
 | E | B14 SEO | done (merged 2026-11-27) | section/e-b14-seo, PR #44 | DEC-116. Sold/rented not indexed; archived/deleted "gone" (410); robots allows search engines only on the live site |
 | E | B15 Dashboards | done (merged 2026-11-27) | section/e-b15-dashboards, PR #45 | DEC-117. Users and Activity log for the Super admin; agents edit their own details |
 | E | B16 PDF brochures | done (merged 2026-11-27) | section/e-b16-brochures, PR #46 | DEC-118. dompdf (new package, approved); every listing visitors can open; sold/rented labelled |
-| E | B17 API notes | in review | section/e-b17-api-notes, PR #47 | DEC-119. plan/docs/API.md; plain-words errors; English messages for now |
-| E | F25, B18–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
+| E | B17 API notes | done (merged 2026-11-27) | section/e-b17-api-notes, PR #47 | DEC-119. plan/docs/API.md; plain-words errors; English messages for now |
+| E | B18 Security and privacy | in review | section/e-b18-security, PR #48 | DEC-120. Personal data requests; enquiries anonymised after 24 months; unconfirmed sign-ups deleted after 30 days; content security policy |
+| E | F25, B19–B20 | planned | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 
 ## Blockers
-- None for B17. At launch: submit `https://masakigreenrealty.co.tz/sitemap.xml` in Google Search Console (DEPLOYMENT.md §2.9). Before launch: the team publishes the Insights articles it approves (Admin > Insights); until then the Insights page says "Articles coming soon". Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
+- None for B18. Before go-live: the restore drill on the server (T-012, DEPLOYMENT.md §5). At launch: submit `https://masakigreenrealty.co.tz/sitemap.xml` in Google Search Console (DEPLOYMENT.md §2.9). Before launch: the team publishes the Insights articles it approves (Admin > Insights); until then the Insights page says "Articles coming soon". Before launch: someone must be reading the support@, sales@, rentals@, management@ and info@ mailboxes (enquiries now arrive there). Still useful: the cPanel checks, especially whether Cron Jobs is available (T-002, PND-003). At install: the info@ password goes into `.env` on the server, then Super admin > Email > Send test email (T-010).
 - ~~Legal (DEC-075)~~ Resolved: the lawyer gave the go-ahead (DEC-095).
 - Later: PND-003 cPanel checks (cron, disk and inode limits, PHP extensions) block B11 and B12.
 
@@ -84,5 +85,5 @@ Status values: planned · in progress · in review · done.
 13. ~~support@ enquiry choice~~ Answered: added (DEC-108).
 15. ~~Rejected agent applications retention~~ Answered: 1 month (DEC-088).
 16. ~~Lawyer's conditions~~ Answered: always show both TZS and USD prices (DEC-097). Written advice still welcome for the file (T-003).
-17. Newsletter sign-ups that are never confirmed: keep them (they're never emailed) or delete them after, say, 30 days? Not decided; nothing is deleted until you choose (asked in PR #38).
+17. ~~Newsletter sign-ups that are never confirmed~~ Answered: deleted after 30 days (DEC-120).
 7. ~~Footer social icons~~ Answered: only icons with a link are shown; the Super admin adds the addresses in Settings (DEC-113).

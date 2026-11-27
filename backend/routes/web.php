@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ExchangeRateController;
+use App\Http\Controllers\Admin\PersonalDataController;
 use App\Http\Controllers\Admin\ListingController as AdminListingController;
 use App\Http\Controllers\Admin\ListsController;
 use App\Http\Controllers\Agent\ListingController as AgentListingController;
@@ -169,6 +170,14 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         Route::post('{user}/resend', [UserController::class, 'resend'])->middleware('throttle:10,60,staff-invite-resend')->name('resend');
     });
     Route::get('activity', [ActivityController::class, 'index'])->middleware('can:manage-admin-users')->name('admin.activity.index');
+
+    // Personal data requests (B18, DEC-120): Super admin only; searches by POST so no email or phone in addresses
+    Route::prefix('personal-data')->name('admin.personal-data.')->middleware('can:handle-personal-data')->group(function () {
+        Route::get('/', [PersonalDataController::class, 'index'])->name('index');
+        Route::post('find', [PersonalDataController::class, 'search'])->middleware('throttle:60,1,personal-data')->name('search');
+        Route::post('download', [PersonalDataController::class, 'export'])->name('export');
+        Route::post('delete', [PersonalDataController::class, 'erase'])->name('erase');
+    });
 
     // Legal pages (B13b, DEC-112): Super admin only
     Route::prefix('legal')->name('admin.legal.')->middleware('can:manage-settings')->where(['key' => 'privacy|terms|cookies'])->group(function () {

@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (B17 API notes — in review)
+## 2026-11-27 (B18 security and privacy — in review)
+- B17 merged into main (PR #47).
+- Recorded DEC-120 (personal data requests, 24-month enquiry anonymising, 30-day unconfirmed sign-up deletion, content security policy; approved with "four choices i pick A for all and go"). Resolves K-025 and PROGRESS question 17.
+- Built B18 on branch `section/e-b18-security`: `Admin\PersonalDataController` and `App\Support\PersonalData` (`/admin/personal-data`, Super admin only, gate `handle-personal-data`); `Enquiry::anonymise()`; `privacy:clean` (daily 03:30 and in the no-cron fallback); `SecurityHeaders` middleware (content security policy with a per-request nonce, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS on the live site over https); staff page scripts moved to `public/js/staff.js` (`data-confirm`, `data-autosubmit`, listing form rules); `public/uploads/.htaccess`; role checks now run before record lookups, so outsiders get "not allowed" rather than a hint that a record exists.
+- Tests: 311 Laravel tests passing (15 new in `SecurityTest` and `PersonalDataTest`, including a sweep of every admin and agent page for guests, clients, agents and admins; 2 older checks updated for the nonce); lint 0 warnings; release build; browser check: 11 public pages, admin and agent pages with no blocked content, staff scripts working, framing refused, the data tool search and download. Restore rehearsed locally (34 tables, matching counts, pages, photos, brochure and sign-in on the restored copy). Screenshots: `plan/docs/build-evidence/b18/`.
+- Docs: DECISIONS, BUILD_PLAN, BACKEND_CHECKLIST §18, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES, TASK_TRACKER (T-012), DEPLOYMENT (§2.4, §2.8, §5), backend README.
+
+## 2026-11-27 (B17 API notes — merged)
 - B16 merged into main (PR #46).
 - Recorded DEC-119 (API notes and one plain-words error shape; English messages for now; approved with "i pick A and go").
 - Built B17 on branch `section/e-b17-api-notes`: `plan/docs/API.md` (basics, sign-in with Sanctum cookies, languages, prices, errors, all 33 addresses with who, limits and the page that uses each, listing search parameters); `App\Exceptions\ApiErrors` registered in `bootstrap/app.php` with messages in `backend/lang/en/api.php`; `src/lib/api.js` shows the server's message for failed loads.

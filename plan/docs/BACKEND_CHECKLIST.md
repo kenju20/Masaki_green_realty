@@ -144,9 +144,9 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] API notes in docs for the frontend: plan/docs/API.md, checked by a test
 
 ## 18. Security and privacy
-- [ ] Input validation, CSRF, rate limits on forms and login, upload checks
-- [ ] Personal data: consent checkbox on forms, privacy policy, access limited by role; check Tanzania's Personal Data Protection Act 2022 requirements
-- [ ] Backups: schedule agreed and restore tested (DEPLOYMENT.md §5)
+- [x] Input validation, CSRF, rate limits on forms and login, upload checks; plus browser headers and content security policy, uploads folder rules, and a test that every staff page needs sign-in and the right role (B18, DEC-120)
+- [x] Personal data: consent checkbox on forms, privacy policy, access limited by role; PDPA 2022 rights (access, deletion) through the Personal data requests page and automatic clean-up as the Privacy Policy promises (DEC-120). Still with the owner: PDPC registration, hosting country, legal@ mailbox, lawyer review
+- [r] Backups: schedule and restore steps in DEPLOYMENT.md §5, rehearsed locally 2026-11-27; the drill on the server before go-live is T-012
 
 ## 19. Testing
 - [ ] Automated tests per section (roles, approvals, search filters, currency, enquiries routing)

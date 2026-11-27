@@ -28,7 +28,7 @@
                             {{ $listing->availabilityLabel() }}
                         @else
                             <form method="POST" action="{{ route('agent.listings.availability', $listing) }}" class="inline">@csrf
-                                <select name="availability" aria-label="Availability of {{ $listing->reference }}" onchange="this.form.submit()">
+                                <select name="availability" aria-label="Availability of {{ $listing->reference }}" data-autosubmit>
                                     @foreach (\App\Models\Property::AVAILABILITY as $k => $label)<option value="{{ $k }}" @selected($listing->availability === $k)>{{ $label }}</option>@endforeach
                                 </select>
                                 <noscript><button type="submit">Save</button></noscript>

@@ -63,6 +63,8 @@ In File Manager, set **755** on `masaki-app/storage` and `masaki-app/bootstrap/c
 ### 2.4 Uploaded photos and videos
 There is no SSH, so `php artisan storage:link` can't be run. Instead, the app saves public uploads straight into `public_html/uploads` (photos, videos), through the `uploads` disk (B1). Create that folder with permission 755, and set `UPLOADS_PATH=/home/CPUSER/public_html/uploads` in `.env` (§2.6) so the cron jobs use the same folder. Back this folder up: it holds all property media. PDF brochures are saved in `masaki-app/storage/app/brochures` instead; they are made again automatically when needed, so they need no backup (B16).
 
+The release puts a rule file `public_html/uploads/.htaccess` in this folder: nothing uploaded there can run as a program (B18, DEC-120). Files starting with a dot are hidden in File Manager: use **Settings > Show Hidden Files** to see it, and keep it when you replace or restore the folder.
+
 ### 2.5 Database
 1. cPanel > Databases > **MySQL Databases**: create a database (e.g. `CPUSER_masaki`) and a user with a strong password; add the user to the database with **All Privileges**.
 2. cPanel > **phpMyAdmin**: select the database > Import > `masaki-app/database/sql/schema.sql`, then Import > `masaki-app/database/sql/seed.sql` (download them from File Manager first, or upload them from the release). Character set: utf8mb4.
@@ -109,6 +111,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 | Fetch the TZS/USD rate from the Bank of Tanzania and recalculate converted prices | Daily 09:00; one retry at 12:00 only if the 09:00 try failed |
 | Delete agent applications rejected more than 1 month ago, with their photos (DEC-088) | Daily 03:00 |
 | Delete saved PDF brochures not downloaded for 30 days (DEC-118) | Daily 03:15 |
+| Anonymise enquiries Closed or Converted with no activity for 24 months; delete newsletter sign-ups not confirmed within 30 days (DEC-120) | Daily 03:30 |
 | Remove expired password-reset links and failed-email records older than 30 days | Weekly, Sunday 04:00 |
 | Send queued emails (tried 3 times, about 1, 5 and 15 minutes apart; then listed as failed) | Every run, last |
 
@@ -166,6 +169,20 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 | Database | Daily if possible, and before every update | Host backups if the plan includes them; otherwise phpMyAdmin Export |
 | `public_html/uploads` (photos, videos) | Weekly and before every update | cPanel Backup or zip download |
 | `.env` | After any change | Download and store safely; never in Git |
+
+### Restore drill (T-012; before go-live, then every 3 months)
+A backup only counts once it has been restored. This drill doesn't touch the live site.
+1. **Export:** phpMyAdmin > the site's database > **Export** > Quick > SQL > Go. Save the file. In File Manager, right-click `public_html/uploads` > **Compress** (Zip) and download it.
+2. **Make a test database:** cPanel > **MySQL Databases**: create `CPUSER_restore`, add your database user to it with All Privileges.
+3. **Restore:** phpMyAdmin > `CPUSER_restore` > **Import** > choose the exported file > Go. It should finish without errors.
+4. **Compare:** in both databases, open the SQL tab and run `SELECT COUNT(*) FROM properties; SELECT COUNT(*) FROM enquiries; SELECT COUNT(*) FROM users;`. The numbers must match. The table count on the left must match too.
+5. **Photos:** open the uploads zip on your computer and view a few photos from `properties/`.
+6. **Clean up:** delete `CPUSER_restore` in MySQL Databases, and delete the zip from the server if you made it there.
+7. Write the date and result in TASK_TRACKER (T-012).
+
+To restore for real after a problem (see also §4 Rolling back): import the export into the live database (or a new one and point `.env` `DB_DATABASE` at it), extract the uploads zip into `public_html/uploads`, then check the site.
+
+Rehearsed on 2026-11-27 on the developer's computer: a fresh database and uploads folder restored from the export ran the whole site (34 tables, matching counts, pages, photos, PDF brochure and staff sign-in).
 
 Watch disk space on the cPanel home page: videos are stored on the server (DEC-034) and the Basic plan has a limit.
 
