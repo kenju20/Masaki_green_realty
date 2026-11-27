@@ -24,13 +24,17 @@ Each release is one zip file, built on a development computer, plus SQL files:
 | `.env.example` | Settings template, with no real passwords |
 | `RELEASE_NOTES.md` | What changed and any special steps |
 
-Build steps on the development computer (done by the developer, not on the server):
-1. In `backend/`: `composer install --no-dev --optimize-autoloader` (Composer targets PHP 8.3, so the `vendor` folder runs on the server's PHP 8.5; Laravel 13 supports PHP 8.3–8.5).
-2. In the repo root: `npm ci` then `npm run build:release`. This builds the React site and copies it into the Laravel app: the page shell to `backend/resources/spa/index.html`, and the assets, icons, share image and `site.webmanifest` into `backend/public/` (F15). `robots.txt` and `sitemap.xml` are made by Laravel (B14): if an old `robots.txt` file is left in `public_html` from an earlier upload, delete it, or it hides Laravel's. It also pre-renders every public page (F16, DEC-027) into `backend/resources/spa/pages/`, and stops with a list of problems if any page lacks its heading or title. Laravel then serves the finished page for each public address (`/properties`, `/property/…`), the shell for other known addresses and for addresses with filters, and a 404 for unknown addresses.
-3. `masaki-app.zip` = the contents of `backend/` (with `vendor`), not the repo root and not the `plan/` folder.
-4. Export `schema.sql` and `seed.sql` with `bash database/sql/build-sql.sh` (local MariaDB 10.11), and write the upgrade file (`backend/database/sql/README.md`).
-5. **First installation only:** on a fresh local database (`php artisan migrate:fresh --seed`), run `php artisan listings:import-real --export=../release/real-listings` in `backend/`. It converts the 61 original photos (plan/assets/photos-original/) to WebP and writes `real-listings.sql` and an `uploads/properties/` folder (about 9 MB). Then run `php artisan insights:import-drafts --export=../release` for `insights-drafts.sql` (B13a), and `php artisan content:import-current --export=../release` for `content.sql` and `uploads/team/` (B13b). Ship them with the release; they are not committed to the repository.
-6. Do **not** include `.env`, `storage/logs/*`, cached config, `node_modules` or source maps.
+**Building a release (B20, DEC-122).** Everything above is made by one script and checked automatically:
+1. Set the version in `VERSION` (and `package.json`), update `CHANGELOG.md`, merge to `main`.
+2. Push a tag with the same number, e.g. `git tag v1.0.0 && git push origin v1.0.0`. GitHub Actions (`.github/workflows/release.yml`) then:
+   - runs `scripts/release.sh`: builds and pre-renders the website, copies the app (no tests, no test data), runs `composer install --no-dev --optimize-autoloader` (PHP 8.3 target, runs on 8.5), exports the one-time data files from a throw-away database, writes the release notes, **stops if anything secret or development-only is inside** (`.env`, an app key, passwords, logs, tests, test accounts, dev packages), and zips it all as `masaki-green-realty-v<version>.zip` with a `.sha256` checksum;
+   - install-tests the zip on PHP 8.5 and 8.3 with MariaDB 10.11 (`scripts/release-install-test.sh`): the cPanel layout, the database from the zip's `.sql` files, live settings, then the pages, listings, photos, brochure, robots, sitemap, security headers and a Super admin sign-in;
+   - publishes the **GitHub Release** "v<version>" with the zip and checksum, only if every check passed.
+3. Download the zip from the repository's **Releases** page and check the checksum if you like (`sha256sum -c`). Pull requests build and install-test the zip too, without publishing it.
+
+To build by hand on a development computer: `npm ci`, `composer install` in `backend/`, then `npm run release` (needs a throw-away local database, `RELEASE_DB`, default `mgr_release`). The zip lands in `build/`.
+
+**The app key (`APP_KEY`) is never in the zip or the repository.** For each install (staging and live) the developer makes a unique key and gives it to the installer privately (a private file, not Git, a ticket or a shared document). It goes into that install's `.env`. If it is ever exposed, make a new one: everyone gets signed out, nothing else is lost.
 
 ---
 
@@ -77,7 +81,7 @@ The release puts a rule file `public_html/uploads/.htaccess` in this folder: not
 ### 2.6 Settings file (.env)
 1. In `masaki-app`, copy `.env.example` to `.env` and edit it in File Manager:
    - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://masakigreenrealty.co.tz`
-   - `APP_KEY=` the key supplied with the release (generated on the build computer, unique per site, never shared)
+   - `APP_KEY=` the key the developer gives you privately for this install (unique per install; never in the zip, Git or a shared document)
    - `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from step 2.5
    - Mail: `MAIL_MAILER=smtp`, `MAIL_HOST=mail.masakigreenrealty.co.tz`, `MAIL_PORT=465`, `MAIL_SCHEME=smtps` (encrypted; use `smtp` only if the host gives port 587), `MAIL_USERNAME=info@masakigreenrealty.co.tz`, `MAIL_PASSWORD=` (type the mailbox password here on the server only), `MAIL_FROM_ADDRESS=info@masakigreenrealty.co.tz`, `MAIL_FROM_NAME="Masaki Green Realty"`. Check host and port in cPanel > Email Accounts > Connect Devices. Routing addresses are in docs/BRAND_AND_CONTACTS.md §5
    - `QUEUE_CONNECTION=database`
@@ -144,6 +148,14 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
    - [ ] `APP_DEBUG` is false (an error page shows no code details)
 
 ---
+
+### 2.10 The test install first (staging)
+Before the live site, install the same zip once on **`https://staging.masakigreenrealty.co.tz`** (DEC-122), then run the manual test in `plan/docs/TEST_PLAN.md` §3.
+1. cPanel > **Domains** (or Subdomains): create `staging.masakigreenrealty.co.tz` with its own folder, e.g. `/home/CPUSER/staging.masakigreenrealty.co.tz`. Make sure SSL covers it (§2.7).
+2. Do §2.1 to §2.9 with these differences: the app goes in `/home/CPUSER/masaki-staging` (so `index.php` points at `../masaki-staging/...`), the website files go in the subdomain's folder, and it gets **its own database** (e.g. `CPUSER_staging`) and its own `APP_KEY`.
+3. In its `.env`: `APP_ENV=staging` (search engines are kept out: `robots.txt` says `Disallow: /`), `APP_URL` and `UPLOADS_URL` with the staging address, `UPLOADS_PATH` = the subdomain folder + `/uploads`, `SANCTUM_STATEFUL_DOMAINS=staging.masakigreenrealty.co.tz`. Mail settings as for live (emails are real: use your own test addresses).
+4. A cron line for staging is optional (the site works without cron, §2.8).
+5. When the live site is up and checked, delete the subdomain, its folders and its database.
 
 ## 3. Updating to a new release
 

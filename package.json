@@ -1,7 +1,7 @@
 {
   "name": "app",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "e2e:prepare": "bash scripts/e2e-prepare.sh",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "release": "bash scripts/release.sh"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
