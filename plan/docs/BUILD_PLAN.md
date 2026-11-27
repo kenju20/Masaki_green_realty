@@ -68,8 +68,8 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B13c Site settings: contacts and social links (Super admin; DEC-110, DEC-113), plus the Clear cache button.
 - [x] F26a **Insights, FAQ, legal pages and team** read from the backend (DEC-098, DEC-114).
 - [x] F26b **Company details and social icons** read from the backend across the site (DEC-113, DEC-114, DEC-115).
-- [r] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054); also search-engine HTML for Insights articles, FAQ and the legal pages, no longer pre-built since F26a (DEC-114, K-028). Built: Laravel page tags and structured data, readable pages, sold/rented "don't index", archived/deleted "gone" (410) with similar listings, sitemap, robots by environment, advisory checklist (DEC-116).
-- [ ] B15 Admin and agent dashboards as Laravel pages (DEC-065).
+- [x] B14 SEO: server-rendered property pages, structured data, share images, `sitemap.xml`, `robots.txt` (DEC-031, DEC-054); also search-engine HTML for Insights articles, FAQ and the legal pages, no longer pre-built since F26a (DEC-114, K-028). Built: Laravel page tags and structured data, readable pages, sold/rented "don't index", archived/deleted "gone" (410) with similar listings, sitemap, robots by environment, advisory checklist (DEC-116).
+- [r] B15 Admin and agent dashboards as Laravel pages (DEC-065). Built: admin and agent home pages, Users and Activity log (Super admin), My profile and password, agents edit their own details (DEC-117).
 - [ ] B16 PDF brochures.
 - [ ] B17 API notes for the frontend.
 - [ ] B18 Security and privacy (PDPA 2022, consent, rate limits).

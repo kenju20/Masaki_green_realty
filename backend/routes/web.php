@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AgentApplicationController;
 use App\Http\Controllers\Admin\AgentController;
 use App\Http\Controllers\Admin\EmailTestController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\LegalPageController;
 use App\Http\Controllers\Admin\NewsletterController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ExchangeRateController;
 use App\Http\Controllers\Admin\ListingController as AdminListingController;
 use App\Http\Controllers\Admin\ListsController;
@@ -17,14 +19,16 @@ use App\Http\Controllers\Auth\StaffAuthController;
 use App\Http\Controllers\ListingMediaController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SpaController;
+use App\Http\Controllers\Staff\DashboardController;
 use App\Http\Controllers\Staff\EnquiryController;
+use App\Http\Controllers\Staff\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Public pages are the React site, served by the fallback route at the end (F15).
 // Health check: GET /up (bootstrap/app.php).
 
 // Staff sign-in (DEC-065, DEC-083): Super admins and Admins at /admin, agents at /agent.
-// Dashboards are placeholders until B15.
+// Home pages, My profile and password for both areas (B15, DEC-117).
 foreach (['admin' => 'role:super_admin,admin', 'agent' => 'role:agent'] as $area => $roleMiddleware) {
     Route::prefix($area)->name($area.'.')->group(function () use ($area, $roleMiddleware) {
         Route::middleware('guest')->group(function () use ($area) {
@@ -35,7 +39,13 @@ foreach (['admin' => 'role:super_admin,admin', 'agent' => 'role:agent'] as $area
                 ->middleware('throttle:6,1,staff-forgot')->name('password.email');
         });
         Route::middleware(['auth', $roleMiddleware])->group(function () use ($area) {
-            Route::get('/', [StaffAuthController::class, 'dashboard'])->defaults('area', $area)->name('dashboard');
+            Route::get('/', [DashboardController::class, $area])->name('dashboard');
+            Route::get('profile', [ProfileController::class, 'edit'])->defaults('area', $area)->name('profile');
+            Route::put('profile/password', [ProfileController::class, 'password'])->defaults('area', $area)
+                ->middleware('throttle:6,1,staff-password')->name('profile.password');
+            if ($area === 'agent') {
+                Route::put('profile/details', [ProfileController::class, 'details'])->defaults('area', $area)->name('profile.details');
+            }
             Route::post('logout', [StaffAuthController::class, 'logout'])->defaults('area', $area)->name('logout');
         });
     });
@@ -54,6 +64,7 @@ Route::prefix('admin/agents')->name('admin.agents.')
         Route::get('/', [AgentController::class, 'index'])->name('index');
         Route::get('{agent}', [AgentController::class, 'show'])->whereNumber('agent')->name('show');
         Route::post('{agent}/display', [AgentController::class, 'updateDisplay'])->whereNumber('agent')->name('display');
+        Route::put('{agent}/details', [AgentController::class, 'updateDetails'])->whereNumber('agent')->name('details');
         Route::post('{agent}/suspend', [AgentController::class, 'suspend'])->whereNumber('agent')->name('suspend');
         Route::post('{agent}/reactivate', [AgentController::class, 'reactivate'])->whereNumber('agent')->name('reactivate');
     });
@@ -147,6 +158,17 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         Route::put('/', [SettingsController::class, 'update'])->name('update');
         Route::post('clear-cache', [SettingsController::class, 'clearCache'])->name('clear-cache');
     });
+    // Staff accounts and the activity log (B15, DEC-028, DEC-117): Super admin only
+    Route::prefix('users')->name('admin.users.')->middleware('can:manage-admin-users')->whereNumber('user')->group(function () {
+        Route::get('/', [UserController::class, 'index'])->name('index');
+        Route::post('/', [UserController::class, 'store'])->middleware('throttle:20,60,staff-invite')->name('store');
+        Route::post('{user}/role', [UserController::class, 'role'])->name('role');
+        Route::post('{user}/suspend', [UserController::class, 'suspend'])->name('suspend');
+        Route::post('{user}/reactivate', [UserController::class, 'reactivate'])->name('reactivate');
+        Route::post('{user}/resend', [UserController::class, 'resend'])->middleware('throttle:10,60,staff-invite-resend')->name('resend');
+    });
+    Route::get('activity', [ActivityController::class, 'index'])->middleware('can:manage-admin-users')->name('admin.activity.index');
+
     // Legal pages (B13b, DEC-112): Super admin only
     Route::prefix('legal')->name('admin.legal.')->middleware('can:manage-settings')->where(['key' => 'privacy|terms|cookies'])->group(function () {
         Route::get('/', [LegalPageController::class, 'index'])->name('index');

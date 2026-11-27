@@ -74,11 +74,14 @@ class AgentAdminTest extends TestCase
     {
         $a = $this->application();
         $this->get('/admin/agents/applications')->assertRedirect(route('admin.login'));
-        foreach ([$this->user('agent'), $this->user('client'), $this->user('admin', 'suspended')] as $user) {
+        foreach ([$this->user('agent'), $this->user('client')] as $user) {
             $this->actingAs($user)->get('/admin/agents/applications')->assertForbidden();
             $this->post('/admin/agents/applications/'.$a->id.'/approve')->assertForbidden();
             $this->get('/admin/agents')->assertForbidden();
         }
+        // suspended: signed out and sent to the sign-in page (B15)
+        $this->actingAs($this->user('admin', 'suspended'))->post('/admin/agents/applications/'.$a->id.'/approve')->assertRedirect(route('admin.login'));
+        $this->assertGuest();
         $this->assertSame('submitted', $a->fresh()->status);
         $this->assertDatabaseMissing('users', ['email' => 'amina@example.test']);
     }
@@ -225,7 +228,8 @@ class AgentAdminTest extends TestCase
         $agent = $this->approvedAgent();
         $this->actingAs($agent)->get('/agent')->assertOk();
         $agent->forceFill(['status' => 'suspended'])->save();
-        $this->actingAs($agent->fresh())->get('/agent')->assertForbidden();
+        $this->actingAs($agent->fresh())->get('/agent')->assertRedirect(route('agent.login')); // signed out (B15)
+        $this->assertGuest();
     }
 
     public function test_only_agents_can_be_managed_on_the_agent_pages(): void

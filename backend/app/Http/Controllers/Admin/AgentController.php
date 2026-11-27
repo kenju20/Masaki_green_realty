@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AgentDisplaySetting;
 use App\Models\User;
 use App\Support\ActivityLog;
+use App\Support\AgentDetails;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -45,6 +46,15 @@ class AgentController extends Controller
     }
 
     /** Suspended agents can't sign in; their listings are hidden, not deleted (enforced with listings, B5). */
+    /** Admins edit an agent's public details (B15, DEC-117). */
+    public function updateDetails(Request $request, User $agent): RedirectResponse
+    {
+        abort_unless($agent->isAgent(), 404);
+        AgentDetails::update($request, $agent, $request->user());
+
+        return back()->with('status', 'Agent details saved. The changes are on the website now.');
+    }
+
     public function suspend(Request $request, User $agent): RedirectResponse
     {
         return $this->setStatus($request, $agent, 'suspended', 'Agent suspended. They can no longer sign in, and their listings will be hidden.');

@@ -129,9 +129,9 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] Rule for sold / rented / archived property pages: sold and rented stay online, not indexed, out of the sitemap; archived or deleted answer "gone" (410) with similar listings (DEC-116)
 
 ## 15. Admin and agent dashboards
-- [ ] Built as Laravel server pages (DEC-065), same brand look as the public site
-- [ ] Admin: overview, approvals (agents, listings), properties, enquiries, content, blog, users (Super admin), settings, activity log, cache clear button
-- [ ] Agent: overview, my listings, media, listing status and comments, my leads, my profile
+- [x] Built as Laravel server pages (DEC-065), same brand look as the public site; one menu on every page, My profile in the top bar — B15
+- [x] Admin: overview (items waiting, recent work, site health and disk space for the Super admin), approvals (agents, listings), properties, enquiries, content, blog, users (Super admin), settings, activity log (Super admin), cache clear button (DEC-117)
+- [x] Agent: overview, my listings, media, listing status and comments, my leads, my profile (own public details and password) (DEC-117)
 
 ## 16. PDF brochures
 - [ ] Branded, print-friendly PDF generated from the property record (DEC-010), using the logo set (DEC-037)

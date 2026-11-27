@@ -9,10 +9,12 @@
     <link rel="stylesheet" href="{{ asset('css/staff.css') }}">
 </head>
 <body>
-    {{-- Simple agent pages until the full dashboard (B15) --}}
     <header class="topbar">
         <strong>Masaki Green Realty · Agent</strong>
-        <form method="POST" action="{{ route('agent.logout') }}">@csrf<button type="submit">Sign out</button></form>
+        <div class="topbar-right">
+            <a href="{{ route('agent.profile') }}" @class(['on' => request()->routeIs('agent.profile')])>{{ auth()->user()->name }} · My profile</a>
+            <form method="POST" action="{{ route('agent.logout') }}">@csrf<button type="submit">Sign out</button></form>
+        </div>
     </header>
     <nav class="subnav" aria-label="Agent">
         <a href="{{ route('agent.dashboard') }}" @class(['on' => request()->routeIs('agent.dashboard')])>Dashboard</a>

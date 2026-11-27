@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (B14 SEO — in review)
+## 2026-11-27 (B15 dashboards — in review)
+- B14 merged into main (PR #44).
+- Recorded DEC-117 (dashboards, My profile, agents edit their own details, staff accounts and activity log for the Super admin; approved with "ALL THREE CHOICES I CHOOSE A" and "GO").
+- Built B15 on branch `section/e-b15-dashboards`: `Staff\DashboardController` and `DashboardStats` (admin and agent home pages), `Admin\UserController` and `StaffInvite` email (Users), `Admin\ActivityController` and `ActivityLabels` (Activity log in plain English), `Staff\ProfileController` and `AgentDetails` (My profile; the same details form on the admin agent page); the old placeholder dashboard removed. A suspended account is signed out on its next click (`EnsureRole`), and a changed password signs out other devices (Laravel's `AuthenticateSession` on web pages); both work with the file sessions used on the server.
+- Tests: 275 Laravel tests passing (16 new in `DashboardTest`; 5 older tests now expect the sign-out redirect instead of a 403 for suspended accounts; test sign-ins start with a clean session check); lint 0 warnings; browser check on desktop and phone: both home pages, Users (invite), Activity log, My profile, suspending a signed-in Admin, and a password change signing out a second device. Screenshots: `plan/docs/build-evidence/b15/`.
+- Docs: DECISIONS, BUILD_PLAN, BACKEND_CHECKLIST §15, PROGRESS, MASTER_CHECKLIST, DEPLOYMENT §2.9, backend README.
+
+## 2026-11-27 (B14 SEO — merged)
 - F26b merged into main (PR #43).
 - Recorded DEC-116 (SEO tags and structured data, readable pages, sold/rented/archived rule, sitemap, robots by environment, advisory checklist; approved with "BOTH CHOICES A" and "GO").
 - Built B14 on branch `section/e-b14-seo`: `App\Support\Seo\Seo` and `SeoPage` (tags, JSON-LD and readable HTML for property pages, Insights, articles, FAQ and legal pages); `SpaController::applySeo()`; `SeoController` for `/sitemap.xml` and `/robots.txt` (the static `robots.txt` files removed); the listings API answers 410 with similar listings for archived/deleted listings and the property page shows "This property is no longer listed"; `SeoCheck` checklist on the admin listing and article pages; React replaces the readable page on load (`src/main.jsx`); the GET helper keeps error details (`src/lib/api.js`).

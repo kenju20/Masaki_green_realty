@@ -9,10 +9,12 @@
     <link rel="stylesheet" href="{{ asset('css/staff.css') }}">
 </head>
 <body>
-    {{-- Simple admin pages until the full dashboard (B15) --}}
     <header class="topbar">
         <strong>Masaki Green Realty · Admin</strong>
-        <form method="POST" action="{{ route('admin.logout') }}">@csrf<button type="submit">Sign out</button></form>
+        <div class="topbar-right">
+            <a href="{{ route('admin.profile') }}" @class(['on' => request()->routeIs('admin.profile')])>{{ auth()->user()->name }} · My profile</a>
+            <form method="POST" action="{{ route('admin.logout') }}">@csrf<button type="submit">Sign out</button></form>
+        </div>
     </header>
     <nav class="subnav" aria-label="Admin">
         <a href="{{ route('admin.dashboard') }}" @class(['on' => request()->routeIs('admin.dashboard')])>Dashboard</a>
@@ -34,6 +36,10 @@
             <a href="{{ route('admin.newsletter.index') }}" @class(['on' => request()->routeIs('admin.newsletter.*')])>Newsletter</a>
             <a href="{{ route('admin.legal.index') }}" @class(['on' => request()->routeIs('admin.legal.*')])>Legal pages</a>
             <a href="{{ route('admin.settings.edit') }}" @class(['on' => request()->routeIs('admin.settings.*')])>Settings</a>
+        @endcan
+        @can('manage-admin-users')
+            <a href="{{ route('admin.users.index') }}" @class(['on' => request()->routeIs('admin.users.*')])>Users</a>
+            <a href="{{ route('admin.activity.index') }}" @class(['on' => request()->routeIs('admin.activity.*')])>Activity log</a>
         @endcan
     </nav>
     <main class="page wide">

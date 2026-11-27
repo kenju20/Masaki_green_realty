@@ -208,7 +208,8 @@ class EnquiryTest extends TestCase
     {
         $suspended = $this->user('agent', 'suspended');
         $e = $this->lead(['agent_id' => $suspended->id]);
-        $this->actingAs($suspended)->get('/agent/enquiries')->assertForbidden();
+        $this->actingAs($suspended)->get('/agent/enquiries')->assertRedirect(route('agent.login')); // signed out (B15)
+        $this->assertGuest();
         $this->flushSession();
         $client = $this->user('client');
         $this->actingAs($client)->get('/agent/enquiries')->assertForbidden();

@@ -190,3 +190,19 @@ The repository is public. Passwords and keys go only into `.env` on the server. 
 - `app/Support/Seo/SeoCheck.php`: the advisory checklist and score on `/admin/listings/{id}/edit` and `/admin/insights/{id}/edit` (based on the saved version; never blocks).
 - Tests: `tests/Feature/SeoTest.php`.
 
+## Dashboards (B15, DEC-117)
+
+| Page | Address | Who |
+| --- | --- | --- |
+| Admin home: items waiting, recent work on listings and content; site health and disk space (Super admin) | `/admin` | Super admin, Admin |
+| Staff accounts: invite by email, change role, suspend, reactivate, send invitation again | `/admin/users` | Super admin |
+| Activity log, filters by person, type and date | `/admin/activity` | Super admin |
+| Edit an agent's public details | `/admin/agents/{id}` | Super admin, Admin |
+| Agent home: listing counts, sent-back listings, leads | `/agent` | Agents |
+| My profile: password (all staff), public details (agents) | `/admin/profile`, `/agent/profile` | Signed-in staff |
+
+- Numbers: `app/Support/DashboardStats.php`. Action names: `app/Support/ActivityLabels.php` (add a label when adding a new `ActivityLog::record` action; unknown ones get a readable fallback).
+- Rules: nobody changes or suspends themselves; at least one active Super admin always remains. Suspended staff are signed out on their next click (`EnsureRole`); a changed password signs out other devices (`AuthenticateSession` in the web group, `bootstrap/app.php`). Both work with file sessions.
+- Agent photos: replacing a photo deletes the old file unless the agent's application still uses it. The profile address (slug) never changes.
+- Tests: `tests/Feature/DashboardTest.php`.
+

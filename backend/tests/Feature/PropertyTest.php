@@ -308,9 +308,10 @@ class PropertyTest extends TestCase
             $this->post("/admin/listings/{$p->id}/approve")->assertForbidden();
             $this->get('/admin/lists/categories')->assertForbidden();
         }
-        foreach ([$this->user('client'), $this->user('admin'), $this->user('agent', 'suspended')] as $u) {
+        foreach ([$this->user('client'), $this->user('admin')] as $u) {
             $this->actingAs($u)->get('/agent/listings')->assertForbidden();
         }
+        $this->actingAs($this->user('agent', 'suspended'))->get('/agent/listings')->assertRedirect(route('agent.login')); // signed out (B15)
         $this->actingAs($this->user('admin'))->get('/admin/listings?status=draft')->assertOk()->assertSee($p->reference);
     }
 
