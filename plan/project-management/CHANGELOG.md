@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (B16 PDF brochures — in review)
+## 2026-11-27 (B17 API notes — in review)
+- B16 merged into main (PR #46).
+- Recorded DEC-119 (API notes and one plain-words error shape; English messages for now; approved with "i pick A and go").
+- Built B17 on branch `section/e-b17-api-notes`: `plan/docs/API.md` (basics, sign-in with Sanctum cookies, languages, prices, errors, all 33 addresses with who, limits and the page that uses each, listing search parameters); `App\Exceptions\ApiErrors` registered in `bootstrap/app.php` with messages in `backend/lang/en/api.php`; `src/lib/api.js` shows the server's message for failed loads.
+- Tests: 296 Laravel tests passing (9 new in `ApiErrorsTest`, including a check that API.md lists exactly the routes); lint 0 warnings; release build; browser check: the unsubscribe page shows the server's message for a bad link. Screenshot: `plan/docs/build-evidence/b17/`.
+- Docs: DECISIONS, BUILD_PLAN, BACKEND_CHECKLIST §17, PROGRESS, MASTER_CHECKLIST, backend README.
+
+## 2026-11-27 (B16 PDF brochures — merged)
 - B15 merged into main (PR #45).
 - Recorded DEC-118 (server-made PDF brochures with dompdf for every listing visitors can open; approved with "BOTH CHOICES I PICK A,go").
 - Built B16 on branch `section/e-b16-brochures`: added `dompdf/dompdf` 3.1.6 (LGPL-2.1); `App\Support\Brochure` (content, saved copies with a content fingerprint, photos cropped and embedded as JPEG), `BrochureController` at `/property/{slug}/brochure.pdf` (404 drafts, 410 removed listings, 20 per minute per visitor), layout `resources/views/brochure/property.blade.php` with a PNG copy of the logo, `brochures:clean` (daily 03:15, and in the no-cron fallback). The property page's two brochure buttons now download the PDF; the browser-made preview and its styles are removed.

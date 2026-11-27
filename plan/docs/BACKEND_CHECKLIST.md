@@ -138,10 +138,10 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] Price, currency and price display option shown correctly: both currencies with the rate note, "From", "/ month", "Price on request" with no amount
 
 ## 17. API for the React frontend
-- [ ] Endpoint list matched to the existing frontend (after repo access)
-- [ ] Consistent JSON errors and validation messages (both languages)
+- [x] Endpoint list matched to the existing frontend: 26 of 33 addresses used by the website, 7 kept for later (plan/docs/API.md, B17)
+- [x] Consistent JSON errors and validation messages: one plain-words shape (DEC-119); English now, Swahili file added when Swahili is switched on (DEC-107)
 - [x] Login sessions for the frontend (Laravel Sanctum, same domain) — installed and approved in B3 (DEC-083)
-- [ ] API notes in docs for the frontend
+- [x] API notes in docs for the frontend: plan/docs/API.md, checked by a test
 
 ## 18. Security and privacy
 - [ ] Input validation, CSRF, rate limits on forms and login, upload checks
