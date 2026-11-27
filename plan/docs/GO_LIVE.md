@@ -20,7 +20,8 @@ Who: **K** = Kennedy (for the owner), **I** = the installer (whoever has cPanel 
 
 | ✓ | Item | Who | Ref |
 | --- | --- | --- | --- |
-| ☐ | Download `masaki-green-realty-v1.0.0.zip` from the GitHub Release (the release workflow has already install-tested it on PHP 8.5) | I | DEPLOYMENT §1 |
+| ☐ | Publish Release **v1.0.0** on GitHub's website (Releases > Draft a new release > tag `v1.0.0` on main > Publish); about 5 minutes later the zip appears on it | K | DEPLOYMENT §1, DEC-123 |
+| ☐ | Download `masaki-green-realty-v1.0.0.zip` from that Release (the release workflow has already install-tested it on PHP 8.5) | I | DEPLOYMENT §1 |
 | ☐ | Ask the developer for the staging `APP_KEY` (private file) | I / D | DEPLOYMENT §1 |
 | ☐ | Install on `staging.masakigreenrealty.co.tz` with its own database and `APP_ENV=staging` | I | DEPLOYMENT §2.10 |
 | ☐ | Run the whole manual test, TEST_PLAN §3, on a computer and a phone; send the developer any line that doesn't match | I / K | TEST_PLAN §3 |
