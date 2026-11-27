@@ -61,7 +61,7 @@ Why: the app's code, `.env` and database settings stay outside `public_html`, so
 In File Manager, set **755** on `masaki-app/storage` and `masaki-app/bootstrap/cache` (and their subfolders). If uploads fail, try **775**.
 
 ### 2.4 Uploaded photos and videos
-There is no SSH, so `php artisan storage:link` can't be run. Instead, the app saves public uploads straight into `public_html/uploads` (photos, videos, brochures), through the `uploads` disk (B1). Create that folder with permission 755, and set `UPLOADS_PATH=/home/CPUSER/public_html/uploads` in `.env` (§2.6) so the cron jobs use the same folder. Back this folder up: it holds all property media.
+There is no SSH, so `php artisan storage:link` can't be run. Instead, the app saves public uploads straight into `public_html/uploads` (photos, videos), through the `uploads` disk (B1). Create that folder with permission 755, and set `UPLOADS_PATH=/home/CPUSER/public_html/uploads` in `.env` (§2.6) so the cron jobs use the same folder. Back this folder up: it holds all property media. PDF brochures are saved in `masaki-app/storage/app/brochures` instead; they are made again automatically when needed, so they need no backup (B16).
 
 ### 2.5 Database
 1. cPanel > Databases > **MySQL Databases**: create a database (e.g. `CPUSER_masaki`) and a user with a strong password; add the user to the database with **All Privileges**.
@@ -108,6 +108,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 | Record that cron ran (shown on Super admin > Email) | Every run |
 | Fetch the TZS/USD rate from the Bank of Tanzania and recalculate converted prices | Daily 09:00; one retry at 12:00 only if the 09:00 try failed |
 | Delete agent applications rejected more than 1 month ago, with their photos (DEC-088) | Daily 03:00 |
+| Delete saved PDF brochures not downloaded for 30 days (DEC-118) | Daily 03:15 |
 | Remove expired password-reset links and failed-email records older than 30 days | Weekly, Sunday 04:00 |
 | Send queued emails (tried 3 times, about 1, 5 and 15 minutes apart; then listed as failed) | Every run, last |
 
@@ -127,7 +128,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 3. Run this checklist:
    - [ ] Home, listings, a property page, blog, contact, FAQ and legal pages load over https
    - [ ] View page source of a property page: title, description and price are in the HTML (DEC-031)
-   - [ ] Search, filters, comparison and PDF brochure work
+   - [ ] Search, filters, comparison and PDF brochure work: on a property page, **Brochure (PDF)** downloads `MGR-XXXX-brochure.pdf` with photos, both prices and the company details (DEC-118). If it fails, check that the PHP extensions gd, mbstring and dom are on (cPanel > Select PHP Version)
    - [ ] Super admin > Email > **Send test email** arrives (§2.6 step 3)
    - [ ] Enquiry form sends an email to the right mailbox (and a confirmation to the visitor) and appears in Admin > **Enquiries** (`/admin/enquiries`); an enquiry on an agent's listing also appears in that agent's **My leads**, without the visitor's phone or email (DEC-104)
    - [ ] Agent application, admin approval, agent listing, admin listing approval all work
@@ -163,7 +164,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 | What | How often | How |
 | --- | --- | --- |
 | Database | Daily if possible, and before every update | Host backups if the plan includes them; otherwise phpMyAdmin Export |
-| `public_html/uploads` (photos, videos, brochures) | Weekly and before every update | cPanel Backup or zip download |
+| `public_html/uploads` (photos, videos) | Weekly and before every update | cPanel Backup or zip download |
 | `.env` | After any change | Download and store safely; never in Git |
 
 Watch disk space on the cPanel home page: videos are stored on the server (DEC-034) and the Basic plan has a limit.

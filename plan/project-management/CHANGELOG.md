@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (B15 dashboards — in review)
+## 2026-11-27 (B16 PDF brochures — in review)
+- B15 merged into main (PR #45).
+- Recorded DEC-118 (server-made PDF brochures with dompdf for every listing visitors can open; approved with "BOTH CHOICES I PICK A,go").
+- Built B16 on branch `section/e-b16-brochures`: added `dompdf/dompdf` 3.1.6 (LGPL-2.1); `App\Support\Brochure` (content, saved copies with a content fingerprint, photos cropped and embedded as JPEG), `BrochureController` at `/property/{slug}/brochure.pdf` (404 drafts, 410 removed listings, 20 per minute per visitor), layout `resources/views/brochure/property.blade.php` with a PNG copy of the logo, `brochures:clean` (daily 03:15, and in the no-cron fallback). The property page's two brochure buttons now download the PDF; the browser-made preview and its styles are removed.
+- Tests: 287 Laravel tests passing (12 new in `BrochureTest`); lint 0 warnings; release build; browser check: the download on desktop and phone, and rendered pages of three brochures (rental with both currencies, "From" price, "Price on request"). Screenshots: `plan/docs/build-evidence/b16/`.
+- Docs: DECISIONS, BUILD_PLAN, BACKEND_CHECKLIST §16, PROGRESS, MASTER_CHECKLIST, DEPLOYMENT (§2.4 storage, §2.8 cron table, backups), backend README.
+
+## 2026-11-27 (B15 dashboards — merged)
 - B14 merged into main (PR #44).
 - Recorded DEC-117 (dashboards, My profile, agents edit their own details, staff accounts and activity log for the Super admin; approved with "ALL THREE CHOICES I CHOOSE A" and "GO").
 - Built B15 on branch `section/e-b15-dashboards`: `Staff\DashboardController` and `DashboardStats` (admin and agent home pages), `Admin\UserController` and `StaffInvite` email (Users), `Admin\ActivityController` and `ActivityLabels` (Activity log in plain English), `Staff\ProfileController` and `AgentDetails` (My profile; the same details form on the admin agent page); the old placeholder dashboard removed. A suspended account is signed out on its next click (`EnsureRole`), and a changed password signs out other devices (Laravel's `AuthenticateSession` on web pages); both work with the file sessions used on the server.

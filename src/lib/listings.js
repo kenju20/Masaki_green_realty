@@ -16,6 +16,7 @@ export function toListing(c) {
     ref: c.reference,
     slug: c.slug,
     title: c.title,
+    locale: c.locale ?? 'en', // language of the text (B9); the brochure uses the same
     category: c.category?.name,
     categorySlug: c.category?.slug,
     tx: c.transaction,
