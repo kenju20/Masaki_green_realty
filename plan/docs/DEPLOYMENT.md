@@ -1,6 +1,6 @@
 # Deployment Guide — Masaki Green Realty
 
-Status: draft, updated 2026-11-26 for B1 (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
+Status: draft, updated 2026-11-26 for B1; extract steps in §2.2, §2.10 and §3 corrected 2026-11-27 (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
 Applies to: Basic shared cPanel hosting, PHP 8.5, MariaDB 10.11, Apache 2.4. No SSH, no Composer, no FFmpeg (docs/HOSTING.md).
 Decisions: DEC-013, DEC-022, DEC-025, DEC-026, DEC-027, DEC-031, DEC-034.
 
@@ -54,14 +54,15 @@ To build by hand on a development computer: `npm ci`, `composer install` in `bac
    - `max_execution_time = 120`
 
 ### 2.2 Upload the app (outside the public folder)
-1. cPanel > **File Manager**: create the folder `/home/CPUSER/masaki-app`.
-2. Upload `masaki-app.zip` into it and **Extract**.
-3. Copy everything inside `/home/CPUSER/masaki-app/public` into `/home/CPUSER/public_html`.
-4. Edit `/home/CPUSER/public_html/index.php` so its paths point at the app (three lines change: `storage`, `vendor`, `bootstrap`):
+1. On your computer, unzip the release `masaki-green-realty-v<version>.zip`. Inside it are `masaki-app.zip`, the `sql/` folder and the `uploads/` folder.
+2. cPanel > **File Manager** > **Settings** > tick **Show Hidden Files (dotfiles)**. The app has `.htaccess` files (page addresses, HTTPS, and the `uploads` safety rule) that are hidden otherwise.
+3. Open your home folder `/home/CPUSER` (not `public_html`). Upload `masaki-app.zip` there and **Extract** it there. Do **not** create a `masaki-app` folder first: the zip already contains the folder `masaki-app/`, so extracting inside a folder of that name gives `masaki-app/masaki-app` and the site won't start. Check: `/home/CPUSER/masaki-app/artisan` and `/home/CPUSER/masaki-app/vendor` exist. Delete the zip afterwards.
+4. Copy everything inside `/home/CPUSER/masaki-app/public`, including `.htaccess`, into `/home/CPUSER/public_html`.
+5. Edit `/home/CPUSER/public_html/index.php` so its paths point at the app (three lines change: `storage`, `vendor`, `bootstrap`):
    - `if (file_exists($maintenance = __DIR__.'/../masaki-app/storage/framework/maintenance.php')) {`
    - `require __DIR__.'/../masaki-app/vendor/autoload.php';`
    - `$app = require_once __DIR__.'/../masaki-app/bootstrap/app.php';`
-5. Leave the line `$app->usePublicPath(__DIR__);` in `index.php` as it is: it makes `public_html` Laravel's public folder (B1). Do not delete it.
+6. Leave the line `$app->usePublicPath(__DIR__);` in `index.php` as it is: it makes `public_html` Laravel's public folder (B1). Do not delete it.
 
 Why: the app's code, `.env` and database settings stay outside `public_html`, so they can't be opened from a browser.
 
@@ -156,7 +157,7 @@ What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-
 ### 2.10 The test install first (staging)
 Before the live site, install the same zip once on **`https://staging.masakigreenrealty.co.tz`** (DEC-122), then run the manual test in `plan/docs/TEST_PLAN.md` §3.
 1. cPanel > **Domains** (or Subdomains): create `staging.masakigreenrealty.co.tz` with its own folder, e.g. `/home/CPUSER/staging.masakigreenrealty.co.tz`. Make sure SSL covers it (§2.7).
-2. Do §2.1 to §2.9 with these differences: the app goes in `/home/CPUSER/masaki-staging` (so `index.php` points at `../masaki-staging/...`), the website files go in the subdomain's folder, and it gets **its own database** (e.g. `CPUSER_staging`) and its own `APP_KEY`.
+2. Do §2.1 to §2.9 with these differences: the app goes in `/home/CPUSER/masaki-staging` (extract `masaki-app.zip` in `/home/CPUSER` as in §2.2, then rename the new `masaki-app` folder to `masaki-staging` before installing the live site; `index.php` then points at `../masaki-staging/...`), the website files go in the subdomain's folder, and it gets **its own database** (e.g. `CPUSER_staging`) and its own `APP_KEY`.
 3. In its `.env`: `APP_ENV=staging` (search engines are kept out: `robots.txt` says `Disallow: /`), `APP_URL` and `UPLOADS_URL` with the staging address, `UPLOADS_PATH` = the subdomain folder + `/uploads`, `SANCTUM_STATEFUL_DOMAINS=staging.masakigreenrealty.co.tz`. Mail settings as for live (emails are real: use your own test addresses).
 4. A cron line for staging is optional (the site works without cron, §2.8).
 5. When the live site is up and checked, delete the subdomain, its folders and its database.
@@ -164,7 +165,7 @@ Before the live site, install the same zip once on **`https://staging.masakigree
 ## 3. Updating to a new release
 
 1. **Back up first:** cPanel > Files > **Backup** (home folder + database), or at least phpMyAdmin > Export of the database and a zip of `public_html/uploads`.
-2. Upload the new `masaki-app.zip` to a new folder, e.g. `/home/CPUSER/masaki-app-new`, and extract it.
+2. Create an empty folder, e.g. `/home/CPUSER/release-new`, upload the new `masaki-app.zip` into it and extract it there. The zip contains its own `masaki-app/` folder, so the result is `/home/CPUSER/release-new/masaki-app`. Move that folder to `/home/CPUSER` and rename it `masaki-app-new` (it can't be extracted straight into `/home/CPUSER`, because the live `masaki-app` is there). Delete the empty `release-new` folder.
 3. Copy the existing `.env` from `masaki-app` into `masaki-app-new`.
 4. In phpMyAdmin, import **only** `upgrade-<version>.sql`. A database installed before F24 also needs `upgrade-f24-newsletter.sql` once (newsletter double opt-in), one installed before B13a needs `upgrade-b13a-insights.sql` once (then `insights-drafts.sql`), and one installed before B13b needs `upgrade-b13b-content.sql` once (then `content.sql` and the team photos), in that order; a first installation from the current `schema.sql` doesn't.
 5. Rename `masaki-app` to `masaki-app-old`, then `masaki-app-new` to `masaki-app`.
