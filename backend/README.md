@@ -153,7 +153,7 @@ Read-only, public listings only (`Property::public()`), 120 requests a minute pe
 
 ## Scheduled jobs (B12, DEC-106)
 
-- Schedule in `routes/console.php`: heartbeat (`App\Support\CronStatus`), `rates:fetch` 09:00 and `rates:fetch --retry` 12:00 EAT, `applications:clean` 03:00 (rejected > 1 month, DEC-088), weekly `auth:clear-resets` and `queue:prune-failed --hours=720`, and `queue:work --stop-when-empty` last on every run. One cPanel cron line every 5 minutes (DEPLOYMENT.md §2.8).
+- Schedule in `routes/console.php`: heartbeat (`App\Support\CronStatus`), `rates:fetch` 09:00 and `rates:fetch --retry` 12:00 EAT, `applications:clean` 03:00 (rejected > 1 month, DEC-088), `brochures:clean` 03:15 (B16), weekly `auth:clear-resets` and `queue:prune-failed --hours=720`, and `queue:work --stop-when-empty` last on every run. One cPanel cron line every 5 minutes (DEPLOYMENT.md §2.8).
 - Website emails are queued (`Notifications\Concerns\RetriesEmail`: 3 tries, backoff 60/300/900 s). Password reset and verification use `ResetPasswordEmail` / `VerifyEmailMessage` through `Mailer::send`. `TestEmail` stays immediate.
 - No cron (no run in 15 minutes): `App\Support\Maintenance` sends queued emails after the response (`app()->terminating`) and runs the clean-up from the staff dashboard once a day.
 - Super admin > Email: cron status, emails waiting, failed emails with "Try again" (`App\Support\FailedEmails`).
@@ -205,4 +205,11 @@ The repository is public. Passwords and keys go only into `.env` on the server. 
 - Rules: nobody changes or suspends themselves; at least one active Super admin always remains. Suspended staff are signed out on their next click (`EnsureRole`); a changed password signs out other devices (`AuthenticateSession` in the web group, `bootstrap/app.php`). Both work with file sessions.
 - Agent photos: replacing a photo deletes the old file unless the agent's application still uses it. The profile address (slug) never changes.
 - Tests: `tests/Feature/DashboardTest.php`.
+
+## PDF brochures (B16, DEC-118)
+
+- `GET /property/{slug}/brochure.pdf` (`BrochureController`): every listing visitors can open; drafts 404, archived or deleted 410; 20 per minute per visitor. `?lang=sw` uses that translation when the language is on.
+- `app/Support/Brochure.php` builds the content from the listing (same rules as the API: price display, approximate price and rate note, agent details the admin allows) and renders `resources/views/brochure/property.blade.php` with **dompdf** (tables and simple CSS only; no outside addresses; DejaVu Sans font for ≈ and ²). Photos are cropped with GD and embedded as JPEG, because dompdf can't read WebP; the logo is `resources/brochure/masaki-logo.png`.
+- Saved copies: `storage/app/brochures/{id}-{lang}-{fingerprint}.pdf`. The fingerprint covers everything printed, the photos and the layout file, so a change makes a new copy and the old one is deleted. `brochures:clean` removes copies unused for 30 days. Change `Brochure::LAYOUT_VERSION` after changing photo sizes in the code.
+- Tests: `tests/Feature/BrochureTest.php`.
 

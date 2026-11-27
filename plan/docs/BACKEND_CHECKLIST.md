@@ -134,8 +134,8 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [x] Agent: overview, my listings, media, listing status and comments, my leads, my profile (own public details and password) (DEC-117)
 
 ## 16. PDF brochures
-- [ ] Branded, print-friendly PDF generated from the property record (DEC-010), using the logo set (DEC-037)
-- [ ] Price, currency and price display option shown correctly
+- [x] Branded, print-friendly PDF generated from the property record (DEC-010), using the logo set (DEC-037) — B16, dompdf (DEC-118)
+- [x] Price, currency and price display option shown correctly: both currencies with the rate note, "From", "/ month", "Price on request" with no amount
 
 ## 17. API for the React frontend
 - [ ] Endpoint list matched to the existing frontend (after repo access)

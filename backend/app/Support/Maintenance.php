@@ -30,6 +30,7 @@ class Maintenance
         }
         if (Cache::get(self::CLEANUP_KEY) !== today()->toDateString()) {
             self::run('applications:clean');
+            self::run('brochures:clean'); // B16
             Cache::put(self::CLEANUP_KEY, today()->toDateString(), now()->addDays(2));
         }
     }

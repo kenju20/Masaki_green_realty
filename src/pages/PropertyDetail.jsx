@@ -11,9 +11,7 @@ import { toListing } from '../lib/listings'
 import { LoadError } from '../components/ApiState'
 import { approxPrice, bedsText, formatPrice, fmtDate, fullLocation, priceTag, priceTerms, rateNote, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
-import logo from '../assets/brand/masaki-logo-full-color-360w.webp'
 import AgentCard from '../components/AgentCard'
-import { agentLine } from '../lib/agent'
 
 const imgAlt = (p, i) => `${p.title}, ${p.area} — image ${i + 1} of ${p.gallery.length}`
 
@@ -86,76 +84,8 @@ function ShareBox({ p }) {
   )
 }
 
-function Brochure({ p, onClose }) {
-  const { COMPANY } = useCompany()
-  const { toast } = useStore()
-  useEffect(() => {
-    document.body.classList.add('printing-brochure')
-    const k = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', k)
-    return () => { document.body.classList.remove('printing-brochure'); window.removeEventListener('keydown', k) }
-  }, [onClose])
-  function print() {
-    try { window.print() } catch { toast('Printing is not available in this preview. It works when the site is opened in a normal browser.', 'warn') }
-  }
-  return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label="Property brochure preview" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal-box brochure-wrap">
-        <div className="brochure-bar no-print">
-          <div><strong>Brochure preview</strong><small>Demonstration: the live website will generate this PDF automatically from the property database.</small></div>
-          <div className="btn-row">
-            <button className="btn btn-green btn-sm" onClick={print}><Icon name="printer" size={16} /> Print / Save as PDF</button>
-            <button className="icon-btn" onClick={onClose} aria-label="Close brochure"><Icon name="x" /></button>
-          </div>
-        </div>
-        <article className="brochure" id="brochure">
-          <header className="br-head">
-            <img src={logo} alt="Masaki Green Realty" width="360" height="228" />
-            <div><span>{txLabel(p.tx)}</span><strong>Ref {p.ref}</strong></div>
-          </header>
-          <div className="br-hero"><PropertyImage img={p.gallery[0]} alt={p.title} /></div>
-          <div className="br-thumbs">{p.gallery.slice(1, 4).map((g, i) => <PropertyImage key={i} img={g} alt="" label={false} />)}</div>
-          <div className="br-title">
-            <div><h2>{p.title}</h2><p><Icon name="pin" size={14} /> {fullLocation(p)}</p></div>
-            <div className="br-price">{formatPrice(p)}<small>{rentSuffix(p)}</small>{approxPrice(p) && <span className="br-approx">{approxPrice(p)}{p.approx && rentSuffix(p)} (approx.)</span>}</div>
-          </div>
-          <div className="br-cols">
-            <div>
-              <h3>Description</h3>
-              {p.description.map((d, i) => <p key={i}>{d}</p>)}
-              <h3>Amenities</h3>
-              <ul className="br-amen">{p.amenities.map((a) => <li key={a}>{a}</li>)}</ul>
-            </div>
-            <div>
-              <h3>Specifications</h3>
-              <dl className="br-specs">
-                <dt>Type</dt><dd>{p.category}</dd>
-                <dt>Price terms</dt><dd>{priceTerms(p)}</dd>
-                {bedsText(p) && <><dt>Bedrooms</dt><dd>{p.bedsLabel || p.beds}</dd></>}
-                {p.baths != null && <><dt>Bathrooms</dt><dd>{p.baths}</dd></>}
-                {p.size && <><dt>{p.sizeText ? 'Unit sizes' : 'Floor area'}</dt><dd>{p.sizeText || `${p.size.toLocaleString()} m²`}</dd></>}
-                {p.unitRate && <><dt>Rate</dt><dd>{p.unitRate}</dd></>}
-                {p.land && <><dt>Land size</dt><dd>{p.land.toLocaleString()} m²</dd></>}
-                {p.floors && <><dt>Floors</dt><dd>{p.floors}</dd></>}
-                <dt>Status</dt><dd>{p.status}</dd>
-                <dt>{p.agent ? 'Agent' : 'Listed by'}</dt><dd>{agentLine(p.agent, COMPANY.name)}</dd>
-                {rateNote(p.approx) && <><dt>Conversion</dt><dd>{rateNote(p.approx)}</dd></>}
-              </dl>
-            </div>
-          </div>
-          <footer className="br-foot">
-            <span><Icon name="phone" size={14} /> {COMPANY.phoneDisplay}</span>
-            <span><Icon name="whatsapp" size={14} /> {COMPANY.whatsappDisplay}</span>
-            <span><Icon name="mail" size={14} /> {COMPANY.email}</span>
-            <span>{COMPANY.domain}</span>
-          </footer>
-          {p.sample && <p className="br-sample">Sample listing — prepared for presentation purposes only.</p>}
-          {p.imageNote && <p className="br-sample">{p.imageNote}</p>}
-        </article>
-      </div>
-    </div>
-  )
-}
+// The PDF brochure is made by Laravel from the listing record (B16, DEC-118), in the language shown
+const brochureUrl = (p) => `/property/${encodeURIComponent(p.slug)}/brochure.pdf${p.locale && p.locale !== 'en' ? `?lang=${p.locale}` : ''}`
 
 export default function PropertyDetail() {
   const { COMPANY, waLink } = useCompany()
@@ -166,7 +96,6 @@ export default function PropertyDetail() {
   const notFound = res.error?.status === 404
   const gone = res.error?.status === 410 // archived or deleted after being listed (B14, DEC-116)
   const { saved, compare, toggleSaved, toggleCompare, addRecent } = useStore()
-  const [brochure, setBrochure] = useState(false)
   usePageTitle(p ? `${p.title} in ${p.area} — ${p.ref}` : gone ? 'This property is no longer listed' : notFound ? 'Property not found' : 'Property', p ? `${p.short} ${txLabel(p.tx)} in ${p.area}, ${p.city}.` : undefined)
   const ref = p?.ref
   const isAvailable = !!p?.available
@@ -238,7 +167,7 @@ export default function PropertyDetail() {
             <div className="detail-head-actions">
               <button className={`btn btn-outline btn-sm ${isSaved ? 'is-on' : ''}`} onClick={() => toggleSaved(p.ref)} aria-pressed={isSaved}><Icon name="heart" size={16} /> {isSaved ? 'Saved' : 'Save'}</button>
               <button className={`btn btn-outline btn-sm ${inCompare ? 'is-on' : ''}`} onClick={() => toggleCompare(p.ref)} aria-pressed={inCompare}><Icon name="compare" size={16} /> {inCompare ? 'In comparison' : 'Compare'}</button>
-              <button className="btn btn-outline btn-sm" onClick={() => setBrochure(true)}><Icon name="file" size={16} /> Brochure</button>
+              <a className="btn btn-outline btn-sm" href={brochureUrl(p)} download><Icon name="file" size={16} /> Brochure (PDF)</a>
             </div>
           </div>
 
@@ -320,7 +249,7 @@ export default function PropertyDetail() {
                   <a href={waLink(waMsg)} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-block"><Icon name="whatsapp" /> WhatsApp</a>
                   <a href={COMPANY.phoneHref} className="btn btn-outline btn-block"><Icon name="phone" /> {COMPANY.phoneDisplay}</a>
                 </div>
-                <button className="link-btn brochure-link" onClick={() => setBrochure(true)}><Icon name="file" size={16} /> View property brochure</button>
+                <a className="link-btn brochure-link" href={brochureUrl(p)} download><Icon name="file" size={16} /> Download property brochure (PDF)</a>
                 <ShareBox p={p} />
               </div>
               <AgentCard agent={p.agent} />
@@ -348,7 +277,6 @@ export default function PropertyDetail() {
         {available && <a href="#enquire" onClick={(e) => { e.preventDefault(); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }) }} className="btn btn-green">Enquire</a>}
       </div>
 
-      {brochure && <Brochure p={p} onClose={() => setBrochure(false)} />}
     </>
   )
 }

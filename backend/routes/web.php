@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\ListsController;
 use App\Http\Controllers\Agent\ListingController as AgentListingController;
 use App\Http\Controllers\Auth\StaffAuthController;
 use App\Http\Controllers\ListingMediaController;
+use App\Http\Controllers\BrochureController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SpaController;
 use App\Http\Controllers\Staff\DashboardController;
@@ -224,6 +225,9 @@ Route::middleware('guest')->group(function () {
 // Every other address: the React public site (F15, DEC-047). Must stay last.
 // robots.txt and sitemap.xml, made on request (B14, DEC-116)
 Route::get('robots.txt', [SeoController::class, 'robots']);
+// Property PDF brochure (B16, DEC-118): limited per visitor so the shared server isn't overloaded
+Route::get('property/{slug}/brochure.pdf', BrochureController::class)->where('slug', '[a-z0-9-]+')
+    ->middleware('throttle:20,1,brochure')->name('brochure');
 Route::get('sitemap.xml', [SeoController::class, 'sitemap']);
 
 Route::fallback(SpaController::class);
