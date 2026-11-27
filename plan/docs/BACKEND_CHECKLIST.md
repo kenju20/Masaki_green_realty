@@ -154,6 +154,6 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [r] Full checklist from DEPLOYMENT.md §2.9: rehearsed on a server-like install on 2026-11-27, all 27 checks passed (TEST_PLAN.md §4); the test install on cPanel is B20
 
 ## 20. Release
-- [ ] Build script: `composer install --no-dev`, frontend build and pre-render, zip with `vendor`, `schema.sql`, `seed.sql`, `.env.example`, release notes
-- [ ] Test install on the cPanel account (or a subdomain) before going live
-- [ ] Go-live only with Alex's approval, after a backup
+- [x] Build script: `composer install --no-dev`, frontend build and pre-render, zip with `vendor`, `schema.sql`, `seed.sql`, `.env.example`, release notes — `scripts/release.sh`, published by GitHub on a version tag after an install test on PHP 8.5 (B20, DEC-122)
+- [ ] Test install on the cPanel account (or a subdomain) before going live: `staging.masakigreenrealty.co.tz`, DEPLOYMENT §2.10 and TEST_PLAN §3 (T-013)
+- [ ] Go-live only with Alex's approval, after a backup: plan/docs/GO_LIVE.md (T-014)

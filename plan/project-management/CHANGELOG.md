@@ -2,7 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (F25 remove sample content — in review)
+## 2026-11-27 (B20 release — in review)
+- F25 merged into main (PR #50).
+- Recorded DEC-122 (release zip, GitHub Release on a version tag, private app keys, staging test install, go-live checklist; approved with "both choices i pick A and go").
+- Built B20 on branch `section/e-b20-release`: version 1.0.0 (`VERSION`, `package.json`); `scripts/release.sh` (`npm run release`) with a safety check for secrets and development files; `scripts/release-notes.template.md`; `scripts/release-install-test.sh` (installs the zip in the cPanel layout from its own `.sql` files with live settings and checks it); `.github/workflows/release.yml` (build, install test on PHP 8.5 and 8.3 with MariaDB 10.11, publish on a `v*` tag); `plan/docs/GO_LIVE.md`; DEPLOYMENT §1 (building a release, the app key) and new §2.10 (staging).
+- Tested: the zip built here passed its safety check (no `.env`, key, passwords, logs, tests, test accounts or dev packages) and the install test (all checks: counts after import, 14 pages, 404, page source, API, photos, brochure, robots, sitemap, security policy, plain errors, Super admin sign-in, no PHP errors).
+- Docs: DECISIONS, BUILD_PLAN, BACKEND_CHECKLIST §20, PROGRESS, MASTER_CHECKLIST, KNOWN_ISSUES (K-002), TASK_TRACKER (T-006, new T-013, T-014), README.
+
+## 2026-11-27 (F25 remove sample content — merged)
 - B19 merged into main (PR #49). All GitHub checks passed on the first run, including PHP 8.5.13.
 - Built F25 on branch `section/e-f25-remove-samples` (approved with "go"):
   - `src/data/properties.js` keeps only the category list; the old built-in listing data, including the 7 SMP sample listings, is gone. Their text was still being shipped in the release script file.

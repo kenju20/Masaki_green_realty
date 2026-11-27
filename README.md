@@ -47,3 +47,8 @@ The website bundles only the few decorative photos used on Home, Services and Ab
 - **Content:** no invented company history, statistics, awards or testimonials. Sample content is labelled as sample.
 - **Email:** only `info@masakigreenrealty.co.tz` is shown. The other proposed addresses wait for confirmation.
 - **Forms:** they never claim a message was delivered.
+
+## Releases
+
+Version in `VERSION`. A `v*` tag makes GitHub build the cPanel release zip, install-test it on PHP 8.5 and publish it on the Releases page (`.github/workflows/release.yml`). By hand: `npm run release` (zip in `build/`). Install steps: `plan/docs/DEPLOYMENT.md`; before opening: `plan/docs/GO_LIVE.md`.
+

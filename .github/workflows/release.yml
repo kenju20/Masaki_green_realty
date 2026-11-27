@@ -1,0 +1,128 @@
+# Release zip for cPanel (B20, DEC-122).
+# - Pull requests and manual runs: build the zip and install-test it (nothing is published).
+# - A version tag (v1.0.0): the same, then publish a GitHub Release with the zip and its checksum.
+# The zip holds no secrets: no .env, no APP_KEY, no passwords (scripts/release.sh checks this).
+name: Release
+
+on:
+  pull_request:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the release zip
+    runs-on: ubuntu-24.04
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+          MARIADB_DATABASE: mgr_release
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_CONNECTION: mariadb
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ''
+      RELEASE_DB: mgr_release
+      APP_ENV: local
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        name: Version (from the tag, or the VERSION file)
+        run: |
+          v="$(cat VERSION)"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            [ "${GITHUB_REF_NAME}" = "v$v" ] || { echo "Tag ${GITHUB_REF_NAME} does not match VERSION $v"; exit 1; }
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3' # the vendor folder targets PHP 8.3 and runs on the server's 8.5
+          extensions: mbstring, dom, gd, fileinfo, intl, zip, pdo_mysql
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: composer install --no-interaction --no-progress --prefer-dist
+        working-directory: backend
+      - run: bash scripts/ci-env.sh
+      - run: npm ci
+      - run: bash scripts/release.sh "${{ steps.version.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-zip
+          path: |
+            build/masaki-green-realty-v*.zip
+            build/masaki-green-realty-v*.zip.sha256
+            build/masaki-green-realty-v*/RELEASE_NOTES.md
+          retention-days: 30
+
+  install-test:
+    name: Install test from the zip (PHP ${{ matrix.php }}, MariaDB 10.11)
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.5', '8.3']
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, dom, gd, fileinfo, intl, zip, pdo_mysql
+          coverage: none
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-zip
+          path: build
+      - run: (cd build && sha256sum -c masaki-green-realty-v*.zip.sha256)
+      - run: bash scripts/release-install-test.sh build/masaki-green-realty-v${{ needs.build.outputs.version }}.zip
+
+  publish:
+    name: Publish the GitHub Release
+    if: github.ref_type == 'tag'
+    needs: [build, install-test]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-zip
+          path: build
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" \
+            --title "Masaki Green Realty website v$V" \
+            --notes-file "build/masaki-green-realty-v$V/RELEASE_NOTES.md" \
+            "build/masaki-green-realty-v$V.zip" "build/masaki-green-realty-v$V.zip.sha256"
