@@ -2,7 +2,12 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
-## 2026-11-27 (B20 release — in review)
+## 2026-11-27 (B20 follow-up: publish on GitHub's website — in review)
+- B20 merged into main (PR #51). Pushing the tag v1.0.0 from the development workspace was refused by GitHub (403: this workspace may not push tags); the local tag was removed and no Release was made.
+- Recorded DEC-123 (Releases are published on GitHub's website; approved with "A,go").
+- `.github/workflows/release.yml` now also runs when a Release is published on the website, and its publish step attaches the zip, checksum and notes to an existing Release (or creates it when the tag was pushed with Git). Both cases were checked with a stand-in for the `gh` command. DEPLOYMENT §1 and GO_LIVE §2 describe the website steps.
+
+## 2026-11-27 (B20 release — merged)
 - F25 merged into main (PR #50).
 - Recorded DEC-122 (release zip, GitHub Release on a version tag, private app keys, staging test install, go-live checklist; approved with "both choices i pick A and go").
 - Built B20 on branch `section/e-b20-release`: version 1.0.0 (`VERSION`, `package.json`); `scripts/release.sh` (`npm run release`) with a safety check for secrets and development files; `scripts/release-notes.template.md`; `scripts/release-install-test.sh` (installs the zip in the cPanel layout from its own `.sql` files with live settings and checks it); `.github/workflows/release.yml` (build, install test on PHP 8.5 and 8.3 with MariaDB 10.11, publish on a `v*` tag); `plan/docs/GO_LIVE.md`; DEPLOYMENT §1 (building a release, the app key) and new §2.10 (staging).

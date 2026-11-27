@@ -26,10 +26,14 @@ Each release is one zip file, built on a development computer, plus SQL files:
 
 **Building a release (B20, DEC-122).** Everything above is made by one script and checked automatically:
 1. Set the version in `VERSION` (and `package.json`), update `CHANGELOG.md`, merge to `main`.
-2. Push a tag with the same number, e.g. `git tag v1.0.0 && git push origin v1.0.0`. GitHub Actions (`.github/workflows/release.yml`) then:
+2. Make the version tag, either way:
+   - **On GitHub's website (no Git needed):** the repository > **Releases** > **Draft a new release** > "Choose a tag": type `v1.0.0` and pick "Create new tag: v1.0.0 on publish" > Target: **main** > title "Masaki Green Realty website v1.0.0" > **Publish release**. The page shows no zip at first; it appears about 5 minutes later, and the notes are replaced with the release notes.
+   - **With Git:** `git tag v1.0.0 && git push origin v1.0.0`.
+
+   GitHub Actions (`.github/workflows/release.yml`) then:
    - runs `scripts/release.sh`: builds and pre-renders the website, copies the app (no tests, no test data), runs `composer install --no-dev --optimize-autoloader` (PHP 8.3 target, runs on 8.5), exports the one-time data files from a throw-away database, writes the release notes, **stops if anything secret or development-only is inside** (`.env`, an app key, passwords, logs, tests, test accounts, dev packages), and zips it all as `masaki-green-realty-v<version>.zip` with a `.sha256` checksum;
    - install-tests the zip on PHP 8.5 and 8.3 with MariaDB 10.11 (`scripts/release-install-test.sh`): the cPanel layout, the database from the zip's `.sql` files, live settings, then the pages, listings, photos, brochure, robots, sitemap, security headers and a Super admin sign-in;
-   - publishes the **GitHub Release** "v<version>" with the zip and checksum, only if every check passed.
+   - attaches the zip and checksum to the **GitHub Release** "v<version>" (creating it if the tag was pushed with Git), only if every check passed. If a check fails, the Release has no zip: tell the developer.
 3. Download the zip from the repository's **Releases** page and check the checksum if you like (`sha256sum -c`). Pull requests build and install-test the zip too, without publishing it.
 
 To build by hand on a development computer: `npm ci`, `composer install` in `backend/`, then `npm run release` (needs a throw-away local database, `RELEASE_DB`, default `mgr_release`). The zip lands in `build/`.
