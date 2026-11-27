@@ -63,8 +63,20 @@ class ListingMediaTest extends TestCase
         $bytes = "\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom".str_repeat("\x00", max(0, $kb * 1024 - 24));
         $tmp = tempnam(sys_get_temp_dir(), 'vid');
         file_put_contents($tmp, $bytes);
+        $this->tempFiles[] = $tmp; // removed after the test (one is 100 MB)
 
         return new UploadedFile($tmp, $name, 'video/mp4', null, true);
+    }
+
+    /** @var list<string> */
+    private array $tempFiles = [];
+
+    protected function tearDown(): void
+    {
+        foreach ($this->tempFiles as $f) {
+            @unlink($f);
+        }
+        parent::tearDown();
     }
 
     public function test_photos_become_webp_in_two_sizes_never_enlarged_with_the_first_as_cover(): void

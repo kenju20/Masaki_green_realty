@@ -149,9 +149,9 @@ Status: done, merged 2026-11-26 (PR #26, DEC-095 to DEC-097).
 - [r] Backups: schedule and restore steps in DEPLOYMENT.md §5, rehearsed locally 2026-11-27; the drill on the server before go-live is T-012
 
 ## 19. Testing
-- [ ] Automated tests per section (roles, approvals, search filters, currency, enquiries routing)
-- [ ] Manual test steps for each section in the section report
-- [ ] Full checklist from DEPLOYMENT.md §2.9 on a test install
+- [x] Automated tests per section (roles, approvals, search filters, currency, enquiries routing): 315 Laravel tests, 13 browser journeys on desktop and phone, run by GitHub Actions on PHP 8.3 and 8.5 (B19, DEC-121)
+- [x] Manual test steps for each section in the section report; the full manual test for a new install is in plan/docs/TEST_PLAN.md §3
+- [r] Full checklist from DEPLOYMENT.md §2.9: rehearsed on a server-like install on 2026-11-27, all 27 checks passed (TEST_PLAN.md §4); the test install on cPanel is B20
 
 ## 20. Release
 - [ ] Build script: `composer install --no-dev`, frontend build and pre-render, zip with `vendor`, `schema.sql`, `seed.sql`, `.env.example`, release notes

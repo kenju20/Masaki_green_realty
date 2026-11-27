@@ -25,3 +25,6 @@ dist-ssr
 
 # Release files built locally (DEPLOYMENT.md §1), never committed
 /release
+test-results/
+playwright-report/
+blob-report/

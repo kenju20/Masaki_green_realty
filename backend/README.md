@@ -232,3 +232,10 @@ The repository is public. Passwords and keys go only into `.env` on the server. 
 | Clean-up promised by the Privacy Policy: enquiries Closed/Converted anonymised after 24 months idle, unconfirmed newsletter sign-ups deleted after 30 days, rejected agent applications after 1 month, unused brochures after 30 days | `privacy:clean`, `applications:clean`, `brochures:clean` (schedule and no-cron fallback) |
 | Package audits | `composer audit` and `npm audit` clean on 2026-11-27 |
 
+## Testing (B19, DEC-121)
+
+- Laravel: `php artisan test` (SQLite in memory; also passes on MariaDB with `DB_CONNECTION=mariadb DB_DATABASE=…`).
+- Browser tests (from the repository root): `npm run e2e:prepare` once, then `npm run e2e` (`PW_CHROME=/usr/bin/google-chrome` to use a local Chrome).
+- GitHub Actions runs everything on every pull request (`.github/workflows/tests.yml`), on PHP 8.3 and 8.5.
+- What covers what, and the manual test for a new install: **[plan/docs/TEST_PLAN.md](../plan/docs/TEST_PLAN.md)**.
+
