@@ -46,7 +46,7 @@
                 @endif
             @endcan
             @can('delete-permanently')
-                <form method="POST" action="{{ route('admin.listings.destroy', $listing) }}" onsubmit="return confirm('Delete {{ $listing->reference }}? It disappears from every list.')">@csrf @method('DELETE')
+                <form method="POST" action="{{ route('admin.listings.destroy', $listing) }}" data-confirm="Delete {{ $listing->reference }}? It disappears from every list.">@csrf @method('DELETE')
                     <button class="btn btn-danger" type="submit">Delete listing</button>
                     <p class="muted small">Super admin only.</p>
                 </form>

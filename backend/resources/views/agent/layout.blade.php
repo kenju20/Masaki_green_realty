@@ -29,5 +29,6 @@
         @endif
         @yield('content')
     </main>
+<script src="{{ asset('js/staff.js') }}?v={{ filemtime(public_path('js/staff.js')) }}" defer></script>
 </body>
 </html>

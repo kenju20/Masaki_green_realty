@@ -178,3 +178,4 @@ tr.muted td { color: var(--muted); }
   .table.stack tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
   .table.stack td { display: block; border: 0; padding: 4px 14px; }
 }
+.h3 { font-size: 1rem; margin: 16px 0 4px; color: var(--navy); }

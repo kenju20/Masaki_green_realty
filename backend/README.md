@@ -218,3 +218,17 @@ The repository is public. Passwords and keys go only into `.env` on the server. 
 - Every API address, its parameters, answers, limits and the page that uses it: **[plan/docs/API.md](../plan/docs/API.md)**. `ApiErrorsTest` fails if `routes/api.php` and API.md list different addresses, so update API.md with any new address.
 - Errors: `App\Exceptions\ApiErrors` (registered in `bootstrap/app.php`) gives every `/api/*` error the shape `{ "message": … }` (plus `errors` for 422 and `retry_after` for 429). Messages from `abort(404, '…')` in our code are kept; framework wording and internal details are replaced. Messages: `lang/en/api.php`; add `lang/sw/api.php` when Swahili is switched on.
 
+## Security and privacy (B18, DEC-120)
+
+| Protection | Where |
+| --- | --- |
+| Every staff page needs sign-in and the right role; the role is checked before any record is looked up | `routes/web.php`, `EnsureRole` (priority set in `bootstrap/app.php`); swept by `tests/Feature/SecurityTest.php` |
+| Forms check their input; forged requests refused (CSRF on staff pages, Sanctum cookie for the API) | Controllers, `@csrf`, `src/lib/api.js` |
+| Attempt limits: staff and client sign-in 5 per minute; forms as in `plan/docs/API.md`; brochures 20/min; invitations 20/hour | `routes/*.php`, `RateLimiter` in the sign-in controllers |
+| Uploads re-saved by the server (photos) or checked for type and size (videos), stored under random names; nothing in `public/uploads` can run | `ImageProcessor`, `ListingMediaController`, `public/uploads/.htaccess` |
+| Headers: content security policy (own site only, per-request nonce for the embedded data), X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS on the live site | `App\Http\Middleware\SecurityHeaders`. Staff page scripts live in `public/js/staff.js`: don't add inline `<script>` or `onclick=` to pages |
+| API errors never show internal details | `App\Exceptions\ApiErrors` (B17) |
+| Personal data requests (find, download, delete) | `/admin/personal-data`, `App\Support\PersonalData`, Super admin only |
+| Clean-up promised by the Privacy Policy: enquiries Closed/Converted anonymised after 24 months idle, unconfirmed newsletter sign-ups deleted after 30 days, rejected agent applications after 1 month, unused brochures after 30 days | `privacy:clean`, `applications:clean`, `brochures:clean` (schedule and no-cron fallback) |
+| Package audits | `composer audit` and `npm audit` clean on 2026-11-27 |
+

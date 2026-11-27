@@ -16,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const pub = join(root, 'backend', 'public')
 const spa = join(root, 'backend', 'resources', 'spa')
-const KEEP = new Set(['index.php', '.htaccess', 'css', 'uploads'])
+const KEEP = new Set(['index.php', '.htaccess', 'css', 'js', 'uploads'])
 
 if (!existsSync(join(dist, 'index.html'))) {
   console.error('dist/index.html not found. Run `npm run build` first.')

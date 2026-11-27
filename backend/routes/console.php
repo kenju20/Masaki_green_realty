@@ -20,6 +20,7 @@ Schedule::command('rates:fetch --retry')->dailyAt('12:00')->timezone($eat);
 // Rejected agent applications deleted 1 month after rejection (DEC-088)
 Schedule::command('applications:clean')->dailyAt('03:00')->timezone($eat);
 Schedule::command('brochures:clean')->dailyAt('03:15')->timezone($eat); // B16
+Schedule::command('privacy:clean')->dailyAt('03:30')->timezone($eat); // B18: old enquiries, unconfirmed sign-ups
 
 // Weekly tidy-up: expired password-reset links; failed-email records older than 30 days
 Schedule::command('auth:clear-resets')->weeklyOn(0, '04:00')->timezone($eat);

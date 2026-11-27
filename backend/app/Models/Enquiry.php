@@ -80,4 +80,22 @@ class Enquiry extends Model
     {
         return $user->isAdmin() || in_array($user->getKey(), [$this->agent_id, $this->assigned_to], true);
     }
+
+    /** Name left on an enquiry after its personal details are removed (B18, DEC-120). */
+    public const ANONYMISED_NAME = 'Removed (personal data deleted)';
+
+    public function isAnonymised(): bool
+    {
+        return $this->name === self::ANONYMISED_NAME;
+    }
+
+    /**
+     * Remove the person's details and the staff notes; keep the date, source, listing, agent and
+     * status so the counts in reports stay right (Privacy Policy: "we delete it or make it anonymous").
+     */
+    public function anonymise(): void
+    {
+        $this->notes()->delete();
+        $this->forceFill(['name' => self::ANONYMISED_NAME, 'email' => null, 'phone' => null, 'message' => '(Removed.)'])->save();
+    }
 }

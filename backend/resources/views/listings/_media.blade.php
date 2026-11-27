@@ -35,7 +35,7 @@
                             <button class="icon" type="submit" aria-label="Move photo {{ $i + 1 }} earlier" @disabled($loop->first)>↑</button></form>
                         <form method="POST" action="{{ route($area.'.listings.photos.move', [$listing, $photo]) }}">@csrf<input type="hidden" name="direction" value="down">
                             <button class="icon" type="submit" aria-label="Move photo {{ $i + 1 }} later" @disabled($loop->last)>↓</button></form>
-                        <form method="POST" action="{{ route($area.'.listings.photos.destroy', [$listing, $photo]) }}" onsubmit="return confirm('Delete this photo?')">@csrf @method('DELETE')
+                        <form method="POST" action="{{ route($area.'.listings.photos.destroy', [$listing, $photo]) }}" data-confirm="Delete this photo?">@csrf @method('DELETE')
                             <button class="icon danger" type="submit" aria-label="Delete photo {{ $i + 1 }}">✕</button></form>
                     </div>
                     <form method="POST" action="{{ route($area.'.listings.photos.update', [$listing, $photo]) }}" class="photo-text">@csrf @method('PUT')
@@ -64,7 +64,7 @@
             <div>
                 <strong>{{ $video->caption ?: 'Video' }}</strong>
                 <div class="muted small">{{ strtoupper(pathinfo($video->path, PATHINFO_EXTENSION)) }} · {{ number_format(($video->size_bytes ?? 0) / 1048576, 1) }} MB</div>
-                <form method="POST" action="{{ route($area.'.listings.videos.destroy', [$listing, $video]) }}" onsubmit="return confirm('Delete this video?')">@csrf @method('DELETE')
+                <form method="POST" action="{{ route($area.'.listings.videos.destroy', [$listing, $video]) }}" data-confirm="Delete this video?">@csrf @method('DELETE')
                     <button class="link danger" type="submit">Delete video</button></form>
             </div>
         </div>

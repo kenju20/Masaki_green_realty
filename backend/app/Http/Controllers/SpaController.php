@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Controllers\Api\ContentController;
 use App\Http\Controllers\Api\InsightController;
 use App\Http\Controllers\Api\SettingsController as ApiSettingsController;
@@ -109,7 +110,7 @@ class SpaController extends Controller
         if ($known && ($data = self::initialData($path))) {
             $json = json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             $at = stripos($html, '</head>');
-            $html = $at === false ? $html : substr_replace($html, '<script>window.__MGR_DATA__='.$json.'</script>', $at, 0);
+            $html = $at === false ? $html : substr_replace($html, '<script nonce="'.SecurityHeaders::nonce().'">window.__MGR_DATA__='.$json.'</script>', $at, 0);
         }
 
         if ($known) {

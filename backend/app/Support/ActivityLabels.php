@@ -78,6 +78,9 @@ class ActivityLabels
         'email.test_failed' => 'Test email failed',
         'email.retried' => 'Failed emails retried',
         'newsletter.exported' => 'Newsletter list exported',
+        'personal_data.exported' => 'Personal data request: data downloaded',
+        'personal_data.erased' => 'Personal data request: data deleted',
+        'privacy.cleaned' => 'Old personal data cleaned up',
     ];
 
     /** Groups for the filter: the first part of the code. */
@@ -86,6 +89,7 @@ class ActivityLabels
         'property' => 'Listings', 'agent' => 'Agents', 'agent_application' => 'Agent applications', 'enquiry' => 'Enquiries',
         'insight' => 'Articles', 'faq' => 'FAQ', 'team' => 'Team', 'page' => 'Legal pages', 'list' => 'Lists',
         'settings' => 'Settings', 'exchange_rate' => 'Exchange rate', 'email' => 'Emails', 'newsletter' => 'Newsletter',
+        'personal_data' => 'Personal data requests', 'privacy' => 'Privacy clean-up',
     ];
 
     /** Listing and content work, shown to every admin on the home page (DEC-117). */

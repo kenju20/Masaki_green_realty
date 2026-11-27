@@ -53,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
     private function definePermissions(): void
     {
         // Super admin only (DEC-028)
-        foreach (['manage-admin-users', 'manage-settings', 'delete-permanently'] as $ability) {
+        foreach (['manage-admin-users', 'manage-settings', 'delete-permanently', 'handle-personal-data'] as $ability) {
             Gate::define($ability, fn (User $user) => $user->isActive() && $user->isSuperAdmin());
         }
 

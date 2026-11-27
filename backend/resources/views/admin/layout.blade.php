@@ -40,6 +40,7 @@
         @can('manage-admin-users')
             <a href="{{ route('admin.users.index') }}" @class(['on' => request()->routeIs('admin.users.*')])>Users</a>
             <a href="{{ route('admin.activity.index') }}" @class(['on' => request()->routeIs('admin.activity.*')])>Activity log</a>
+            <a href="{{ route('admin.personal-data.index') }}" @class(['on' => request()->routeIs('admin.personal-data.*')])>Personal data</a>
         @endcan
     </nav>
     <main class="page wide">
@@ -50,5 +51,6 @@
         @endif
         @yield('content')
     </main>
+<script src="{{ asset('js/staff.js') }}?v={{ filemtime(public_path('js/staff.js')) }}" defer></script>
 </body>
 </html>

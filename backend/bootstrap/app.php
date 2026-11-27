@@ -18,6 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // API language from ?lang= (B9, DEC-107)
         $middleware->api(append: [\App\Http\Middleware\SetApiLocale::class]);
         $middleware->alias(['role' => \App\Http\Middleware\EnsureRole::class]);
+        // Check the role before looking up records, so outsiders get "not allowed", never a hint
+        // about which records exist (B18)
+        $middleware->prependToPriorityList(\Illuminate\Routing\Middleware\SubstituteBindings::class, \App\Http\Middleware\EnsureRole::class);
+        // Browser protection headers and the content security policy on every answer (B18, DEC-120)
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         // A changed password signs the account out on every other device (B15, DEC-117)
         $middleware->web(append: [\Illuminate\Session\Middleware\AuthenticateSession::class]);
 
