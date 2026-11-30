@@ -16,14 +16,15 @@ This folder is the full plan for the Masaki Green Realty website: a company-run 
 | 1 | [project-management/DECISIONS.md](project-management/DECISIONS.md) | Every approved decision and the pending ones. Overrides everything else |
 | 2 | [project-management/MASTER_CHECKLIST.md](project-management/MASTER_CHECKLIST.md) | Everything done and waiting, by area, with the "Waiting on Alex" list |
 | 3 | [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) | In scope, out of scope, hosting risks |
-| 4 | [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) | Build order: frontend and backend items in phases A to E |
+| 4 | [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) | Build order: frontend and backend items in phases A to F |
 | 5 | [docs/BACKEND_CHECKLIST.md](docs/BACKEND_CHECKLIST.md) | The 20 backend sections in detail |
 | 6 | [docs/FRONTEND_REVIEW.md](docs/FRONTEND_REVIEW.md) | Review of the current React prototype and Alex's answers |
 | 7 | [docs/HOSTING.md](docs/HOSTING.md) | Server facts and limits (no SSH, Composer or FFmpeg) |
 | 8 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Manual cPanel install, cron, updates, backups |
 | 9 | [docs/BRAND_AND_CONTACTS.md](docs/BRAND_AND_CONTACTS.md) | Logo rules, colours, phone, address, email routing |
 | 10 | [docs/TEAM.md](docs/TEAM.md) | About page team text (original wording) |
-| 11 | [project-management/CHANGELOG.md](project-management/CHANGELOG.md) | History of changes, newest first |
+| 11 | [docs/LOCATION_PICKER_SPEC.md](docs/LOCATION_PICKER_SPEC.md) | B21 spec: typed locations on listings (DEC-124) |
+| 12 | [project-management/CHANGELOG.md](project-management/CHANGELOG.md) | History of changes, newest first |
 
 ## Folder layout
 ```

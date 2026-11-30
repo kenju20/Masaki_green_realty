@@ -1,6 +1,6 @@
 # Deployment Guide — Masaki Green Realty
 
-Status: draft, updated 2026-11-26 for B1; extract steps in §2.2, §2.10 and §3 corrected 2026-11-27 (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
+Status: draft, updated 2026-11-26 for B1; extract steps in §2.2, §2.10 and §3 corrected 2026-11-27; §3a small updates added 2026-11-30 (DEC-124) (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
 Applies to: Basic shared cPanel hosting, PHP 8.5, MariaDB 10.11, Apache 2.4. No SSH, no Composer, no FFmpeg (docs/HOSTING.md).
 Decisions: DEC-013, DEC-022, DEC-025, DEC-026, DEC-027, DEC-031, DEC-034.
 
@@ -172,6 +172,19 @@ Before the live site, install the same zip once on **`https://staging.masakigree
 6. Copy the new `public` contents into `public_html`, **without** touching `public_html/uploads`, and redo the two `index.php` path edits if `index.php` was replaced.
 7. Clear caches: Super admin > Settings > **"Clear cache"** button (replaces `php artisan optimize:clear`, which needs SSH; built in B13c). Data and uploads are not touched.
 8. Run the checklist in 2.9.
+
+## 3a. Small updates (only a few files changed)
+
+For a fix or small feature that changes a few app files and, at most, adds an upgrade `.sql` file (first used for B21, DEC-124). The database, uploaded photos and `.env` stay as they are. The build agent's pull request lists **every changed file with its place on the server** (e.g. `masaki-app/app/Support/PropertyInput.php`, `public_html/js/staff.js`) and says whether `vendor` or the React website build changed; if either did, use §3 instead.
+
+1. **Back up first** (as in §3 step 1).
+2. In cPanel > **File Manager**, upload each listed file to its listed folder, replacing the old one. Keep a copy of each old file (download it, or rename it to `name.old`) until the checks pass.
+3. If the update has an `upgrade-<name>.sql` file: phpMyAdmin > the site's database > **Import** that file once.
+4. **Clear caches:** in File Manager delete the files in `masaki-app/bootstrap/cache/` that end in `.php` (Laravel rebuilds them; keep the folder and its `.gitignore`), then Super admin > Settings > **Clear cache**.
+5. Do the short checks listed in the pull request, then the most relevant items of §2.9.
+6. Rolling back: put the old files back, delete `bootstrap/cache/*.php` again, and restore the database backup only if the SQL step went wrong.
+
+The change is also included in the next full release zip (with its `upgrade-…sql`), so a later §3 update stays consistent.
 
 ## 4. Rolling back
 
