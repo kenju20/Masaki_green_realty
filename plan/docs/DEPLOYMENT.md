@@ -20,7 +20,7 @@ Each release is one zip file, built on a development computer, plus SQL files:
 | `content.sql` + `uploads/team/` | **Once:** the website's current FAQ, Privacy/Terms/Cookies text and team with photos, for the admin (B13b, DEC-112), made by step 5 below |
 | `insights-drafts.sql` | **Once:** the website's current Insights articles as drafts in Admin > Insights (B13a, DEC-111), made by step 5 below |
 | `database/sql/seed.sql` | Starting data: 9 categories, 7 Insights categories, 16 amenities, 11 search areas, 5 price display options, site settings, first Super admin (no password, DEC-082). Statuses are fixed lists in the table structure |
-| `database/sql/upgrade-<version>.sql` | Changes since the previous release (updates only; process in `backend/database/sql/README.md`) |
+| `database/sql/upgrade-<version>.sql` | Changes since the previous release (updates only; process in `backend/database/sql/README.md`). Also in the release's `sql/` folder from 1.1.0 |
 | `.env.example` | Settings template, with no real passwords |
 | `RELEASE_NOTES.md` | What changed and any special steps |
 
@@ -167,7 +167,7 @@ Before the live site, install the same zip once on **`https://staging.masakigree
 1. **Back up first:** cPanel > Files > **Backup** (home folder + database), or at least phpMyAdmin > Export of the database and a zip of `public_html/uploads`.
 2. Create an empty folder, e.g. `/home/CPUSER/release-new`, upload the new `masaki-app.zip` into it and extract it there. The zip contains its own `masaki-app/` folder, so the result is `/home/CPUSER/release-new/masaki-app`. Move that folder to `/home/CPUSER` and rename it `masaki-app-new` (it can't be extracted straight into `/home/CPUSER`, because the live `masaki-app` is there). Delete the empty `release-new` folder.
 3. Copy the existing `.env` from `masaki-app` into `masaki-app-new`.
-4. In phpMyAdmin, import **only** `upgrade-<version>.sql`. A database installed before F24 also needs `upgrade-f24-newsletter.sql` once (newsletter double opt-in), one installed before B13a needs `upgrade-b13a-insights.sql` once (then `insights-drafts.sql`), and one installed before B13b needs `upgrade-b13b-content.sql` once (then `content.sql` and the team photos), in that order; a first installation from the current `schema.sql` doesn't.
+4. In phpMyAdmin, import **only** `upgrade-<version>.sql`. A database installed before F24 also needs `upgrade-f24-newsletter.sql` once (newsletter double opt-in), one installed before B13a needs `upgrade-b13a-insights.sql` once (then `insights-drafts.sql`), and one installed before B13b needs `upgrade-b13b-content.sql` once (then `content.sql` and the team photos), in that order; a first installation from the current `schema.sql` doesn't. A site installed from release 1.0.0 imports `upgrade-b21-locations.sql` once (release 1.1.0, B21).
 5. Rename `masaki-app` to `masaki-app-old`, then `masaki-app-new` to `masaki-app`.
 6. Copy the new `public` contents into `public_html`, **without** touching `public_html/uploads`, and redo the two `index.php` path edits if `index.php` was replaced.
 7. Clear caches: Super admin > Settings > **"Clear cache"** button (replaces `php artisan optimize:clear`, which needs SSH; built in B13c). Data and uploads are not touched.

@@ -12,6 +12,7 @@ Built {{DATE}} from commit {{COMMIT}} (https://github.com/kenju20/Masaki_green_r
 | `sql/content.sql` | First installation only: FAQ, legal pages and team. Then upload `uploads/team` into `public_html/uploads/`. |
 | `sql/insights-drafts.sql` | First installation only: the 6 Insights articles as drafts (nothing is public until an admin publishes them). |
 | `uploads/` | Photos for the two files above. |
+| `sql/upgrade-*.sql` | **Updating an existing site only**, never on a first installation (the `schema.sql` above already includes them). A site installed from v1.0.0 imports `upgrade-b21-locations.sql` once, after a backup (DEPLOYMENT §3 step 4). |
 
 There is **no `.env` file and no app key** in this zip: the repository is public. Copy `.env.example` to `.env` in the app folder and fill it in (§2.6). The `APP_KEY` for each install (test and live) is given privately by the developer; never put it in Git, a ticket or a shared document.
 

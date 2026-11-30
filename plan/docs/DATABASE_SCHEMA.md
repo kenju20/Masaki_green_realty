@@ -44,6 +44,7 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 | Bank of Tanzania rate with manual fallback | `exchange_rates.source` (bot, manual), `rate_date` | DEC-021 |
 | Permanent deletion by Super admin only | `properties.deleted_at` (soft delete) | DEC-028 |
 | Search areas: Dar es Salaam first | `locations` (10 Dar es Salaam areas + Kisemvule, Pwani) | DEC-064 |
+| Staff type new locations; agents' additions reviewed | `locations.is_reviewed`, `locations.created_by` | DEC-124 |
 
 ## Starting data (`seed.sql`)
 9 categories · 7 Insights categories · 16 amenities · 11 locations · 5 price display options · 11 settings (names, contacts, WhatsApp, emails, locale, unlinked social accounts) · 1 Super admin (`admin@masakigreenrealty.co.tz`, no password).
@@ -52,6 +53,7 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 - **F24** (`upgrade-f24-newsletter.sql`): `newsletter_subscribers.confirmed_at` (double opt-in, DEC-109). Included in `schema.sql` for new installations.
 - **B13a** (`upgrade-b13a-insights.sql`): `blog_categories.is_active`, and the 7 Insights categories as starting data (DEC-111).
 - **B13b** (`upgrade-b13b-content.sql`): `faq_groups` and `faqs` tables, and `pages.show_draft_notice` (DEC-112).
+- **B21** (`upgrade-b21-locations.sql`, release 1.1.0): `locations.is_reviewed` and `locations.created_by` (typed locations on listings, DEC-124). Existing rows become reviewed with no "added by".
 - Anything else is recorded here when added.
 
 ## Tables and columns
@@ -177,10 +179,12 @@ pages ─< page_translations;  blog_categories ─< blog_posts >─< tags (post_
 | `slug` | varchar(160) | no |  | unique |
 | `sort_order` | smallint(5) unsigned | no | 0 |  |
 | `is_active` | tinyint(1) | no | 1 |  |
+| `is_reviewed` | tinyint(1) | no | 1 | indexed. 0 = added by an agent on the listing form, not yet reviewed by an admin (B21, DEC-124) |
+| `created_by` | bigint(20) unsigned | yes |  | → `users` (set null on delete). Who typed it in; NULL for seeded rows |
 | `created_at` | timestamp | yes |  |  |
 | `updated_at` | timestamp | yes |  |  |
 
-Unique together: (region, city, area).
+Unique together: (region, city, area). The app also treats names that differ only in capitals or spaces as the same location (`App\Support\Locations::findMatch`). A merge moves listings to another location and deletes the row (B21).
 
 ### `price_display_options`
 

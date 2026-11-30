@@ -39,11 +39,44 @@
                 </select>
             </div>
         </div>
-        <label for="location_id">Location</label>
-        <select id="location_id" name="location_id" required>
-            <option value="">Choose…</option>
-            @foreach ($locations as $l)<option value="{{ $l->id }}" @selected((int) $val('location_id') === $l->id)>{{ $l->label() }}</option>@endforeach
-        </select>
+        {{--
+          Location (B21, DEC-124). This plain list works without JavaScript; public/js/staff.js turns it
+          into a type-to-search box. A new area is only created when the listing is saved.
+        --}}
+        @php
+            $newLoc = old('new_location', []);
+            $addingNew = is_array($newLoc) && filled($newLoc['area'] ?? null);
+        @endphp
+        <div class="loc-field" id="loc-field" data-search-url="{{ $locationSearchUrl }}" data-show-unreviewed="{{ $isAdmin ? '1' : '0' }}">
+            <label for="location_id" id="location_label">Location</label>
+            <select id="location_id" name="location_id">
+                <option value="">Choose…</option>
+                @foreach ($locations as $l)<option value="{{ $l->id }}" @selected(! $addingNew && (int) $val('location_id') === $l->id)>{{ $l->label() }}{{ $l->is_reviewed ? '' : ' (unreviewed)' }}</option>@endforeach
+            </select>
+            <div class="loc-new" id="loc-new" data-adding="{{ $addingNew ? '1' : '0' }}">
+                <p class="loc-new-title small"><strong>Not in the list? Add a new area</strong></p>
+                <div class="row-3">
+                    <div class="loc-new-area">
+                        <label for="new_location_area">New area</label>
+                        <input id="new_location_area" name="new_location[area]" type="text" maxlength="120" value="{{ $newLoc['area'] ?? '' }}" placeholder="e.g. Kigamboni">
+                    </div>
+                    <div>
+                        <label for="new_location_city">City</label>
+                        <input id="new_location_city" name="new_location[city]" type="text" maxlength="80" list="loc-cities" value="{{ $newLoc['city'] ?? 'Dar es Salaam' }}">
+                    </div>
+                    <div>
+                        <label for="new_location_region">Region</label>
+                        <input id="new_location_region" name="new_location[region]" type="text" maxlength="80" list="loc-regions" value="{{ $newLoc['region'] ?? 'Dar es Salaam' }}">
+                    </div>
+                </div>
+                @if ($isAdmin && ($errors->has('new_location.reactivate') || ($newLoc['reactivate'] ?? false)))
+                    <label class="check"><input type="checkbox" name="new_location[reactivate]" value="1" @checked($newLoc['reactivate'] ?? false)> Switch it back on and use it</label>
+                @endif
+                <p class="muted small">{{ $isAdmin ? 'A new area is added to the list when you save, and goes live at once.' : 'A new area is added when you save. An admin reviews it before the listing is published.' }}</p>
+                <datalist id="loc-cities">@foreach ($placeNames['cities'] as $c)<option value="{{ $c }}"></option>@endforeach</datalist>
+                <datalist id="loc-regions">@foreach ($placeNames['regions'] as $r)<option value="{{ $r }}"></option>@endforeach</datalist>
+            </div>
+        </div>
         <label for="availability">Availability</label>
         <select id="availability" name="availability" required>
             @foreach (\App\Models\Property::AVAILABILITY as $k => $label)<option value="{{ $k }}" @selected($val('availability') === $k)>{{ $label }}</option>@endforeach

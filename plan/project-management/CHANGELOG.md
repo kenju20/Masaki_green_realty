@@ -2,6 +2,25 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-30 (B21 typed locations on listings — built, in review)
+- Pre-build questions (spec §10) answered by Kennedy for Alex: "yes" to all three recommendations: a new area's City and Region start as Dar es Salaam; a listing with an unreviewed location can't be approved until the location is reviewed; agents see reviewed locations plus their own. No decision changed, so no new DEC entry.
+- Built on branch `section/f-b21-typed-locations`:
+  - **Database:** `locations.is_reviewed` and `locations.created_by` (migration + `upgrade-b21-locations.sql`); `schema.sql` regenerated on MariaDB 10.11.
+  - **Listing form:** the Location select becomes an accessible type-to-search box in `public/js/staff.js`. It works without JavaScript.
+  - **Search route:** `GET /admin|agent/locations/search` (staff only, 60/min).
+  - **Saving:** new areas are saved with the listing in one transaction. Names that differ only in capitals or spaces count as the same (shared `App\Support\Locations`, also used by Admin > Lists > Locations). A switched-off match: admins can switch it back on, agents get a message.
+  - **Review:** Admin > Lists > Locations > Needs review (approve, rename, merge into a reviewed location). The count appears on the admin home page. Activity log entries were added.
+  - **Approval rule:** a listing can't be approved while its location is unreviewed. An admin also can't move a live listing to an unreviewed location.
+  - **Public filters:** `/api/property-filters` lists reviewed locations only.
+  - **Stylesheet:** a version stamp on `staff.css`, so browsers load the new styles.
+- **Release 1.1.0:** `VERSION`/`package.json` set to 1.1.0. `scripts/release.sh` and the release notes now ship `upgrade-*.sql` in the release's `sql/` folder.
+- **Tested:**
+  - 19 new Laravel tests (`LocationPickerTest`); all 334 Laravel tests pass.
+  - New browser test `e2e/staff-locations.spec.js`, desktop and phone, keyboard only, plus a no-JavaScript check. All 32 browser tests pass.
+  - `npm run lint` clean.
+  - The upgrade SQL was imported into a 1.0.0 database: the result matches a fresh `schema.sql`, and a second import is refused.
+- **Docs:** update notes `plan/docs/updates/1.1.0-b21-typed-locations.md` (changed files with server paths, SQL, cache step, checks), DATABASE_SCHEMA, DEPLOYMENT §1 and §3, TEST_PLAN, API, BUILD_PLAN, PROGRESS, MASTER_CHECKLIST, backend README, sql README, spec status.
+
 ## 2026-11-30 (B21 typed locations on listings — approved, not built)
 - Problem reported by Alex: on the listing form, super admins, admins and agents can only pick one of the predefined locations.
 - Recorded DEC-124 (approved by Alex: "Yes"); DEC-064 marked Partly superseded.

@@ -8,9 +8,9 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | B20 follow-up: Release published on GitHub's website |
-| Status | done (PR #52 merged 2026-11-27) |
-| Next | Release v1.0.0 is published (2026-11-27). Next: the staging install (T-013) and go-live (T-014), following plan/docs/GO_LIVE.md. New approved work: B21 typed locations on listings (DEC-124, spec plan/docs/LOCATION_PICKER_SPEC.md) |
+| Section | B21 Typed locations on listings (Phase F) |
+| Status | in review (branch section/f-b21-typed-locations, PR #55) |
+| Next | Release v1.0.0 is published (2026-11-27). Next: the staging install (T-013) and go-live (T-014), following plan/docs/GO_LIVE.md. B21 typed locations on listings (DEC-124) is built and waiting for Alex's review and merge; it ships as a small update (version 1.1.0, plan/docs/updates/1.1.0-b21-typed-locations.md) |
 | Last updated | 2026-11-30 |
 
 ## Sections
@@ -66,10 +66,11 @@ Status values: planned · in progress · in review · done.
 | E | F25 Remove sample content | done (merged 2026-11-27) | section/e-f25-remove-samples, PR #50 | Sample listing data and code removed; release assets 8.6 MB → 2.0 MB; build refuses sample content |
 | E | B20 Release | done (merged 2026-11-27) | section/e-b20-release, PR #51 |
 | E | B20 follow-up: publish on the website | in review | section/e-b20-release-publish, PR #52 | DEC-123. This workspace can't push tags; the workflow attaches the zip to a Release made on the website | DEC-122. Release zip, install test on PHP 8.5, GitHub Release on tag, GO_LIVE.md, staging address | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
-| F | B21 Typed locations on listings | planned | section/f-b21-typed-locations | DEC-124. Spec: plan/docs/LOCATION_PICKER_SPEC.md. Ship as a small update (DEPLOYMENT §3a) |
+| F | B21 Typed locations on listings | in review | section/f-b21-typed-locations, PR #55 | DEC-124. Spec: plan/docs/LOCATION_PICKER_SPEC.md. §10 answered with the three recommendations. Small update (DEPLOYMENT §3a), version 1.1.0, `upgrade-b21-locations.sql` |
 
 ## Note for the build agent (2026-11-30)
-- B21 is approved (DEC-124). Read `plan/docs/LOCATION_PICKER_SPEC.md`, confirm its §10 questions with Alex in your pre-build message, then build. The pull request must list the exact changed files with their server paths, include `upgrade-b21-locations.sql`, and give the cache step (DEPLOYMENT §3a).
+- B21 is built and in review. Its update notes (`plan/docs/updates/1.1.0-b21-typed-locations.md`) list the changed files for the live site. If you change any of those files before B21 is installed, update that list.
+- (Earlier) B21 is approved (DEC-124). Read `plan/docs/LOCATION_PICKER_SPEC.md`, confirm its §10 questions with Alex in your pre-build message, then build. The pull request must list the exact changed files with their server paths, include `upgrade-b21-locations.sql`, and give the cache step (DEPLOYMENT §3a).
 
 ## Note for the build agent (2026-11-27)
 - DEPLOYMENT §2.2, §2.10, §3 and `scripts/release-notes.template.md` corrected: `masaki-app.zip` already contains `masaki-app/`, so it is extracted in `/home/CPUSER`, not inside a pre-made `masaki-app` folder (approved by Alex; see CHANGELOG 2026-11-27). Keep this wording if you touch these files, and if the zip layout ever changes, update both.

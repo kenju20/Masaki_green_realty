@@ -11,6 +11,7 @@ use App\Support\ListingForm;
 use App\Support\PropertyInput;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -37,7 +38,12 @@ class ListingController extends Controller
     {
         $in = PropertyInput::from($request, false);
         $submit = $request->input('action') === 'submit';
-        $p = Property::createWith($in->details, $in->text, $in->amenities, $request->user(), $request->user(), $submit ? 'pending_review' : 'draft');
+        // One transaction: a typed new location is only kept if the listing saves (B21)
+        $p = DB::transaction(function () use ($in, $request, $submit) {
+            $in->saveLocation($request->user());
+
+            return Property::createWith($in->details, $in->text, $in->amenities, $request->user(), $request->user(), $submit ? 'pending_review' : 'draft');
+        });
         ActivityLog::record($request->user(), 'property.created', $p, ['reference' => $p->reference]);
         if ($submit) {
             ActivityLog::record($request->user(), 'property.submitted', $p);
@@ -63,9 +69,14 @@ class ListingController extends Controller
         $user = $request->user();
 
         $wasPublished = $listing->publication === 'published';
-        $resubmit = $wasPublished && $in->changesMoreThanAvailability($listing->load('translations', 'amenities'));
         $oldAvailability = $listing->availability;
-        $in->applyTo($listing);
+        $resubmit = DB::transaction(function () use ($in, $listing, $user, $wasPublished) {
+            $in->saveLocation($user); // a new location is a change, so a live listing goes back for approval
+            $resubmit = $wasPublished && $in->changesMoreThanAvailability($listing->load('translations', 'amenities'));
+            $in->applyTo($listing);
+
+            return $resubmit;
+        });
 
         if ($resubmit) {
             $listing->publication = 'pending_review';

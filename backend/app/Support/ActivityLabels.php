@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\AgentApplication;
 use App\Models\BlogPost;
 use App\Models\Enquiry;
+use App\Models\Location;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Support\Str;
@@ -63,6 +64,9 @@ class ActivityLabels
         'insight.archived' => 'Article archived',
         'insight.back_to_draft' => 'Article back to draft',
         'insight.deleted' => 'Article deleted',
+        'list.locations.added' => 'Location added on a listing form',
+        'list.locations.approved' => 'Location approved',
+        'list.locations.merged' => 'Locations merged',
         'faq.created' => 'FAQ question added',
         'faq.updated' => 'FAQ question edited',
         'team.created' => 'Team member added',
@@ -127,6 +131,7 @@ class ActivityLabels
             $item instanceof BlogPost => ['text' => $item->title, 'url' => route('admin.insights.edit', $item)],
             $item instanceof Enquiry => ['text' => 'Enquiry #'.$item->id.' from '.$item->name, 'url' => route('admin.enquiries.show', $item)],
             $item instanceof AgentApplication => ['text' => 'Application from '.$item->name, 'url' => route('admin.agents.application', $item)],
+            $item instanceof Location => ['text' => $item->label().($item->is_reviewed ? '' : ' (unreviewed)'), 'url' => route('admin.lists.index', $item->is_reviewed ? 'locations' : ['locations', 'show' => 'review'])],
             $item instanceof User => ['text' => $item->name, 'url' => $item->isAgent() ? route('admin.agents.show', $item) : ($item->isAdmin() ? route('admin.users.index') : null)],
             default => ['text' => $item->name ?? $item->title ?? class_basename($type).' #'.$id, 'url' => null],
         };

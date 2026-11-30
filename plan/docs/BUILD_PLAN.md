@@ -78,4 +78,4 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] F25 Remove sample listings, sample articles and the preview banner before launch (review item 13). Done: old built-in listing data (7 sample listings) and unused sample code removed, bundled photos cut from 115 to 11 files, release build fails if sample content returns.
 
 ## Phase F — Improvements after release
-- [ ] B21 **Typed locations on listings** (DEC-124): type-to-search Location field with "Add new" for super admins, admins and agents; duplicate check; agent-added locations reviewed by admin (approve, rename, merge); delivered as a small update. Spec: `plan/docs/LOCATION_PICKER_SPEC.md`. Branch `section/f-b21-typed-locations`.
+- [x] B21 **Typed locations on listings** (built 2026-11-30, in review; release 1.1.0) (DEC-124): type-to-search Location field with "Add new" for super admins, admins and agents; duplicate check; agent-added locations reviewed by admin (approve, rename, merge); delivered as a small update. Spec: `plan/docs/LOCATION_PICKER_SPEC.md`. Branch `section/f-b21-typed-locations`.
