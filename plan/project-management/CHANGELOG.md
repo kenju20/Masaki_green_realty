@@ -2,6 +2,12 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-11-30 (B21 typed locations on listings — approved, not built)
+- Problem reported by Alex: on the listing form, super admins, admins and agents can only pick one of the predefined locations.
+- Recorded DEC-124 (approved by Alex: "Yes"); DEC-064 marked Partly superseded.
+- New spec for the build agent: `plan/docs/LOCATION_PICKER_SPEC.md` (type-to-search location box with "Add new", duplicate check ignoring capitals and spaces, unreviewed agent-added locations with approve, rename and merge, same list for search and filters, delivery as a small update with the exact files, an SQL file and the cache step).
+- DEPLOYMENT.md: new §3a for small updates. BUILD_PLAN: new Phase F with B21. PROGRESS: B21 planned. No code changed.
+
 ## 2026-11-27 (Deployment fix: where to extract the app zip — in review)
 - Found while checking the v1.0.0 release against DEPLOYMENT.md: `masaki-app.zip` already contains the folder `masaki-app/` (`scripts/release.sh` step 7, and `scripts/release-install-test.sh` extracts it in the home folder), but DEPLOYMENT §2.2 and the release notes said to create `/home/CPUSER/masaki-app` and extract inside it, which gives `masaki-app/masaki-app`. Approved by Alex ("Yes").
 - DEPLOYMENT §2.2: unzip the release first, turn on Show Hidden Files, extract `masaki-app.zip` in `/home/CPUSER`, copy `public` including `.htaccess`. §2.10 (staging) and §3 (updates) changed the same way. `scripts/release-notes.template.md` matches. No code or release changed; the v1.0.0 zip's RELEASE_NOTES.md still has the old wording until the next release.

@@ -76,3 +76,6 @@ Safe to do first; the site stays a static build until Phase B.
 - [x] B19 Testing. Built: browser tests (desktop and phone), GitHub Actions on PHP 8.3 and 8.5 and MariaDB, TEST_PLAN.md with the manual install test, server-like rehearsal (DEC-121).
 - [r] B20 Release: build zip with `vendor` + `.sql`, test install on a subdomain, go live only with Alex's approval after a backup. Built: `scripts/release.sh`, install test from the zip on PHP 8.5, GitHub Release on a version tag, GO_LIVE.md (DEC-122). Still to do after merge: staging install (T-013) and go-live (T-014).
 - [x] F25 Remove sample listings, sample articles and the preview banner before launch (review item 13). Done: old built-in listing data (7 sample listings) and unused sample code removed, bundled photos cut from 115 to 11 files, release build fails if sample content returns.
+
+## Phase F — Improvements after release
+- [ ] B21 **Typed locations on listings** (DEC-124): type-to-search Location field with "Add new" for super admins, admins and agents; duplicate check; agent-added locations reviewed by admin (approve, rename, merge); delivered as a small update. Spec: `plan/docs/LOCATION_PICKER_SPEC.md`. Branch `section/f-b21-typed-locations`.
