@@ -1,6 +1,6 @@
 # Spec — Typed locations on listings (B21)
 
-Status: **approved, not built** (DEC-124, Alex "Yes", 2026-11-30). For the build agent.
+Status: **built, in review** (DEC-124, Alex "Yes", 2026-11-30; built 2026-11-30 on `section/f-b21-typed-locations`, §10 answers confirmed by Kennedy: all three recommendations). Update notes: `plan/docs/updates/1.1.0-b21-typed-locations.md`.
 Follow AGENTS.md: tell Alex what you will build before you start, build on branch `section/f-b21-typed-locations`, one pull request, then stop and wait.
 
 ## 1. The problem

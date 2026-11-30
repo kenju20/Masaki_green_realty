@@ -6,8 +6,8 @@ How the Masaki Green Realty site is tested (B19, DEC-121): the automatic checks,
 
 | Check | What it covers | How to run it |
 | --- | --- | --- |
-| **Laravel tests** (`backend/tests`, 315 tests) | Every rule on the server: roles, approvals, listings, search, prices, emails, SEO, brochures, dashboards, security, personal data, SQL files | `cd backend && php artisan test` |
-| **Browser tests** (`e2e/`, 13 journeys × desktop and phone) | The website as a visitor uses it, in a real browser, plus a staff sign-in. Every page is also checked for script errors and content blocked by the security policy | `npm run e2e:prepare` once (fills the throw-away database `mgr_e2e`), then `npm run e2e`. Locally with Chrome: `PW_CHROME=/usr/bin/google-chrome npm run e2e` |
+| **Laravel tests** (`backend/tests`, 334 tests) | Every rule on the server: roles, approvals, listings, search, prices, emails, SEO, brochures, dashboards, security, personal data, SQL files | `cd backend && php artisan test` |
+| **Browser tests** (`e2e/`, 15 journeys × desktop and phone) | The website as a visitor uses it, in a real browser, plus a staff sign-in and the listing form's Location box (`e2e/staff-locations.spec.js`). Every page is also checked for script errors and content blocked by the security policy | `npm run e2e:prepare` once (fills the throw-away database `mgr_e2e`), then `npm run e2e`. Locally with Chrome: `PW_CHROME=/usr/bin/google-chrome npm run e2e` |
 | **Lint and release build** | Code mistakes in the website, and that the release (pre-rendered pages included) builds | `npm run lint` and `npm run build:release` |
 | **GitHub Actions** (`.github/workflows/tests.yml`) | All of the above on every pull request and on `main`: Laravel tests on **PHP 8.3 and 8.5**, again on **MariaDB 10.11**, lint and build, browser tests | Runs by itself. The result shows on the pull request; a failed browser run attaches its report |
 
@@ -22,6 +22,7 @@ The browser tests use their own throw-away database and test accounts (`EndToEnd
 | Sign-in, roles, permissions | StaffAuthTest, PermissionsTest, ClientAuthTest, SecurityTest (every staff page × guest, client, agent, admin) | client sign-in; creating an account; staff sign-in | First Super admin password (§3.1) |
 | Agent applications and agents | AgentApplicationTest, AgentAdminTest, DashboardTest | agent application with a photo | Approval email arrives |
 | Listings: create, rules, approval | PropertyTest, ListingMediaTest | — | Upload real photos and a video |
+| Typed locations: add, duplicates, review, approval rule (B21) | LocationPickerTest | Location box by keyboard; new area added and approved; works without JavaScript | Type a known area and add a new one on the live site (update notes) |
 | Public listings and search filters | PublicListingsApiTest (every filter and sort), SpaTest | search; property page; save and compare; not found | — |
 | Prices and currency (both always shown) | ExchangeRateTest, PriceDisplayListTest, PublicListingsApiTest | property page (≈ TZS) | First rate from the Bank of Tanzania (K-016) |
 | Enquiries and routing | EnquiryTest, EmailTest | enquiry from a property page; missing fields | Emails reach the real mailboxes (K-022) |

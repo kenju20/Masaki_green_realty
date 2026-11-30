@@ -46,7 +46,7 @@ Internal details (file names, SQL, stack traces) never appear in API answers, ev
 | `GET` | `/api/properties/{slug}` | One listing: `property` (card plus description, highlights, floors, amenities, images, videos, agent) and `similar`. 410 if removed | Anyone | 120/min | Property page |
 | `GET` | `/api/properties/by-refs` | Cards for up to 50 references: `?refs=MGR-0001,MGR-0002` | Anyone | 120/min | Saved, Recently viewed |
 | `GET` | `/api/properties/compare` | Side-by-side details for up to 4 references: `?refs=` | Anyone | 120/min | Compare |
-| `GET` | `/api/property-filters` | Filter choices with counts: transactions, categories, locations (region → city → area), amenities, currencies, availability, sorts | Anyone | 120/min | Properties filters |
+| `GET` | `/api/property-filters` | Filter choices with counts: transactions, categories, locations (region → city → area; reviewed locations only, B21), amenities, currencies, availability, sorts | Anyone | 120/min | Properties filters |
 | `GET` | `/api/exchange-rate` | The saved USD/TZS rate: `rate` (rate, rate_date, source, source_label) or `null` | Anyone | 120/min | — |
 | `GET` | `/api/agents/{slug}` | An agent's public profile: `agent` (only the details the admin allows) | Anyone | — | — |
 | `POST` | `/api/agent-applications` | Become an agent (form with photo): name, email, phone, photo, bio, areas, specialty, accept_terms | Anyone | 5/hour | Become an agent |

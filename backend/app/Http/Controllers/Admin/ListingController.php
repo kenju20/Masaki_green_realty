@@ -12,6 +12,7 @@ use App\Support\ListingForm;
 use App\Support\PropertyInput;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -54,8 +55,14 @@ class ListingController extends Controller
     {
         $in = PropertyInput::from($request, true);
         $agent = $in->admin['agent_id'] ? User::find($in->admin['agent_id']) : null;
-        $p = Property::createWith($in->details, $in->text, $in->amenities, $agent, $request->user(), 'draft');
-        $in->applyTo($p); // featured and SEO fields
+        // One transaction: a typed new location is only kept if the listing saves (B21)
+        $p = DB::transaction(function () use ($in, $agent, $request) {
+            $in->saveLocation($request->user());
+            $p = Property::createWith($in->details, $in->text, $in->amenities, $agent, $request->user(), 'draft');
+            $in->applyTo($p); // featured and SEO fields
+
+            return $p;
+        });
         ActivityLog::record($request->user(), 'property.created', $p, ['reference' => $p->reference]);
 
         return redirect()->route('admin.listings.edit', $p)->with('status', "Draft {$p->reference} saved. Approve it to publish.");
@@ -63,13 +70,22 @@ class ListingController extends Controller
 
     public function edit(Property $listing): View
     {
-        return view('admin.listings.form', ListingForm::data($listing->load('translations', 'amenities', 'agent', 'creator', 'approver'), true));
+        $data = ListingForm::data($listing->load('translations', 'amenities', 'agent', 'creator', 'approver', 'location.creator'), true);
+        if ($listing->location && ! $listing->location->is_reviewed) {
+            $data['mergeTargets'] = \App\Models\Location::where('is_reviewed', true)->whereKeyNot($listing->location_id)
+                ->orderBy('region')->orderBy('city')->orderBy('area')->get();
+        }
+
+        return view('admin.listings.form', $data);
     }
 
     public function update(Request $request, Property $listing): RedirectResponse
     {
         $in = PropertyInput::from($request, true, $listing);
-        $in->applyTo($listing);
+        DB::transaction(function () use ($in, $listing, $request) {
+            $in->saveLocation($request->user());
+            $in->applyTo($listing);
+        });
         ActivityLog::record($request->user(), 'property.updated', $listing);
 
         return back()->with('status', 'Listing saved.');
@@ -78,6 +94,10 @@ class ListingController extends Controller
     public function approve(Request $request, Property $listing): RedirectResponse
     {
         $this->allow($listing, 'approve');
+        // Public pages never show an unreviewed location (B21, DEC-124)
+        if ($listing->location && ! $listing->location->is_reviewed) {
+            return back()->withErrors(['location' => "Review the new location {$listing->location->label()} first (approve, rename or merge it), then approve the listing."]);
+        }
         $from = $listing->publication;
         $listing->publication = 'published';
         $listing->review_comment = null;

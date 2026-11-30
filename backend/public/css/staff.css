@@ -179,3 +179,21 @@ tr.muted td { color: var(--muted); }
   .table.stack td { display: block; border: 0; padding: 4px 14px; }
 }
 .h3 { font-size: 1rem; margin: 16px 0 4px; color: var(--navy); }
+
+/* Location search box and review (B21, DEC-124) */
+.combo-box { position: relative; }
+.combo-list { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 0; padding: 4px 0; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgba(7, 39, 78, .12); max-height: 18rem; overflow-y: auto; }
+.combo-list [role="option"] { padding: .5rem .75rem; cursor: pointer; font-size: .92rem; }
+.combo-list [role="option"][aria-selected="true"], .combo-list [role="option"]:hover { background: #e7eef8; color: var(--navy); }
+.combo-list .combo-add { border-top: 1px solid var(--line); font-weight: 600; color: var(--navy); }
+.combo-help { margin: .25rem 0 0; }
+.loc-new { margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 6px; }
+.loc-new[hidden] { display: none; }
+.badge-unreviewed { background: #fff4d6; color: #7a5300; font-size: .72rem; }
+.tabs-sub a { font-size: .82rem; padding: .3rem .7rem; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.row-actions form { margin: 0; }
+.row-actions details.merge summary { margin-top: 4px; font-size: .85rem; }
+.row-actions details.merge form { display: flex; gap: 6px; margin-top: 6px; }
+.new-location form, .new-location details { margin-top: 8px; }
+.new-location details summary { margin-top: 8px; font-size: .9rem; }

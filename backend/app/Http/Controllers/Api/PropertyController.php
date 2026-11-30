@@ -122,7 +122,8 @@ class PropertyController extends Controller
         $byLocation = $props->countBy('location_id');
         $byAmenity = $props->flatMap(fn ($p) => $p->amenities->pluck('id'))->countBy();
 
-        $locations = Location::active()->get()->groupBy('region')->map(fn ($inRegion, $region) => [
+        // Only reviewed locations: an agent's new area appears once an admin has reviewed it (B21, DEC-124)
+        $locations = Location::active()->where('is_reviewed', true)->get()->groupBy('region')->map(fn ($inRegion, $region) => [
             'region' => $region,
             'count' => $inRegion->sum(fn ($l) => $byLocation[$l->id] ?? 0),
             'cities' => $inRegion->groupBy('city')->map(fn ($inCity, $city) => [

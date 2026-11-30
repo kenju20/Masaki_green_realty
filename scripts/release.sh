@@ -56,6 +56,7 @@ echo "== 4. One-time data files, exported from a throw-away database ($DB_DATABA
   && php artisan content:import-current --export="$BUILD/data" \
   && php artisan insights:import-drafts --export="$BUILD/data" >/dev/null)
 cp "$ROOT/backend/database/sql/schema.sql" "$ROOT/backend/database/sql/seed.sql" "$BUILD/data/"*.sql "$STAGE/sql/"
+cp "$ROOT/backend/database/sql/"upgrade-*.sql "$STAGE/sql/" # updates of an existing site (B21: from 1.1.0)
 cp -R "$BUILD/data/uploads/." "$STAGE/uploads/"
 
 echo "== 5. Release notes"

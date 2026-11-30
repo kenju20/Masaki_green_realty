@@ -71,6 +71,7 @@ php artisan test                  # run the tests
 - `App\Models\Property`: reference `MGR-0009` onwards (1–8 kept for the real listings, B6), address `title-area-reference` fixed once published, `Property::public()` = published + not deleted + agent not suspended.
 - `App\Support\PropertyInput`: the form rules, including category rules from `Category::NOT_ALLOWED` (keyed by category slug, which never changes).
 - Agent edits to a live listing: availability only → applies at once; anything else → back to Pending review (hidden).
+- **Location** (B21, DEC-124): a type-to-search box (`public/js/staff.js`) over the plain list. Suggestions from `GET /admin/locations/search?q=` and `/agent/locations/search?q=` (staff only, 60/min). "Add …" sends `new_location[area|city|region]`; `PropertyInput` reuses a match (ignoring capitals and spaces, `App\Support\Locations`) or creates the location in the listing's transaction. Agents' additions are unreviewed: Admin > Lists > Locations > Needs review (approve, rename, merge), and such a listing can't be approved until its location is reviewed.
 
 ## Photos and videos (B6, DEC-030, DEC-034, DEC-078, DEC-093, DEC-094)
 

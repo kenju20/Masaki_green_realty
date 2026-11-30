@@ -23,6 +23,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SpaController;
 use App\Http\Controllers\Staff\DashboardController;
 use App\Http\Controllers\Staff\EnquiryController;
+use App\Http\Controllers\Staff\LocationSearchController;
 use App\Http\Controllers\Staff\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -186,6 +187,12 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
         Route::put('{key}', [LegalPageController::class, 'update'])->name('update');
     });
 
+    // Reviewing locations typed in on the listing form (B21, DEC-124); rename uses the normal Save
+    Route::prefix('lists/locations/{id}')->name('admin.lists.locations.')->middleware('can:manage-content')->whereNumber('id')->group(function () {
+        Route::post('approve', [ListsController::class, 'approveLocation'])->name('approve');
+        Route::post('merge', [ListsController::class, 'mergeLocation'])->name('merge');
+    });
+
     Route::prefix('lists/{list}')->name('admin.lists.')->middleware('can:manage-content')
         ->where(['list' => 'categories|amenities|locations|price-display|insight-categories'])->group(function () {
             Route::get('/', [ListsController::class, 'index'])->name('index');
@@ -193,6 +200,12 @@ Route::prefix('admin')->middleware(['auth', 'role:super_admin,admin'])->group(fu
             Route::put('{id}', [ListsController::class, 'update'])->whereNumber('id')->name('update');
         });
 });
+
+// Location suggestions for the listing form's search box (B21, DEC-124): staff only, read-only
+foreach (['agent' => ['role:agent', 'can:manage-own-listings'], 'admin' => ['role:super_admin,admin', 'can:manage-own-listings']] as $area => $mw) {
+    Route::get("{$area}/locations/search", LocationSearchController::class)
+        ->middleware(['auth', ...$mw, 'throttle:60,1,location-search'])->name("{$area}.locations.search");
+}
 
 // Listing photos and videos (B6), same actions for agents (own listings) and admins
 foreach (['agent' => ['role:agent', 'can:manage-own-listings'], 'admin' => ['role:super_admin,admin', 'can:manage-own-listings']] as $area => $mw) {

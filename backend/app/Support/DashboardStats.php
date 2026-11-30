@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\AgentApplication;
 use App\Models\BlogPost;
 use App\Models\Enquiry;
+use App\Models\Location;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Support\Carbon;
@@ -29,6 +30,8 @@ class DashboardStats
             $todo[] = ['label' => 'Enquiries due for follow-up', 'count' => Enquiry::where('status', 'pending_follow_up')->count(), 'url' => route('admin.enquiries.index', ['status' => 'pending_follow_up'])];
         }
         if ($user->can('manage-content')) {
+            // Locations agents typed in on the listing form (B21, DEC-124)
+            $todo[] = ['label' => 'New locations to review', 'count' => Location::where('is_reviewed', false)->count(), 'url' => route('admin.lists.index', ['locations', 'show' => 'review'])];
             $todo[] = ['label' => 'Articles scheduled', 'count' => BlogPost::where('status', 'scheduled')->where('published_at', '>', now())->count(), 'url' => route('admin.insights.index', ['status' => 'scheduled']), 'info' => true];
         }
 
@@ -90,7 +93,7 @@ class DashboardStats
                 'when' => Carbon::parse($r->created_at)->timezone(config('app.timezone')),
                 'who' => $r->user_name ?? ($r->user_id ? 'Removed user' : 'Website or system'),
                 'action' => $r->action,
-                'label' => ActivityLabels::label($r->action),
+                'label' => ActivityLabels::label($r->action).(isset($details['summary']) ? ' ('.$details['summary'].')' : ''),
                 'subject' => ActivityLabels::subject($r->subject_type, $r->subject_id ? (int) $r->subject_id : null, $details),
             ];
         });
