@@ -3,6 +3,8 @@
 Status: **approved, not built** (DEC-125, Alex, 2026-12-02). For the build agent.
 Follow AGENTS.md: tell Alex what you will build before you start, build on branch `section/f-b22-listing-media`, one pull request, then stop and wait.
 
+> **Scope rule (Alex, 2026-12-02): the website works properly. Change only what these three fixes need.** No refactoring, renaming, restyling, dependency, settings, hosting or database changes, and no "while I'm here" improvements. Every other page, form and feature must keep working exactly as it does now. If something outside these three fixes looks wrong, report it to Alex instead of changing it.
+
 Alex's request (2 Dec 2026), word for word:
 > 1. Fix listing videos not displaying
 > 2. When uploading listing photos and videos should have uploading process...and warning for unsupported or more than required mbs.
@@ -16,7 +18,7 @@ Alex's request (2 Dec 2026), word for word:
 - Player: a video element with `controls`, `playsInline`, `preload="metadata"`, `src` = the video URL. **Leave out the `type` attribute**, so browsers that can play an iPhone `.mov` (H.264) do; if a browser can't play a file (`onError`), show "This browser can't play this video here. Open the video" with a link to the file.
 - The content security policy already allows it (`media-src 'self'`, `SecurityHeaders.php`); `public/uploads/.htaccess` serves video files. No change needed there.
 
-**Live PHP limits (checked):** Alex sent a cPanel screenshot on 2026-12-02 (MultiPHP INI Editor, masakigreenrealty.co.tz): `upload_max_filesize = 256M`, `post_max_size = 260M`, `memory_limit = 512M`, `max_execution_time = 300`. These meet DEPLOYMENT §2.1, so **the PHP limits are not what stops videos**; the cause is the missing player above. The same screen shows the domain on **PHP 8.3** (`ea-php83`), not 8.5 as the docs say; the app is tested on 8.3 and 8.5, so it works, but Alex decides whether to switch (not part of B22).
+**Live PHP limits (checked):** Alex sent a cPanel screenshot on 2026-12-02 (MultiPHP INI Editor, masakigreenrealty.co.tz): `upload_max_filesize = 256M`, `post_max_size = 260M`, `memory_limit = 512M`, `max_execution_time = 300`. These meet DEPLOYMENT §2.1, so **the PHP limits are not what stops videos**; the cause is the missing player above. The site runs **PHP 8.3** on purpose (DEC-126); B22 must work on it.
 
 ## 2. Upload progress and warnings (staff listing forms)
 Where: Admin and Agent > listing > Photos and Videos (`listings/_media.blade.php`, `ListingMediaController`, `public/js/staff.js`, `public/css/staff.css`).
