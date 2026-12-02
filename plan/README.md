@@ -25,6 +25,7 @@ This folder is the full plan for the Masaki Green Realty website: a company-run 
 | 10 | [docs/TEAM.md](docs/TEAM.md) | About page team text (original wording) |
 | 11 | [docs/LOCATION_PICKER_SPEC.md](docs/LOCATION_PICKER_SPEC.md) | B21 spec: typed locations on listings (DEC-124) |
 | 11a | [docs/updates/1.1.0-b21-typed-locations.md](docs/updates/1.1.0-b21-typed-locations.md) | B21 update notes: the changed files, the SQL file and the steps for the live site |
+| 11b | [docs/LISTING_MEDIA_SPEC.md](docs/LISTING_MEDIA_SPEC.md) | B22 spec: listing videos, upload progress, card photo carousel (DEC-125) |
 | 12 | [project-management/CHANGELOG.md](project-management/CHANGELOG.md) | History of changes, newest first |
 
 ## Folder layout

@@ -79,3 +79,4 @@ Safe to do first; the site stays a static build until Phase B.
 
 ## Phase F — Improvements after release
 - [x] B21 **Typed locations on listings** (built 2026-11-30, in review; release 1.1.0) (DEC-124): type-to-search Location field with "Add new" for super admins, admins and agents; duplicate check; agent-added locations reviewed by admin (approve, rename, merge); delivered as a small update. Spec: `plan/docs/LOCATION_PICKER_SPEC.md`. Branch `section/f-b21-typed-locations`.
+- [ ] B22 **Listing videos, upload progress, card photo carousel** (DEC-125): fix videos not showing on the property page; progress bar and type/size warnings on staff photo and video uploads; photo carousel on listing cards (auto-advance, swipe, arrows). Spec: `plan/docs/LISTING_MEDIA_SPEC.md`. Branch `section/f-b22-listing-media`.

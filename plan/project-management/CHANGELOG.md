@@ -2,6 +2,11 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-12-02 (B22 listing videos, upload progress, card photo carousel — approved, not built)
+- Asked by Alex: fix listing videos not displaying; upload progress and warnings for unsupported or too-large files; photos on listing cards that move on by themselves and can be swiped left and right.
+- Cause of the video bug found: the React property page (`src/pages/PropertyDetail.jsx`) never renders the videos the API returns. Alex's cPanel screenshot confirms the live PHP limits (upload 256M, post 260M, memory 512M, execution 300 s), so they are not the cause. It also shows PHP 8.3, which Alex chose on purpose (DEC-126, one line; no other docs changed). Scope rule added to the spec: change only what the three fixes need.
+- Recorded DEC-125. New spec for the build agent: `plan/docs/LISTING_MEDIA_SPEC.md`. BUILD_PLAN: B22 in Phase F. PROGRESS: B22 planned. No code changed (Alex: the build agent does it).
+
 ## 2026-11-30 (B21 typed locations on listings — built, in review)
 - Pre-build questions (spec §10) answered by Kennedy for Alex: "yes" to all three recommendations: a new area's City and Region start as Dar es Salaam; a listing with an unreviewed location can't be approved until the location is reviewed; agents see reviewed locations plus their own. No decision changed, so no new DEC entry.
 - Built on branch `section/f-b21-typed-locations`:
