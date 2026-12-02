@@ -216,6 +216,53 @@ class ListingMediaTest extends TestCase
         $this->actingAs($this->user('admin'))->get("/admin/listings/{$p->id}/edit")->assertOk()->assertSee('Upload photos');
     }
 
+    public function test_progress_bar_uploads_get_json_and_the_message_on_the_next_page(): void
+    {
+        $admin = $this->user('admin');
+        $p = $this->listing(null);
+        $edit = "/admin/listings/{$p->id}/edit";
+        $this->actingAs($admin)->from($edit)
+            ->post("/admin/listings/{$p->id}/photos", ['photos' => [UploadedFile::fake()->image('a.jpg')]], ['Accept' => 'application/json', 'X-Requested-With' => 'XMLHttpRequest'])
+            ->assertOk()->assertJsonPath('message', 'Photo added.');
+        $this->get($edit)->assertSee('Photo added.');
+        $this->from($edit)->postJson("/admin/listings/{$p->id}/videos", ['video' => UploadedFile::fake()->create('doc.pdf', 10, 'application/pdf')])
+            ->assertStatus(422)->assertJsonPath('errors.video.0', 'Videos must be MP4, WebM or MOV.');
+        $this->from($edit)->postJson("/admin/listings/{$p->id}/videos", ['video' => $this->mp4()])->assertOk()->assertJsonPath('message', 'Video added.');
+    }
+
+    public function test_the_upload_forms_carry_the_limits_for_the_browser_check(): void
+    {
+        $p = $this->listing(null);
+        $this->actingAs($this->user('admin'))->get("/admin/listings/{$p->id}/edit")->assertOk()
+            ->assertSee('data-upload="photos"', false)->assertSee('data-upload="video"', false)
+            ->assertSee('data-max-bytes="'.\App\Support\UploadLimits::videoBytes().'"', false)
+            ->assertSee('data-exts="mp4,webm,mov"', false);
+    }
+
+    public function test_an_upload_too_large_for_the_server_gives_a_plain_message(): void
+    {
+        $p = $this->listing(null);
+        $edit = url("/admin/listings/{$p->id}/edit");
+        $big = ['CONTENT_LENGTH' => (string) (\App\Support\UploadLimits::serverPostBytes() + 1), 'HTTP_REFERER' => $edit];
+        $this->actingAs($this->user('admin'));
+        $this->call('POST', "/admin/listings/{$p->id}/videos", [], [], [], $big)
+            ->assertRedirect($edit.'?upload_error=too_large#photos');
+        $this->call('POST', "/admin/listings/{$p->id}/videos", [], [], [], $big + ['HTTP_ACCEPT' => 'application/json'])
+            ->assertStatus(413)->assertJsonFragment(['message' => 'This upload is too large for the server (limit '.\App\Support\UploadLimits::mb(\App\Support\UploadLimits::serverPostBytes()).' in total). Choose a smaller file, or fewer photos at a time.']);
+        $this->get($edit.'?upload_error=too_large')->assertSee('too large for the server');
+    }
+
+    public function test_php_size_settings_are_read_in_bytes(): void
+    {
+        $L = \App\Support\UploadLimits::class;
+        $this->assertSame(2 * 1048576, $L::iniBytes('2M'));
+        $this->assertSame(1073741824, $L::iniBytes('1G'));
+        $this->assertSame(512 * 1024, $L::iniBytes('512k'));
+        $this->assertSame(0, $L::iniBytes(''));
+        $this->assertSame('15 MB', $L::mb(15 * 1048576));
+        $this->assertSame('1.5 MB', $L::mb(1572864));
+    }
+
     public function test_the_super_admin_sees_disk_usage(): void
     {
         Storage::disk('uploads')->put('properties/mgr-0009/a-1600.webp', str_repeat('x', 2048));

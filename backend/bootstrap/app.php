@@ -46,6 +46,23 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        // Upload bigger than the hosting's post_max_size (DEC-125): PHP drops the whole form before
+        // Laravel sees it, so there is no session to flash to. Say so in plain words instead of an
+        // error page: JSON for the progress-bar forms, otherwise back to the page with a flag.
+        $exceptions->render(function (\Illuminate\Http\Exceptions\PostTooLargeException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return null;
+            }
+            $limit = \App\Support\UploadLimits::mb(\App\Support\UploadLimits::serverPostBytes());
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'This upload is too large for the server (limit '.$limit.' in total). Choose a smaller file, or fewer photos at a time.'], 413);
+            }
+            $back = (string) $request->headers->get('referer');
+            $back = $back !== '' && parse_url($back, PHP_URL_HOST) === $request->getHost() ? $back : url($request->is('agent/*') ? '/agent' : '/admin');
+            $back = preg_replace('/([?&])upload_error=[^&#]*&?/', '$1', strtok($back, '#'));
+
+            return redirect(rtrim($back, '?&').(str_contains($back, '?') ? '&' : '?').'upload_error=too_large#photos');
+        });
         // One plain-words error shape for the API, never internal details (B17, DEC-119)
         $exceptions->render(fn (Throwable $e, Request $request) => \App\Exceptions\ApiErrors::render($e, $request));
     })->create();

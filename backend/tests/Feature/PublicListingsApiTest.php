@@ -169,6 +169,9 @@ class PublicListingsApiTest extends TestCase
         $this->assertSame('Photo 2', $card['cover']['alt']);
         $this->assertStringEndsWith('/uploads/properties/x/p2-800.webp', $card['cover']['url_800']);
         $this->assertSame(2, $card['photo_count']);
+        // Card carousel (DEC-125): the photos, cover first
+        $this->assertSame(['Photo 2', 'Photo 1'], array_column($card['photos'], 'alt'));
+        $this->assertStringEndsWith('/uploads/properties/x/p1-800.webp', $card['photos'][1]['url_800']);
         $this->assertSame('Spacious', $card['short_description']);
         // "Price on request" never reveals the amount
         $this->assertNull(collect($this->getJson('/api/properties')->json('data'))->firstWhere('reference', $onRequest->reference)['price']['amount']);

@@ -197,3 +197,9 @@ tr.muted td { color: var(--muted); }
 .row-actions details.merge form { display: flex; gap: 6px; margin-top: 6px; }
 .new-location form, .new-location details { margin-top: 8px; }
 .new-location details summary { margin-top: 8px; font-size: .9rem; }
+/* Upload checks and progress (DEC-125) */
+.upload-status { margin-top: 8px; } .upload-status ul { margin: 0; padding-left: 1.1rem; }
+.upload-progress { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.upload-progress progress { flex: 1 1 220px; height: 12px; accent-color: var(--green, #238411); }
+.upload-progress-label { font-size: .9rem; color: var(--navy, #07274e); font-weight: 600; }
+button:disabled { opacity: .55; cursor: not-allowed; }

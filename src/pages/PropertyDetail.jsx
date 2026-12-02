@@ -62,6 +62,33 @@ function Gallery({ p }) {
   )
 }
 
+/*
+  Listing videos (fix, DEC-125). Videos were uploaded and stored (B6) but the page never showed
+  them. They play as uploaded (no FFmpeg on the hosting, DEC-034); no `type` is given so browsers
+  that can play an iPhone .mov (H.264) do, and if one can't, a link to open the file is shown.
+*/
+function VideoItem({ v, n, title }) {
+  const [failed, setFailed] = useState(false)
+  const label = v.caption || (n > 1 ? `${title} video` : `${title} video tour`)
+  return (
+    <figure className="detail-video">
+      <video src={v.url} controls playsInline preload="metadata" aria-label={label} onError={() => setFailed(true)} />
+      {v.caption && <figcaption>{v.caption}</figcaption>}
+      {failed && <p className="detail-video-fallback">This browser can't play this video here. <a href={v.url} target="_blank" rel="noopener noreferrer">Open the video</a></p>}
+    </figure>
+  )
+}
+
+function Videos({ p }) {
+  if (!p.videos?.length) return null
+  return (
+    <div className="detail-block" id="videos">
+      <h2>{p.videos.length === 1 ? 'Video' : 'Videos'}</h2>
+      <div className="detail-videos">{p.videos.map((v, k) => <VideoItem key={v.url || k} v={v} n={p.videos.length} title={p.title} />)}</div>
+    </div>
+  )
+}
+
 function ShareBox({ p }) {
   const { COMPANY } = useCompany()
   const { toast } = useStore()
@@ -174,6 +201,7 @@ export default function PropertyDetail() {
             <div className="detail-main">
               <Gallery key={p.ref} p={p} />
               {p.imageNote && <p className="illus-note"><Icon name="info" size={14} /> {p.imageNote}</p>}
+              <Videos p={p} />
 
               <div className="spec-bar">
                 <div><small>Type</small><strong>{p.category}</strong></div>

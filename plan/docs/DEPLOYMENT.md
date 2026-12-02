@@ -1,6 +1,6 @@
 # Deployment Guide — Masaki Green Realty
 
-Status: draft, updated 2026-11-26 for B1; extract steps in §2.2, §2.10 and §3 corrected 2026-11-27; §3a small updates added 2026-11-30 (DEC-124) (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
+Status: draft, updated 2026-11-26 for B1; extract steps in §2.2, §2.10 and §3 corrected 2026-11-27; §3a small updates added 2026-11-30 (DEC-124); §2.1 upload-limit note 2026-12-02 (DEC-125) (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
 Applies to: Basic shared cPanel hosting, PHP 8.5, MariaDB 10.11, Apache 2.4. No SSH, no Composer, no FFmpeg (docs/HOSTING.md).
 Decisions: DEC-013, DEC-022, DEC-025, DEC-026, DEC-027, DEC-031, DEC-034.
 
@@ -49,6 +49,7 @@ To build by hand on a development computer: `npm ci`, `composer install` in `bac
 2. cPanel > Software > **Select PHP Version** > Extensions: make sure these are ticked: `pdo_mysql`, `mysqlnd`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `xml`, `ctype`, `curl`, `zip`, `gd`, `intl`, `bcmath`.
 3. cPanel > Software > **MultiPHP INI Editor** (domain): set
    - `upload_max_filesize = 256M` and `post_max_size = 260M` (videos are stored on the server, DEC-034; lower these if disk space is tight)
+     If these are lower than the website's limits (15 MB photo, 100 MB video), the upload forms show and use the lower number (DEC-125).
    - `memory_limit = 256M` (photo resizing on upload needs it, B6)
    - `max_file_uploads = 20` or more (agents upload up to 15 photos at a time, B6)
    - `max_execution_time = 120`

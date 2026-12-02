@@ -11,6 +11,9 @@ class PropertyPresenter
     /** Relations needed for card() / detail(). */
     public const CARD_WITH = ['translations', 'category', 'location', 'priceOption', 'images'];
 
+    /** Photos sent with each card for its carousel (cover first). */
+    public const CARD_PHOTOS = 10;
+
     public static function card(Property $p): array
     {
         $t = $p->text();
@@ -38,6 +41,10 @@ class PropertyPresenter
             'published_at' => $p->published_at?->toIso8601String(),
             'cover' => $cover ? self::image($cover) : null,
             'photo_count' => $p->images->count(),
+            // Card carousel (DEC-125): up to CARD_PHOTOS photos, cover first, small sizes only
+            'photos' => ($cover ? collect([$cover])->concat($p->images->reject(fn ($i) => $i->is($cover))) : collect())
+                ->take(self::CARD_PHOTOS)
+                ->map(fn ($i) => ['url_800' => $i->url(800), 'url_1600' => $i->url(1600), 'alt' => $i->alt])->values()->all(),
         ];
     }
 

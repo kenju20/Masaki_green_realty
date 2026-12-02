@@ -8,7 +8,8 @@ import { isNew } from './format'
 const STATUS = { available: 'Available', reserved: 'Reserved', sold: 'Sold', rented: 'Rented', unavailable: 'Unavailable' }
 
 export function toListing(c) {
-  const images = c.images ?? (c.cover ? [c.cover] : [])
+  // detail: every photo; card: up to 10 photos, cover first, for the card carousel (DEC-125)
+  const images = c.images ?? c.photos ?? (c.cover ? [c.cover] : [])
   const captions = [...new Set(images.map((i) => i.caption).filter(Boolean))]
   const added = (c.published_at || '').slice(0, 10)
   const code = c.price?.display?.code

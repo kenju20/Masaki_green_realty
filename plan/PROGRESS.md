@@ -8,10 +8,10 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | B21 Typed locations on listings (Phase F) |
-| Status | in review (branch section/f-b21-typed-locations, PR #55) |
+| Section | 1.1.1 Listing videos, upload progress, card photo carousel (Phase F) |
+| Status | in review (branch claude/project-thread-cx0mm7) |
 | Next | Release v1.0.0 is published (2026-11-27). Next: the staging install (T-013) and go-live (T-014), following plan/docs/GO_LIVE.md. B21 typed locations on listings (DEC-124) is built and waiting for Alex's review and merge; it ships as a small update (version 1.1.0, plan/docs/updates/1.1.0-b21-typed-locations.md) |
-| Last updated | 2026-11-30 |
+| Last updated | 2026-12-02 |
 
 ## Sections
 | Phase | Section | Status | Branch / PR | Notes |
@@ -67,6 +67,7 @@ Status values: planned · in progress · in review · done.
 | E | B20 Release | done (merged 2026-11-27) | section/e-b20-release, PR #51 |
 | E | B20 follow-up: publish on the website | in review | section/e-b20-release-publish, PR #52 | DEC-123. This workspace can't push tags; the workflow attaches the zip to a Release made on the website | DEC-122. Release zip, install test on PHP 8.5, GitHub Release on tag, GO_LIVE.md, staging address | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
 | F | B21 Typed locations on listings | in review | section/f-b21-typed-locations, PR #55 | DEC-124. Spec: plan/docs/LOCATION_PICKER_SPEC.md. §10 answered with the three recommendations. Small update (DEPLOYMENT §3a), version 1.1.0, `upgrade-b21-locations.sql` |
+| F | 1.1.1 Listing videos, upload progress, card photo carousel | in review | claude/project-thread-cx0mm7 | DEC-125. Videos now show on the property page; upload progress and warnings; card photo carousel. Small update with website rebuild: plan/docs/updates/1.1.1-listing-media.md |
 
 ## Note for the build agent (2026-11-30)
 - B21 is built and in review. Its update notes (`plan/docs/updates/1.1.0-b21-typed-locations.md`) list the changed files for the live site. If you change any of those files before B21 is installed, update that list.

@@ -2,6 +2,14 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-12-02 (1.1.1 listing videos, upload progress, card photo carousel — built, in review)
+- Asked by Alex (DEC-125). Branch `claude/project-thread-cx0mm7`. Update notes: `plan/docs/updates/1.1.1-listing-media.md`.
+- **Fix: videos not displaying.** Cause: the React property page never rendered `videos` from the API (B6 stored them; only the staff pages showed them). Added a Videos section (`src/pages/PropertyDetail.jsx`); no `type` on the video so iPhone .mov files play where the browser can; a link to the file if it can't.
+- **Uploads:** `public/js/staff.js` checks file type, size, count and total before sending and uploads with a progress bar (percent and MB), then reloads with the result. The server checks again (`ListingMediaController`) with limits from the new `App\Support\UploadLimits` (the lower of the website limit and PHP's `upload_max_filesize`/`post_max_size`). Clear messages for a file that didn't arrive and for uploads over `post_max_size` (`bootstrap/app.php`, `?upload_error=too_large`). The forms show the server limit when it is lower than the website's.
+- **Card carousel:** the listings API card gains `photos` (up to 10, cover first, `PropertyPresenter::CARD_PHOTOS`); new `src/components/CardPhotos.jsx` (scroll-snap swipe, arrows, dots, 4 s auto-advance, loads one photo ahead). No new packages.
+- Tests: 4 new backend tests (JSON upload replies, limits in the forms, too-large upload, php.ini sizes) and the card `photos` check; full suite 338/338 passing. Browser check (Chromium desktop and Pixel 7): wrong type and too-big warnings, progress bar, upload, the video plays on the property page (4 s test clip), cards auto-advance, arrows and swipe.
+- Version 1.1.1. Small update (DEPLOYMENT §3a) **with a website rebuild** (`assets/` and `resources/spa/`); no database change.
+
 ## 2026-11-30 (B21 typed locations on listings — built, in review)
 - Pre-build questions (spec §10) answered by Kennedy for Alex: "yes" to all three recommendations: a new area's City and Region start as Dar es Salaam; a listing with an unreviewed location can't be approved until the location is reviewed; agents see reviewed locations plus their own. No decision changed, so no new DEC entry.
 - Built on branch `section/f-b21-typed-locations`:
