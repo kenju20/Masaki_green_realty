@@ -16,7 +16,7 @@ Alex's request (2 Dec 2026), word for word:
 - Player: a video element with `controls`, `playsInline`, `preload="metadata"`, `src` = the video URL. **Leave out the `type` attribute**, so browsers that can play an iPhone `.mov` (H.264) do; if a browser can't play a file (`onError`), show "This browser can't play this video here. Open the video" with a link to the file.
 - The content security policy already allows it (`media-src 'self'`, `SecurityHeaders.php`); `public/uploads/.htaccess` serves video files. No change needed there.
 
-**Live PHP limits (checked):** Alex sent a cPanel screenshot on 2026-12-02 (MultiPHP INI Editor, masakigreenrealty.co.tz): `upload_max_filesize = 256M`, `post_max_size = 260M`, `memory_limit = 512M`, `max_execution_time = 300`. These meet DEPLOYMENT §2.1, so **the PHP limits are not what stops videos**; the cause is the missing player above. The same screen shows the domain on **PHP 8.3** (`ea-php83`), not 8.5 as the docs say; the app is tested on 8.3 and 8.5, so it works, but Alex decides whether to switch (not part of B22).
+**Live PHP limits (checked):** Alex sent a cPanel screenshot on 2026-12-02 (MultiPHP INI Editor, masakigreenrealty.co.tz): `upload_max_filesize = 256M`, `post_max_size = 260M`, `memory_limit = 512M`, `max_execution_time = 300`. These meet DEPLOYMENT §2.1, so **the PHP limits are not what stops videos**; the cause is the missing player above. The domain runs **PHP 8.3** on purpose (DEC-126); test B22 on 8.3 and 8.5 as CI does.
 
 ## 2. Upload progress and warnings (staff listing forms)
 Where: Admin and Agent > listing > Photos and Videos (`listings/_media.blade.php`, `ListingMediaController`, `public/js/staff.js`, `public/css/staff.css`).

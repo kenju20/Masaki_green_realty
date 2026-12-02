@@ -1,7 +1,7 @@
 # Deployment Guide — Masaki Green Realty
 
 Status: draft, updated 2026-11-26 for B1; extract steps in §2.2, §2.10 and §3 corrected 2026-11-27; §3a small updates added 2026-11-30 (DEC-124) (Laravel 13 app in `backend/`, DEC-081). Folder names in §2.2, §2.4 and §2.6 match the code. Release zip and SQL file names are confirmed in B2 and B20.
-Applies to: Basic shared cPanel hosting, PHP 8.5, MariaDB 10.11, Apache 2.4. No SSH, no Composer, no FFmpeg (docs/HOSTING.md).
+Applies to: Basic shared cPanel hosting, PHP 8.3 on the live site (DEC-126; 8.5 also supported), MariaDB 10.11, Apache 2.4. No SSH, no Composer, no FFmpeg (docs/HOSTING.md).
 Decisions: DEC-013, DEC-022, DEC-025, DEC-026, DEC-027, DEC-031, DEC-034.
 
 Placeholders used below: `CPUSER` = your cPanel username, `example DB names` = whatever cPanel creates (it adds `CPUSER_` in front).
@@ -45,7 +45,7 @@ To build by hand on a development computer: `npm ci`, `composer install` in `bac
 ## 2. First installation
 
 ### 2.1 Choose PHP and extensions
-1. cPanel > Software > **MultiPHP Manager**: set the domain to **PHP 8.5**.
+1. cPanel > Software > **MultiPHP Manager**: set the domain to **PHP 8.3** (what the live site uses, DEC-126) or 8.5; both are tested.
 2. cPanel > Software > **Select PHP Version** > Extensions: make sure these are ticked: `pdo_mysql`, `mysqlnd`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `xml`, `ctype`, `curl`, `zip`, `gd`, `intl`, `bcmath`.
 3. cPanel > Software > **MultiPHP INI Editor** (domain): set
    - `upload_max_filesize = 256M` and `post_max_size = 260M` (videos are stored on the server, DEC-034; lower these if disk space is tight)
@@ -108,9 +108,9 @@ Cron is how the site runs jobs on its own: the daily Bank of Tanzania rate updat
 - Common Settings: **Once Per Five Minutes** (`*/5 * * * *`)
 - Command:
   ```
-  /opt/cpanel/ea-php85/root/usr/bin/php /home/CPUSER/masaki-app/artisan schedule:run >> /dev/null 2>&1
+  /opt/cpanel/ea-php83/root/usr/bin/php /home/CPUSER/masaki-app/artisan schedule:run >> /dev/null 2>&1
   ```
-  Replace `CPUSER` with your cPanel username. If the PHP path doesn't exist on your server, use `/usr/local/bin/php` instead, or ask the host for "the PHP 8.5 command-line path".
+  Replace `CPUSER` with your cPanel username. If the PHP path doesn't exist on your server, use `/usr/local/bin/php` instead, or ask the host for "the PHP 8.3 command-line path". Use the same PHP version as the website (8.3 on the live site, DEC-126); a cron line made earlier with `ea-php85` also works.
 - Leave "Cron Email" empty, or put your email in it for one day to see any errors, then remove it.
 
 What the schedule runs (set in the code, `backend/routes/console.php`; B12, DEC-106):

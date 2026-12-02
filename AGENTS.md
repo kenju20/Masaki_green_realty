@@ -43,7 +43,7 @@ Update the plan in the same piece of work as the change:
 - Company-run real estate website for Masaki Green Realty, Dar es Salaam, Tanzania. **Not a marketplace.** Agents apply and are approved by admin; every listing is approved by admin.
 - Audience: Tanzanian clients and international buyers and tenants (USA, Europe, Australia, Canada, China and others) (DEC-061).
 - Roles: Super admin, Admin, Agent, Client (basic register/login), public visitor.
-- Stack: existing **React + Vite** frontend (improve, don't replace), **Laravel** backend on PHP 8.5, **MariaDB 10.11**.
+- Stack: existing **React + Vite** frontend (improve, don't replace), **Laravel** backend on PHP 8.3 (live site, DEC-126; must also run on 8.5), **MariaDB 10.11**.
 - Hosting: Basic shared cPanel. **No SSH, no Composer, no FFmpeg.** Releases ship the `vendor` folder and `.sql` files; scheduled jobs run through one cPanel cron line with admin-button fallbacks.
 - Brand: navy #07274e, green #238411, white #FFFFFF. Approved logo set in `plan/assets/brand/logo/`.
 - Currency: TZS and USD. The agent's price is official; the converted price is shown as "approx." with the Bank of Tanzania rate date.
