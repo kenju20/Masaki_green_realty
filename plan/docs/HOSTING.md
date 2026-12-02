@@ -11,7 +11,7 @@ Related: DEC-013, DEC-022, DEC-026 and PND-003 in project-management/DECISIONS.m
 | cPanel version | 138.0 (build 28) |
 | Web server | Apache 2.4.71 |
 | Database | MariaDB 10.11.19 |
-| PHP | **8.3 on the live domain** (`ea-php83`, Alex's choice, 2026-12-02, DEC-126). 8.5 is also installed |
+| PHP | 8.5 (confirmed by Alex) |
 | Architecture / OS | x86_64, Linux (kernel 6.12, EL10, CloudLinux "lve") |
 | Shared IP address | 169.58.230.169 |
 | Mail | sendmail at /usr/sbin/sendmail |
@@ -19,7 +19,7 @@ Related: DEC-013, DEC-022, DEC-026 and PND-003 in project-management/DECISIONS.m
 
 ## What this means for the build
 
-- **Laravel (DEC-026, DEC-081):** Laravel 13 supports PHP 8.3–8.5 and MariaDB 10.11. The live domain runs **PHP 8.3** (Alex switched back from 8.5 because the site works on 8.3, DEC-126); 8.5 also works. Live php.ini (checked 2026-12-02): upload_max_filesize 256M, post_max_size 260M, memory_limit 512M, max_execution_time 300. The `vendor` folder is built on the developer's computer targeting PHP 8.3, which runs on 8.5.
+- **Laravel (DEC-026, DEC-081):** Laravel 13 supports PHP 8.3–8.5 and MariaDB 10.11. Select PHP 8.5 in cPanel MultiPHP Manager for the domain. The `vendor` folder is built on the developer's computer targeting PHP 8.3, which runs on 8.5.
 - **Database (DEC-022):** ship complete .sql files (schema + seed data) to import with phpMyAdmin. Target MariaDB 10.11 syntax.
 - **Email:** sendmail is present, so enquiry emails can be sent from the server. SMTP through the domain's mailbox is still recommended for better delivery.
 - **Shared "Basic" plan:** CPU, memory, disk space and file-count (inode) limits apply. Property photos are fine; many large videos may hit the disk limit.
