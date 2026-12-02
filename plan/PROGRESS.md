@@ -70,7 +70,7 @@ Status values: planned · in progress · in review · done.
 | F | B22 Listing videos, upload progress, card photo carousel | planned | section/f-b22-listing-media | DEC-125. Spec: plan/docs/LISTING_MEDIA_SPEC.md. Website (React) changes too: confirm delivery with Alex (spec §6 Q3) |
 
 ## Note for the build agent (2026-12-02)
-- B22 is approved (DEC-125). Read `plan/docs/LISTING_MEDIA_SPEC.md`, confirm its §6 questions with Alex in your pre-build message, then build. The video bug's cause is already found (spec §1). Live PHP `upload_max_filesize` is already 256M (Alex, 2026-12-02); `post_max_size` 260M still to confirm. The pull request must list the exact changed files with their server paths, including the rebuilt website files if delivered as a small update, the PHP upload-limit check and the cache step (spec §5). No SQL change.
+- B22 is approved (DEC-125). Read `plan/docs/LISTING_MEDIA_SPEC.md`, confirm its §6 questions with Alex in your pre-build message, then build. The video bug's cause is already found (spec §1). Live PHP limits checked by Alex (2026-12-02): upload 256M, post 260M, memory 512M, execution 300 s. The live domain runs PHP 8.3, not 8.5 (open question for Alex, outside B22). The pull request must list the exact changed files with their server paths, including the rebuilt website files if delivered as a small update, the PHP upload-limit check and the cache step (spec §5). No SQL change.
 
 ## Note for the build agent (2026-11-30)
 - B21 is built and in review. Its update notes (`plan/docs/updates/1.1.0-b21-typed-locations.md`) list the changed files for the live site. If you change any of those files before B21 is installed, update that list.

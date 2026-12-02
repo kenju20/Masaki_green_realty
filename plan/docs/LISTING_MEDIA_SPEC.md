@@ -16,7 +16,7 @@ Alex's request (2 Dec 2026), word for word:
 - Player: a video element with `controls`, `playsInline`, `preload="metadata"`, `src` = the video URL. **Leave out the `type` attribute**, so browsers that can play an iPhone `.mov` (H.264) do; if a browser can't play a file (`onError`), show "This browser can't play this video here. Open the video" with a link to the file.
 - The content security policy already allows it (`media-src 'self'`, `SecurityHeaders.php`); `public/uploads/.htaccess` serves video files. No change needed there.
 
-**Live PHP limits (checked):** Alex confirmed on 2026-12-02 that the live site's `upload_max_filesize` is **256M**, so this limit is not what stops videos. Still check that `post_max_size` is **260M** (DEPLOYMENT §2.1; not yet confirmed): if it is lower, large uploads are dropped. Item 2 below shows the server's limit on the form, which makes any mismatch visible.
+**Live PHP limits (checked):** Alex sent a cPanel screenshot on 2026-12-02 (MultiPHP INI Editor, masakigreenrealty.co.tz): `upload_max_filesize = 256M`, `post_max_size = 260M`, `memory_limit = 512M`, `max_execution_time = 300`. These meet DEPLOYMENT §2.1, so **the PHP limits are not what stops videos**; the cause is the missing player above. The same screen shows the domain on **PHP 8.3** (`ea-php83`), not 8.5 as the docs say; the app is tested on 8.3 and 8.5, so it works, but Alex decides whether to switch (not part of B22).
 
 ## 2. Upload progress and warnings (staff listing forms)
 Where: Admin and Agent > listing > Photos and Videos (`listings/_media.blade.php`, `ListingMediaController`, `public/js/staff.js`, `public/css/staff.css`).
@@ -61,7 +61,7 @@ A **small update** (DEPLOYMENT §3a), **no database change** (no SQL file), `ven
 **Different from B21: the React website changes** (items 1 and 3). DEPLOYMENT §3a says a website change means a full release; §6 Q3 asks Alex which way. If a small update: the files must include the rebuilt website, i.e. after `npm run build:release`, **`backend/resources/spa/`** (→ `masaki-app/resources/spa/`, whole folder) and **`backend/public/assets/`** (→ `public_html/assets/`, new files; old ones may stay), besides the changed PHP, Blade, `staff.js` and `staff.css` files.
 In the pull request **and** in `plan/docs/updates/1.1.1-listing-media.md`, give:
 1. The exact list of changed files with where each goes on the server.
-2. The PHP limits check (MultiPHP INI Editor): `upload_max_filesize = 256M` is already set (Alex, 2026-12-02); confirm `post_max_size = 260M` and `max_execution_time = 120`.
+2. PHP limits: already correct on the live site (§1, checked 2026-12-02). Only repeat the check if the update notes are reused for another server.
 3. The cache step: delete `masaki-app/bootstrap/cache/*.php`, then Super admin > Settings > Clear cache. Browsers: Ctrl+F5.
 4. A short check list after updating (the browser checks in §4, done by hand).
 As with B21, also put an upload kit in the project folder `deployment/update-1.1.1-listing-media/` (files zip in the server's folder layout, extracted in `/home/CPUSER`, plus `UPDATE_STEPS.md` in plain steps).
