@@ -2,6 +2,11 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-12-03 (B22 merged and released)
+- PR #58 merged after all checks passed: Laravel tests on PHP 8.3/8.5 with SQLite and MariaDB, browser tests, and the release zip install test.
+- Release **v1.1.1** published on GitHub on Kennedy's instruction; the workflow attaches `masaki-green-realty-v1.1.1.zip`. Not yet installed on the live site: see `plan/docs/updates/1.1.1-listing-media.md` (backup first, no SQL).
+- PROGRESS, MASTER_CHECKLIST and BUILD_PLAN mark B22 done.
+
 ## 2026-12-03 (B22 listing videos, upload progress, card photo carousel — built, in review)
 - Pre-build questions (spec §6) answered by Kennedy for Alex: photos move on every **4 seconds**; up to **10 photos** per card; delivered as a **full release** (not the recommended small update). Recorded in DEC-125's notes; no decision changed.
 - Built on branch `section/f-b22-listing-media` (closed PR #56 used as reference only, not merged):
