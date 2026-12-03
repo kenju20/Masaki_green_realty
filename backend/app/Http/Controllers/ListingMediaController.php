@@ -7,6 +7,8 @@ use App\Models\PropertyImage;
 use App\Models\PropertyVideo;
 use App\Support\ActivityLog;
 use App\Support\ImageProcessor;
+use App\Support\UploadLimits;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +20,8 @@ use Illuminate\Validation\ValidationException;
  * Photos: up to 30, 15 MB each, JPG/PNG/WebP → WebP 800 + 1600 px; cover, order, caption, ALT.
  * Videos: up to 3, 100 MB each, MP4/WebM/MOV, stored as uploaded (DEC-034, DEC-093).
  * An agent's media change on a live listing sends it back for approval (DEC-090, DEC-094).
+ * Uploads (B22, DEC-125): when the hosting's PHP limit is lower, that lower size is the limit
+ * (UploadLimits). The upload forms send with a progress bar (staff.js); those requests get JSON.
  */
 class ListingMediaController extends Controller
 {
@@ -25,17 +29,23 @@ class ListingMediaController extends Controller
 
     public const MAX_PHOTOS_PER_UPLOAD = 15;
 
-    public function storePhotos(Request $request, Property $listing): RedirectResponse
+    public function storePhotos(Request $request, Property $listing): RedirectResponse|JsonResponse
     {
         $this->authorizeListing($request, $listing);
+        $limit = UploadLimits::bytes('photo');
+        $max = UploadLimits::mb($limit);
+        $missing = 'A photo did not arrive. It may be larger than '.$max.'.';
         $request->validate([
             'photos' => ['required', 'array', 'max:'.self::MAX_PHOTOS_PER_UPLOAD],
-            'photos.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.self::MAX_PHOTO_KB],
+            'photos.*' => ['file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.intdiv($limit, 1024)],
         ], [
+            'photos.required' => 'Choose at least one photo. If you did, it may be larger than '.$max.'.',
             'photos.max' => 'Upload up to '.self::MAX_PHOTOS_PER_UPLOAD.' photos at a time.',
-            'photos.*.max' => 'Each photo must be 15 MB or smaller.',
+            'photos.*.max' => 'Each photo must be '.$max.' or smaller.',
             'photos.*.mimes' => 'Photos must be JPG, PNG or WebP.',
             'photos.*.image' => 'Photos must be JPG, PNG or WebP.',
+            'photos.*.file' => $missing,
+            'photos.*.uploaded' => $missing,
         ]);
         $files = $request->file('photos');
         $count = $listing->images()->count();
@@ -58,7 +68,7 @@ class ListingMediaController extends Controller
         }
         $this->changed($request, $listing, 'property.photos_added', ['count' => count($files)]);
 
-        return back()->with('status', count($files) === 1 ? 'Photo added.' : count($files).' photos added.');
+        return $this->uploaded($request, count($files) === 1 ? 'Photo added.' : count($files).' photos added.');
     }
 
     public function updatePhoto(Request $request, Property $listing, PropertyImage $photo): RedirectResponse
@@ -118,15 +128,21 @@ class ListingMediaController extends Controller
         return back()->with('status', 'Photo deleted.');
     }
 
-    public function storeVideo(Request $request, Property $listing): RedirectResponse
+    public function storeVideo(Request $request, Property $listing): RedirectResponse|JsonResponse
     {
         $this->authorizeListing($request, $listing);
+        $limit = UploadLimits::bytes('video');
+        $max = UploadLimits::mb($limit);
+        $missing = 'The video did not arrive. It may be larger than '.$max.'.';
         $request->validate([
-            'video' => ['required', 'file', 'mimetypes:'.implode(',', PropertyVideo::MIMES), 'max:'.PropertyVideo::MAX_KB],
+            'video' => ['required', 'file', 'mimetypes:'.implode(',', PropertyVideo::MIMES), 'max:'.intdiv($limit, 1024)],
             'caption' => ['nullable', 'string', 'max:200'],
         ], [
-            'video.max' => 'Videos must be 100 MB or smaller.',
+            'video.required' => 'Choose a video. If you did, it may be larger than '.$max.'.',
+            'video.max' => 'Videos must be '.$max.' or smaller.',
             'video.mimetypes' => 'Videos must be MP4, WebM or MOV.',
+            'video.file' => $missing,
+            'video.uploaded' => $missing,
         ]);
         if ($listing->videos()->count() >= PropertyVideo::MAX_PER_LISTING) {
             throw ValidationException::withMessages(['video' => 'A listing can have up to '.PropertyVideo::MAX_PER_LISTING.' videos.']);
@@ -141,7 +157,7 @@ class ListingMediaController extends Controller
         $listing->videos()->save($video);
         $this->changed($request, $listing, 'property.video_added', ['video_id' => $video->id]);
 
-        return back()->with('status', 'Video added.');
+        return $this->uploaded($request, 'Video added.');
     }
 
     public function destroyVideo(Request $request, Property $listing, PropertyVideo $video): RedirectResponse
@@ -152,6 +168,18 @@ class ListingMediaController extends Controller
         $this->changed($request, $listing, 'property.video_deleted', ['video_id' => $video->id]);
 
         return back()->with('status', 'Video deleted.');
+    }
+
+    /** Upload saved: the progress-bar form (Accept: application/json) gets JSON, then reloads to show the message. */
+    private function uploaded(Request $request, string $message): RedirectResponse|JsonResponse
+    {
+        if ($request->expectsJson()) {
+            session()->flash('status', $message);
+
+            return response()->json(['message' => $message]);
+        }
+
+        return back()->with('status', $message);
     }
 
     private function authorizeListing(Request $request, Property $listing): void

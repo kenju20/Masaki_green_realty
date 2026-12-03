@@ -62,6 +62,34 @@ function Gallery({ p }) {
   )
 }
 
+/*
+  Listing videos (B22, DEC-125). They were uploaded and stored (B6) but this page never showed
+  them. Played as uploaded (DEC-034). No `type` attribute, so browsers that can play an iPhone
+  .mov (H.264) do; if a browser can't play the file, a link to open it is shown instead.
+*/
+function VideoItem({ v, label }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <figure className="detail-video">
+      <video src={v.url} controls playsInline preload="metadata" aria-label={v.caption || label} onError={() => setFailed(true)} />
+      {v.caption && <figcaption>{v.caption}</figcaption>}
+      {failed && <p className="detail-video-fallback">This browser can't play this video here. <a href={v.url} target="_blank" rel="noopener noreferrer">Open the video</a></p>}
+    </figure>
+  )
+}
+
+function Videos({ p }) {
+  if (!p.videos.length) return null
+  return (
+    <div className="detail-block" id="videos">
+      <h2>{p.videos.length === 1 ? 'Video' : 'Videos'}</h2>
+      <div className="detail-videos">
+        {p.videos.map((v, k) => <VideoItem key={v.url || k} v={v} label={`${p.title} video ${k + 1}`} />)}
+      </div>
+    </div>
+  )
+}
+
 function ShareBox({ p }) {
   const { COMPANY } = useCompany()
   const { toast } = useStore()
@@ -174,6 +202,7 @@ export default function PropertyDetail() {
             <div className="detail-main">
               <Gallery key={p.ref} p={p} />
               {p.imageNote && <p className="illus-note"><Icon name="info" size={14} /> {p.imageNote}</p>}
+              <Videos p={p} />
 
               <div className="spec-bar">
                 <div><small>Type</small><strong>{p.category}</strong></div>

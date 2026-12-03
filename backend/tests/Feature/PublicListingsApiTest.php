@@ -174,6 +174,26 @@ class PublicListingsApiTest extends TestCase
         $this->assertNull(collect($this->getJson('/api/properties')->json('data'))->firstWhere('reference', $onRequest->reference)['price']['amount']);
     }
 
+    public function test_cards_carry_up_to_10_photos_cover_first_for_the_card_carousel(): void
+    {
+        // B22, DEC-125
+        $p = $this->make();
+        foreach (range(1, 12) as $i) {
+            $img = new PropertyImage(['alt' => 'Photo '.$i]);
+            $img->forceFill(['path' => "properties/x/p{$i}-1600.webp", 'sort_order' => $i, 'is_cover' => $i === 5]);
+            $p->images()->save($img);
+        }
+        $none = $this->make();
+
+        $cards = collect($this->getJson('/api/properties')->assertOk()->json('data'));
+        $photos = $cards->firstWhere('reference', $p->reference)['photos'];
+        $this->assertSame(['Photo 5', 'Photo 1', 'Photo 2', 'Photo 3', 'Photo 4', 'Photo 6', 'Photo 7', 'Photo 8', 'Photo 9', 'Photo 10'], array_column($photos, 'alt'));
+        $this->assertSame(['url_800', 'url_1600', 'alt'], array_keys($photos[0]));
+        $this->assertStringEndsWith('/uploads/properties/x/p5-800.webp', $photos[0]['url_800']);
+        $this->assertSame(12, $cards->firstWhere('reference', $p->reference)['photo_count']);
+        $this->assertSame([], $cards->firstWhere('reference', $none->reference)['photos']);
+    }
+
     public function test_one_listing_with_details_allowed_agent_fields_and_similar(): void
     {
         $agent = User::factory()->create(['email' => 'joy@example.test']);

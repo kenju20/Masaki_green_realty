@@ -8,10 +8,10 @@ Status values: planned · in progress · in review · done.
 | Item | Value |
 | --- | --- |
 | Phase | E — Content, SEO, dashboards, release (Phases A–D done) |
-| Section | B21 Typed locations on listings (Phase F) |
-| Status | in review (branch section/f-b21-typed-locations, PR #55) |
-| Next | Release v1.0.0 is published (2026-11-27). Next: the staging install (T-013) and go-live (T-014), following plan/docs/GO_LIVE.md. B21 typed locations on listings (DEC-124) is built and waiting for Alex's review and merge; it ships as a small update (version 1.1.0, plan/docs/updates/1.1.0-b21-typed-locations.md). New approved work: B22 listing videos, upload progress, card photo carousel (DEC-125, spec plan/docs/LISTING_MEDIA_SPEC.md) |
-| Last updated | 2026-12-02 |
+| Section | B22 Listing videos, upload progress, card photo carousel (Phase F) |
+| Status | in review (branch section/f-b22-listing-media) |
+| Next | Release v1.0.0 is published (2026-11-27). Next: the staging install (T-013) and go-live (T-014), following plan/docs/GO_LIVE.md. B21 typed locations on listings (DEC-124) is merged (PR #55, version 1.1.0). B22 listing videos, upload progress, card photo carousel (DEC-125) is built and waiting for Alex's review and merge; it ships as full release 1.1.1 (plan/docs/updates/1.1.1-listing-media.md) |
+| Last updated | 2026-12-03 |
 
 ## Sections
 | Phase | Section | Status | Branch / PR | Notes |
@@ -66,8 +66,8 @@ Status values: planned · in progress · in review · done.
 | E | F25 Remove sample content | done (merged 2026-11-27) | section/e-f25-remove-samples, PR #50 | Sample listing data and code removed; release assets 8.6 MB → 2.0 MB; build refuses sample content |
 | E | B20 Release | done (merged 2026-11-27) | section/e-b20-release, PR #51 |
 | E | B20 follow-up: publish on the website | in review | section/e-b20-release-publish, PR #52 | DEC-123. This workspace can't push tags; the workflow attaches the zip to a Release made on the website | DEC-122. Release zip, install test on PHP 8.5, GitHub Release on tag, GO_LIVE.md, staging address | | See BUILD_PLAN.md | | See BUILD_PLAN.md |
-| F | B21 Typed locations on listings | in review | section/f-b21-typed-locations, PR #55 | DEC-124. Spec: plan/docs/LOCATION_PICKER_SPEC.md. §10 answered with the three recommendations. Small update (DEPLOYMENT §3a), version 1.1.0, `upgrade-b21-locations.sql` |
-| F | B22 Listing videos, upload progress, card photo carousel | planned | section/f-b22-listing-media | DEC-125. Spec: plan/docs/LISTING_MEDIA_SPEC.md. Website (React) changes too: confirm delivery with Alex (spec §6 Q3) |
+| F | B21 Typed locations on listings | done (merged) | section/f-b21-typed-locations, PR #55 | DEC-124. Spec: plan/docs/LOCATION_PICKER_SPEC.md. §10 answered with the three recommendations. Small update (DEPLOYMENT §3a), version 1.1.0, `upgrade-b21-locations.sql` |
+| F | B22 Listing videos, upload progress, card photo carousel | in review | section/f-b22-listing-media | DEC-125. Spec: plan/docs/LISTING_MEDIA_SPEC.md. §6 answered by Kennedy: 4 seconds, up to 10 photos, **full release** (version 1.1.1, no SQL). Update notes: plan/docs/updates/1.1.1-listing-media.md |
 
 ## Note for the build agent (2026-12-02)
 - B22 is approved (DEC-125). Read `plan/docs/LISTING_MEDIA_SPEC.md`, confirm its §6 questions with Alex in your pre-build message, then build. The video bug's cause is already found (spec §1). Live PHP limits checked by Alex (2026-12-02): upload 256M, post 260M, memory 512M, execution 300 s. The live site runs PHP 8.3 by Alex's choice (DEC-126). **Change only what the three fixes need; the site works properly (spec scope rule).** The pull request must list the exact changed files with their server paths, including the rebuilt website files if delivered as a small update, the PHP upload-limit check and the cache step (spec §5). No SQL change.

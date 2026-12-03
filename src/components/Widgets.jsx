@@ -6,7 +6,7 @@ import { apiSend } from '../lib/api'
 import { approxPrice, bedsText, formatPrice, location, priceTag, rentSuffix, sizeLabel, txLabel } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import Icon from './Icon'
-import PropertyImage from './PropertyImage'
+import CardPhotos from './CardPhotos'
 
 /* ---------------- Property card ---------------- */
 export function PropertyCard({ p, layout = 'grid' }) {
@@ -15,8 +15,7 @@ export function PropertyCard({ p, layout = 'grid' }) {
   const inCompare = compare.includes(p.ref)
   return (
     <article className={`pcard pcard-${layout}`}>
-      <Link to={`/property/${p.slug}`} className="pcard-media" aria-label={`View ${p.title}`}>
-        <PropertyImage img={p.gallery[0]} alt={`${p.title} in ${p.area}`} label={false} />
+      <CardPhotos p={p}>
         <span className="pcard-badges">
           <span className={`badge badge-${p.tx}`}>{txLabel(p.tx)}</span>
           {p.featured && <span className="badge badge-feat"><Icon name="star" size={12} /> Featured</span>}
@@ -24,7 +23,7 @@ export function PropertyCard({ p, layout = 'grid' }) {
           {p.isNew && <span className="badge badge-new">New</span>}
         </span>
         {p.imageNote && <span className="pcard-sample">Artist’s impression</span>}
-      </Link>
+      </CardPhotos>
       <button className={`pcard-heart ${isSaved ? 'on' : ''}`} onClick={() => toggleSaved(p.ref)} aria-pressed={isSaved} aria-label={isSaved ? 'Remove from saved' : 'Save property'}>
         <Icon name="heart" size={18} />
       </button>

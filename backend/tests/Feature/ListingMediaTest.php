@@ -9,6 +9,7 @@ use App\Models\PriceDisplayOption;
 use App\Models\Property;
 use App\Models\PropertyImage;
 use App\Models\User;
+use App\Support\UploadLimits;
 use Database\Seeders\AmenitySeeder;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\LocationSeeder;
@@ -27,6 +28,8 @@ class ListingMediaTest extends TestCase
     {
         parent::setUp();
         Storage::fake('uploads');
+        // The live site's PHP limits (B22), so the tests don't depend on this computer's php.ini
+        UploadLimits::$fakeIni = ['upload_max_filesize' => '256M', 'post_max_size' => '260M'];
         $this->seed([CategorySeeder::class, LocationSeeder::class, AmenitySeeder::class, PriceDisplayOptionSeeder::class]);
     }
 
@@ -76,6 +79,7 @@ class ListingMediaTest extends TestCase
         foreach ($this->tempFiles as $f) {
             @unlink($f);
         }
+        UploadLimits::$fakeIni = null;
         parent::tearDown();
     }
 
@@ -214,6 +218,89 @@ class ListingMediaTest extends TestCase
         $this->actingAs($agent)->post("/agent/listings/{$p->id}/photos", ['photos' => [UploadedFile::fake()->image('1.jpg')]]);
         $this->get("/agent/listings/{$p->id}/edit")->assertOk()->assertSee('Upload photos')->assertSee('Cover')->assertSee('Upload video');
         $this->actingAs($this->user('admin'))->get("/admin/listings/{$p->id}/edit")->assertOk()->assertSee('Upload photos');
+    }
+
+    public function test_uploads_from_the_progress_bar_form_get_json_and_the_next_page_shows_the_message(): void
+    {
+        // B22, DEC-125
+        $admin = $this->user('admin');
+        $p = $this->listing(null);
+        $this->actingAs($admin);
+        $this->postJson("/admin/listings/{$p->id}/photos", ['photos' => [UploadedFile::fake()->image('a.jpg'), UploadedFile::fake()->image('b.jpg')]])
+            ->assertOk()->assertExactJson(['message' => '2 photos added.']);
+        $this->get("/admin/listings/{$p->id}/edit")->assertOk()->assertSee('2 photos added.');
+
+        $this->postJson("/admin/listings/{$p->id}/videos", ['video' => UploadedFile::fake()->create('tour.avi', 10, 'video/x-msvideo')])
+            ->assertStatus(422)->assertJsonPath('errors.video.0', 'Videos must be MP4, WebM or MOV.');
+        $this->postJson("/admin/listings/{$p->id}/videos", ['video' => $this->mp4()])->assertOk()->assertExactJson(['message' => 'Video added.']);
+        $this->get("/admin/listings/{$p->id}/edit")->assertSee('Video added.');
+        $this->postJson("/admin/listings/{$p->id}/photos", ['photos' => [UploadedFile::fake()->create('doc.pdf', 10, 'application/pdf')]])
+            ->assertStatus(422)->assertJsonPath('errors', fn ($e) => in_array('Photos must be JPG, PNG or WebP.', $e['photos.0'], true));
+
+        // Without JavaScript the forms work as before
+        $this->post("/admin/listings/{$p->id}/photos", ['photos' => [UploadedFile::fake()->image('c.jpg')]])->assertRedirect()->assertSessionHas('status', 'Photo added.');
+    }
+
+    public function test_the_edit_page_carries_the_effective_upload_limits(): void
+    {
+        $admin = $this->user('admin');
+        $p = $this->listing(null);
+        $this->actingAs($admin);
+        $this->get("/admin/listings/{$p->id}/edit")->assertOk()
+            ->assertSee('data-upload="photos" data-max-bytes="15728640" data-max-total="272629760" data-max-files="15"', false)
+            ->assertSee('data-upload="video" data-max-bytes="104857600"', false)
+            ->assertSee('up to 15 MB each')->assertSee('MP4, WebM or MOV, up to 100 MB.')
+            ->assertDontSee("The server's upload limit");
+
+        // A server whose PHP limit is lower: that number is used and the form says so
+        UploadLimits::$fakeIni = ['upload_max_filesize' => '2M', 'post_max_size' => '8M'];
+        $this->get("/admin/listings/{$p->id}/edit")->assertOk()
+            ->assertSee('data-max-bytes="2097152" data-max-total="8388608"', false)
+            ->assertSee("The server's upload limit is 2 MB (the website allows 100 MB).", false)
+            ->assertSee("The server's upload limit is 2 MB (the website allows 15 MB).", false);
+        $this->postJson("/admin/listings/{$p->id}/videos", ['video' => $this->mp4('tour.mp4', 3000)])
+            ->assertStatus(422)->assertJsonPath('errors.video.0', 'Videos must be 2 MB or smaller.');
+
+        // Room left in the listing limits the photos per upload
+        for ($i = 0; $i < 25; $i++) {
+            $img = new PropertyImage;
+            $img->forceFill(['path' => "properties/x/{$i}-1600.webp", 'sort_order' => $i + 1]);
+            $p->images()->save($img);
+        }
+        $this->get("/admin/listings/{$p->id}/edit")->assertSee('data-max-files="5"', false)->assertSee('and 5 at a time');
+    }
+
+    public function test_an_upload_larger_than_post_max_size_gets_a_plain_message_not_an_error_page(): void
+    {
+        $admin = $this->user('admin');
+        $p = $this->listing(null);
+        $edit = url("/admin/listings/{$p->id}/edit");
+        $this->actingAs($admin);
+        $huge = ['CONTENT_LENGTH' => (string) (20 * 1024 ** 3)];
+
+        $this->withServerVariables($huge)->withHeader('Referer', $edit)
+            ->post("/admin/listings/{$p->id}/videos")->assertRedirect($edit.'?upload_error=too_large');
+        $this->withServerVariables($huge)->withHeader('Referer', $edit.'?upload_error=too_large#videos')
+            ->post("/admin/listings/{$p->id}/videos")->assertRedirect($edit.'?upload_error=too_large');
+        $this->withServerVariables($huge)->postJson("/admin/listings/{$p->id}/photos")
+            ->assertStatus(413)->assertJsonPath('message', 'That upload was too large for the server (limit 260 MB in total), so nothing was saved.');
+        $this->withServerVariables([])->get($edit.'?upload_error=too_large')->assertOk()
+            ->assertSee('That upload was too large for the server (limit 260 MB in total), so nothing was saved.');
+        $this->assertSame(0, $p->videos()->count());
+    }
+
+    public function test_php_ini_sizes_are_read_in_bytes(): void
+    {
+        $this->assertSame(2 * 1024 ** 2, UploadLimits::iniBytes('2M'));
+        $this->assertSame(1024 ** 3, UploadLimits::iniBytes('1G'));
+        $this->assertSame(512 * 1024, UploadLimits::iniBytes('512K'));
+        $this->assertSame(512 * 1024, UploadLimits::iniBytes('512k'));
+        $this->assertSame(1048576, UploadLimits::iniBytes('1048576'));
+        $this->assertSame(0, UploadLimits::iniBytes(''));
+        $this->assertSame(0, UploadLimits::iniBytes(false));
+        $this->assertSame(0, UploadLimits::iniBytes('0'));
+        $this->assertSame(0, UploadLimits::iniBytes('-1'));
+        $this->assertSame(['100 MB', '1.5 MB', '512 KB'], [UploadLimits::mb(104857600), UploadLimits::mb(1572864), UploadLimits::mb(524288)]);
     }
 
     public function test_the_super_admin_sees_disk_usage(): void
