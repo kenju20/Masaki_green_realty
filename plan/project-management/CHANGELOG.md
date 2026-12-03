@@ -2,6 +2,25 @@
 
 Newest first. Records approved changes to requirements and documentation (and later, code).
 
+## 2026-12-03 (B22 listing videos, upload progress, card photo carousel — built, in review)
+- Pre-build questions (spec §6) answered by Kennedy for Alex: photos move on every **4 seconds**; up to **10 photos** per card; delivered as a **full release** (not the recommended small update). Recorded in DEC-125's notes; no decision changed.
+- Built on branch `section/f-b22-listing-media` (closed PR #56 used as reference only, not merged):
+  - **Videos on the property page:** a Video(s) section under the photos (`PropertyDetail.jsx`). It has no `type` attribute, so iPhone `.mov` files play where the browser can; if a browser can't play a file, it shows an "Open the video" link.
+  - **Upload limits:** new `App\Support\UploadLimits` uses the lower of the website's limit and PHP's `upload_max_filesize` / `post_max_size`. That number is used in the help text, the browser check and the server messages. A lower server limit is stated on the form.
+  - **Browser checks and progress** (`public/js/staff.js`, `staff.css`; no inline script, no package): type, size, photo count (room left in the listing) and total size are checked when files are chosen. Problems show in red, and the button is greyed out until the choice is fixed. While sending, a progress bar shows % and MB, then "Preparing the photos for the website…" or "Saving the video…". Leaving the page during an upload asks first. When done, the page reloads with the message.
+  - **Server:** the progress form gets JSON (`{message}`, or 422 `{errors}`). A file that did not arrive gets a plain message. An upload over `post_max_size` gets 413 JSON, or a redirect with `?upload_error=too_large` and a plain message on the page, never Laravel's error page. Without JavaScript the forms work as before.
+  - **Card photo carousel:** the API card gains `photos` (up to 10, cover first). New `src/components/CardPhotos.jsx`:
+    - scroll-snap swipe, arrows (hover/focus; always on touch screens), dots;
+    - auto-advance every 4 s while the card is at least 60% on screen and the tab is visible, with a random offset per card;
+    - pauses on hover, stops for good once used, off with reduced motion;
+    - only the shown and the next photo load.
+
+    The old hover zoom on card photos is removed (the spec asks for this).
+- **Release 1.1.1:** `VERSION`/`package.json`. No SQL file, `vendor` unchanged. Update notes: `plan/docs/updates/1.1.1-listing-media.md`. DEPLOYMENT §3 step 4 notes that 1.1.1 has no SQL file.
+- **Tested:**
+  - 5 new Laravel tests in `ListingMediaTest`: JSON upload and the message on the next page, 422 wrong type, the limits on the form (including a lower server limit), the too-large upload (redirect and 413), and `ini_get` size parsing. One new test in `PublicListingsApiTest` (card photos: order, at most 10). All 339 Laravel tests pass on PHP 8.3.
+  - New browser test `e2e/listing-media.spec.js` on desktop and phone. It covers the PDF warning with the button disabled, the too-big warning, and a small MP4 that uploads with the progress bar, then shows "Video added." and plays on the property page. It also covers the card dot moving after about 4 s, the arrow (desktop) or a real touch swipe (phone) changing the photo without opening the listing, auto-advance stopping once used, and tapping opening the listing. No script or content-security-policy errors. All 36 browser tests pass. `npm run lint` is clean.
+
 ## 2026-12-02 (B22 listing videos, upload progress, card photo carousel — approved, not built)
 - Asked by Alex: fix listing videos not displaying; upload progress and warnings for unsupported or too-large files; photos on listing cards that move on by themselves and can be swiped left and right.
 - Cause of the video bug found: the React property page (`src/pages/PropertyDetail.jsx`) never renders the videos the API returns. Alex's cPanel screenshot confirms the live PHP limits (upload 256M, post 260M, memory 512M, execution 300 s), so they are not the cause. It also shows PHP 8.3, which Alex chose on purpose (DEC-126, one line; no other docs changed). Scope rule added to the spec: change only what the three fixes need.

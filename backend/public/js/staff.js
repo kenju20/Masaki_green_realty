@@ -205,3 +205,153 @@
     }
   });
 })();
+
+/* Listing photo and video uploads (B22, DEC-125). <form data-upload="photos|video" data-max-bytes
+   data-max-total data-max-files data-exts data-types>: when files are chosen, check their type,
+   size, count and total size, and grey out the button until the choice is fixed; then send with a
+   progress bar. The server checks everything again. Without this script the form sends as before. */
+(function () {
+  var forms = document.querySelectorAll('form[data-upload]');
+  if (!forms.length || !window.FormData || !window.XMLHttpRequest) return;
+  var busy = false;
+  window.addEventListener('beforeunload', function (e) { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+  function size(bytes) {
+    if (bytes < 1048576) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    var v = bytes / 1048576;
+    return (v >= 10 || v === Math.floor(v) ? Math.round(v) : v.toFixed(1)) + ' MB';
+  }
+  function ext(name) { var m = /\.([^.]+)$/.exec(name || ''); return m ? m[1].toLowerCase() : ''; }
+
+  Array.prototype.forEach.call(forms, function (form) {
+    var input = form.querySelector('input[type=file]');
+    var button = form.querySelector('button[type=submit]');
+    var video = form.dataset.upload === 'video';
+    var maxBytes = parseInt(form.dataset.maxBytes, 10) || 0;
+    var maxTotal = parseInt(form.dataset.maxTotal, 10) || 0;
+    var maxFiles = parseInt(form.dataset.maxFiles, 10) || 1;
+    var exts = (form.dataset.exts || '').split(',');
+    var types = form.dataset.types;
+
+    // Problems and progress, right under the form
+    var box = document.createElement('div');
+    box.className = 'upload-status';
+    var msg = document.createElement('div');
+    msg.setAttribute('role', 'alert');
+    var bar = document.createElement('div');
+    bar.className = 'upload-progress';
+    bar.hidden = true;
+    var prog = document.createElement('progress');
+    prog.max = 100;
+    prog.value = 0;
+    var label = document.createElement('span');
+    label.className = 'upload-progress-label';
+    bar.appendChild(prog);
+    bar.appendChild(label);
+    box.appendChild(msg);
+    box.appendChild(bar);
+    form.parentNode.insertBefore(box, form.nextSibling);
+
+    function showErrors(lines) {
+      msg.textContent = '';
+      msg.className = lines.length ? 'alert alert-err' : '';
+      if (lines.length === 1) { msg.textContent = lines[0]; return; }
+      var ul = document.createElement('ul');
+      lines.forEach(function (l) { var li = document.createElement('li'); li.textContent = l; ul.appendChild(li); });
+      msg.appendChild(ul);
+    }
+
+    function check() {
+      var files = Array.prototype.slice.call(input.files || []), problems = [], total = 0;
+      if (files.length > maxFiles) {
+        problems.push(video ? 'Choose one video at a time.' : 'Choose up to ' + maxFiles + ' photos at a time (you chose ' + files.length + ').');
+      }
+      files.forEach(function (f) {
+        total += f.size;
+        if (exts.indexOf(ext(f.name)) === -1) {
+          problems.push('"' + f.name + '" is not a supported file. Use ' + types + '.');
+        } else if (maxBytes && f.size > maxBytes) {
+          problems.push('"' + f.name + '" is ' + size(f.size) + '. The limit is ' + size(maxBytes) +
+            (video ? ' per video. Try a shorter video, or export it at a lower quality (for example 1080p).' : ' per photo.'));
+        }
+      });
+      if (!problems.length && maxTotal && total > maxTotal) {
+        problems.push('Together these files are ' + size(total) + '. The server accepts ' + size(maxTotal) + ' per upload. Choose fewer photos at a time.');
+      }
+      return problems;
+    }
+
+    input.addEventListener('change', function () {
+      var problems = check();
+      showErrors(problems);
+      button.disabled = problems.length > 0;
+    });
+
+    form.addEventListener('submit', function (e) {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      if (busy) return;
+      var problems = check();
+      if (problems.length) { showErrors(problems); button.disabled = true; return; }
+
+      var files = input.files;
+      var what = video ? 'the video' : (files.length === 1 ? '1 photo' : files.length + ' photos');
+      var data = new FormData(form);
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', form.action);
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+
+      busy = true;
+      button.disabled = true;
+      input.disabled = true;
+      showErrors([]);
+      bar.hidden = false;
+      prog.value = 0;
+      label.textContent = 'Uploading ' + what + '… 0%';
+
+      xhr.upload.onprogress = function (ev) {
+        if (!ev.lengthComputable) return;
+        var pct = Math.floor(ev.loaded / ev.total * 100);
+        prog.value = pct;
+        label.textContent = pct < 100
+          ? 'Uploading ' + what + '… ' + pct + '% (' + size(ev.loaded) + ' of ' + size(ev.total) + ')'
+          : (video ? 'Saving the video…' : 'Preparing the photos for the website…');
+      };
+      function fail(text) {
+        busy = false;
+        button.disabled = false;
+        input.disabled = false;
+        bar.hidden = true;
+        showErrors([text]);
+      }
+      xhr.onload = function () {
+        var body = null;
+        try { body = JSON.parse(xhr.responseText); } catch { body = null; }
+        if (xhr.status >= 200 && xhr.status < 300) {
+          busy = false;
+          prog.value = 100;
+          label.textContent = (body && body.message) || 'Done.';
+          // Reload so the new photo or video and the message show (and drop an old upload_error)
+          var search = window.location.search.replace(/([?&])upload_error=[^&]*(&|$)/, '$1').replace(/[?&]$/, '');
+          window.location.replace(window.location.pathname + search + (video ? '#videos' : '#photos'));
+          if (search === window.location.search) window.location.reload();
+          return;
+        }
+        if (xhr.status === 422 && body && body.errors) {
+          var lines = [];
+          Object.keys(body.errors).forEach(function (k) {
+            body.errors[k].forEach(function (m) { if (lines.indexOf(m) === -1) lines.push(m); });
+          });
+          return fail(lines.join(' '));
+        }
+        if (xhr.status === 413) return fail((body && body.message) || 'That upload was too large for the server, so nothing was saved.');
+        if (xhr.status === 419) return fail('The page expired. Reload the page and try again.');
+        if (xhr.status === 401) return fail('You are signed out. Sign in again and try again.');
+        fail((body && body.message) || 'The upload did not finish (error ' + xhr.status + '). Please try again.');
+      };
+      xhr.onerror = function () { fail('The connection was lost during the upload. Check the internet connection and try again.'); };
+      xhr.send(data);
+    });
+  });
+})();
